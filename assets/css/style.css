@@ -627,66 +627,36 @@ p { text-wrap: pretty; }
   isolation: isolate;
 }
 
-/* Fond animé : de grandes zones de lumière blanche, très diffuses, glissent
-   lentement sur le noir. Le texte reste à gauche, sur la partie la plus
-   sombre ; le bas se fond dans le noir pour enchaîner avec la suite. */
+/* Fond animé : dégradé vertical, noir en haut et gris clair en bas.
+   - La lumière « respire » doucement (monte et descend de quelques %).
+   - Au défilement, elle s'abaisse et s'éteint (variable --hp, main.js) pour
+     se fondre dans le noir de la section suivante. */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 100% 0%, #262626 0%, rgba(5, 5, 5, 0) 60%),
-    var(--c-deep);
-}
-.hero-bg::after {               /* fondu vers le noir en bas */
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 30%;
-  background: linear-gradient(to bottom, rgba(5, 5, 5, 0), var(--c-deep));
+  background: var(--c-deep);
 }
 .hero-bg span {
   position: absolute;
-  border-radius: 50%;
-  will-change: transform;
+  inset: 0;
+  will-change: transform, opacity;
 }
 .hero-bg span:nth-child(1) {
-  width: 90vmax;
-  height: 90vmax;
-  top: -45vmax;
-  right: -30vmax;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 35%, rgba(255, 255, 255, 0) 65%);
-  animation: hero-drift-1 22s ease-in-out infinite alternate;
+  top: -10%;
+  bottom: -12%;               /* dépasse en bas : la jonction reste couverte quand la lumière « respire » */
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0) 42%, #3a3a3a 72%, #9a9a9a 86%, #9a9a9a 100%);
+  transform-origin: 50% 100%;
+  opacity: calc(1 - var(--hp, 0) * 2.2);
+  scale: 1 calc(1 - var(--hp, 0) * 0.8);
+  animation: hero-breathe 9s ease-in-out infinite alternate;
 }
-.hero-bg span:nth-child(2) {
-  width: 70vmax;
-  height: 70vmax;
-  bottom: -40vmax;
-  right: 5vmax;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 62%);
-  animation: hero-drift-2 28s ease-in-out infinite alternate;
-}
-.hero-bg span:nth-child(3) {
-  width: 60vmax;
-  height: 60vmax;
-  top: -20vmax;
-  left: -35vmax;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 60%);
-  animation: hero-drift-3 34s ease-in-out infinite alternate;
-}
-@keyframes hero-drift-1 {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(-12vw, 10vh, 0) scale(1.12); }
-  100% { transform: translate3d(-4vw, 22vh, 0) scale(0.95); }
-}
-@keyframes hero-drift-2 {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-22vw, -14vh, 0) scale(1.18); }
-}
-@keyframes hero-drift-3 {
-  0%   { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(18vw, 26vh, 0); }
+.hero-bg span:nth-child(2),
+.hero-bg span:nth-child(3) { display: none; }
+@keyframes hero-breathe {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -7%, 0); }
 }
 
 .hero-grid {
@@ -789,6 +759,18 @@ p { text-wrap: pretty; }
   background: var(--c-deep);
   color: var(--c-white);
 }
+/* Le gris clair du bas de l'accueil se prolonge en haut de cette section,
+   sans coupure, et s'éteint au même rythme pendant le défilement. */
+.story::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45vh;
+  background: linear-gradient(180deg, #9a9a9a 0%, #3a3a3a 30%, rgba(5, 5, 5, 0) 100%);
+  opacity: calc(1 - var(--hp, 0) * 2.2);
+  pointer-events: none;
+}
+.story-sticky { position: relative; z-index: 1; }
 .js .story { height: 420vh; }
 @media (min-width: 960px) { .js .story { height: 480vh; } }
 

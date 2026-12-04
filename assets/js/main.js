@@ -210,7 +210,9 @@
     onScrollFrame(function () {
       var rect = hero.getBoundingClientRect();
       var p = clamp(-rect.top / (rect.height * 0.9), 0, 1);
-      hero.style.setProperty("--hp", p.toFixed(4));
+      // Sur la racine : le fond de l'accueil et le haut de la section suivante
+      // s'éteignent ensemble
+      root.style.setProperty("--hp", p.toFixed(4));
     });
   }
 
