@@ -29,6 +29,11 @@ float vig(vec2 uv){return smoothstep(1.45,.25,length(uv*vec2(.78,1.05)));}
 vec3 tone(float c){c=clamp(c,0.,1.);c=c*c*(3.-2.*c)*.25+c*.75;c=pow(c,.9)*1.18;return vec3(clamp(c,0.,1.));} // contraste : noirs profonds, blancs francs
 `;
   var FONDS = {
+    verre: COMMON + `float L(vec2 p,float t){vec2 a=vec2(.62+.14*sin(t*.21),.06+.16*cos(t*.27));vec2 b=vec2(.40+.16*cos(t*.17),-.30+.1*sin(t*.23));
+return exp(-dot(p-a,p-a)*5.5)*.85+exp(-dot(p-b,p-b)*9.)*.4;}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;float t=T*.35;float rib=R.y/11.;float x=gl_FragCoord.x/rib+.03*sin(T*.15);float lx=fract(x)-.5;
+float sway=.004*sin(T*.4+uv.y*2.)+.0025*sin(T*.23+uv.y*5.);vec2 q=uv+vec2(lx*.14+sway,0.);float l=L(q,t);float shade=1.-.6*pow(abs(lx)*2.,2.);float hi=exp(-pow((lx+.28)*10.,2.))*.3*l;
+float c=l*shade+hi+.01;float mask=smoothstep(.0,.45,uv.x);c*=mask*.75;c*=vig(uv);gl_FragColor=vec4(tone(c)+dither(gl_FragCoord.xy),1.);}`,
     soie: COMMON + `float f3(vec2 p){float f=0.,a=.5;for(int i=0;i<3;i++){f+=a*snoise(p);p=p*1.9+vec2(1.7,9.2);a*=.5;}return f;}
 float H(vec2 p,float t){vec2 q=vec2(f3(p+vec2(0.,t)),f3(p+vec2(5.2,1.3)-t*.8));return f3(p+1.6*q+vec2(t*.3,-t*.2));}
 void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;float t=T*.05;vec2 p=uv*.75;float h=H(p,t);float e=.003;
