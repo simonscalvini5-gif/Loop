@@ -16,6 +16,7 @@
    11. « Notre solution » : section bloquée, cartes qui arrivent
    12. Fenêtre « Demander un devis » et formulaire (FormSubmit)
    13. Année du pied de page
+   14. Exemple concret : démo téléphone
    ========================================================================== */
 (function () {
   "use strict";
@@ -469,6 +470,63 @@
           submitLabel.textContent = "Envoyer ma demande";
         });
     });
+  }
+
+
+  /* 14. Exemple concret : démo téléphone ------------------------------------
+     Chronologie de ~19 s rejouée en boucle, calculée à partir du temps
+     (aucune vidéo : net sur tous les écrans). Ne tourne que si la section
+     est visible ; image fixe si l'appareil réduit les animations. */
+  var demo = document.querySelector("[data-demo]");
+  if (demo) {
+    const $ = id => document.getElementById(id), E = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3),
+      IO = x => x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, seg = (t, a, b) => (t - a) / (b - a);
+    const views={home:$('ph-v-home'),stock:$('ph-v-stock'),plan:$('ph-v-plan'),dep:$('ph-v-dep')};
+const LOOPMS=19000;
+function fingerAt(x,y,o,s){const f=$('ph-finger');f.style.left=x+'px';f.style.top=y+'px';f.style.opacity=o;f.style.transform='scale('+s+')';}
+function tap(t,at,x,y){const d=t-at; if(d<-500||d>450) return false; const o=d<0?E(seg(d,-500,-150)):1-E(seg(d,120,450)); const s=d<0?1:d<120?0.82:1; fingerAt(x,y,o.toFixed(3),s); return true;}
+function render(T){
+  const t=T%LOOPMS;
+  // vues : position horizontale (glissement)
+  const order=['home','stock','plan','dep'];
+  // instants de changement de vue
+  const sw=[[3900,'home','stock'],[9800,'stock','plan'],[14200,'plan','dep'],[18200,'dep','home']];
+  let cur='home',from=null,k=1; for(const [at,a,b] of sw){ if(t>=at){cur=b;from=a;k=IO(seg(t,at,at+550));} }
+  if(t<3900){cur='home';from=null;k=1;}
+  demo.querySelectorAll('.demo-list li').forEach(li=>li.classList.toggle('is-on',li.dataset.k===cur));
+  for(const n of order){const v=views[n]; let x=100; if(n===cur) x=(1-k)*100; else if(n===from) x=-k*30; v.style.transform='translateX('+x+'%)'; v.style.zIndex=n===cur?2:n===from?1:0; v.style.filter=n===from?'brightness('+(1-k*0.15)+')':'none';}
+  demo.querySelectorAll('.tab').forEach(tb=>tb.classList.toggle('on',tb.dataset.t===cur));
+  $('ph-status').style.color=cur==='home'?'#fff':'#0f1a17';
+  // accueil : courbe + compteur
+  const lt=t%LOOPMS; $('ph-line').style.strokeDashoffset=(1-E(seg(lt,300,1800))).toFixed(3);
+  const val=Math.round(18420*E(seg(lt,200,1500))); $('ph-spend').textContent=val.toLocaleString('fr-FR').replace(/ /g,' ')+' €';
+  // notification
+  const nIn=E(seg(t,1700,2200)), nOut=E(seg(t,3700,4000)); $('ph-notif').style.transform='translateY('+((-140)*(1-nIn)+(-140)*nOut)+'px)';
+  // feuille de commande
+  const sIn=IO(seg(t,6200,6750)), sOut=IO(seg(t,9100,9500)); $('ph-sheet').style.transform='translateY('+(110*(1-sIn)+110*sOut)+'%)';
+  const q=t<7100?10:t<7400?11:t<7700?12:12; $('ph-qty').textContent=q; $('ph-tot').textContent=(q*32.5).toFixed(2).replace('.',',')+' €';
+  const okA=E(seg(t,8250,8550)); $('ph-ok').style.opacity=okA; $('ph-ok').style.transform='scale('+(0.96+0.04*okA)+')';
+  // planning : glisser OF-2042 de mardi à mercredi
+  const mv=IO(seg(t,11800,12700)); $('ph-blk-move').style.transform='translateX('+(mv*100*0.38/0.38*0.20*100/20)+'%) scale('+(t>11500&&t<12900?1.04:1)+')';
+  // dépenses : barres
+  demo.querySelectorAll('.b2 i').forEach((b,i)=>{b.style.width=b.dataset.w+'%';b.style.transform='scaleX('+E(seg(t,14600+i*120,15500+i*120)).toFixed(3)+')';});
+  // doigt (coordonnées dans l'écran du téléphone)
+  const P=fingerAt(0,0,0,1);
+  tap(t,3500,186,52)||tap(t,6000,292,182)||tap(t,7050,312,555)||tap(t,7350,312,555)||tap(t,8100,173,646)||tap(t,9600,138,722)||
+  (t>11300&&t<12900? (fingerAt(103+E(seg(t,11800,12700))*68, 340, t<11500?E(seg(t,11300,11500)):t>12750?1-E(seg(t,12750,12900)):1, t>11500&&t<12750?0.85:1),true):false)||
+  tap(t,14000,231,722)||tap(t,18000,46,722);
+}
+
+    window.__demo = render;
+    if (reduceMotion) render(5000);
+    else {
+      let visible = false, startAt = null, running = false;
+      const frame = (now) => { if (!visible) { running = false; return; } if (startAt === null) startAt = now;
+        render(window.__clock != null ? window.__clock : now - startAt); requestAnimationFrame(frame); };
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible && !running) { running = true; requestAnimationFrame(frame); } },
+        { rootMargin: "100px 0px" }).observe(demo);
+      render(0);
+    }
   }
 
 
