@@ -29,10 +29,13 @@ float vig(vec2 uv){return smoothstep(1.45,.25,length(uv*vec2(.78,1.05)));}
 vec3 tone(float c){c=clamp(c,0.,1.);c=c*c*(3.-2.*c)*.25+c*.75;c=pow(c,.9)*1.18;return vec3(clamp(c,0.,1.));} // contraste : noirs profonds, blancs francs
 `;
   var FONDS = {
-    verre: COMMON + `float L(vec2 p,float t){vec2 a=vec2(.62+.14*sin(t*.21),.06+.16*cos(t*.27));vec2 b=vec2(.40+.16*cos(t*.17),-.30+.1*sin(t*.23));
-return exp(-dot(p-a,p-a)*5.5)*.85+exp(-dot(p-b,p-b)*9.)*.4;}
-void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;float t=T*.35;float rib=R.y/11.;float x=gl_FragCoord.x/rib+.03*sin(T*.15);float lx=fract(x)-.5;
-float sway=.004*sin(T*.4+uv.y*2.)+.0025*sin(T*.23+uv.y*5.);vec2 q=uv+vec2(lx*.14+sway,0.);float l=L(q,t);float shade=1.-.6*pow(abs(lx)*2.,2.);float hi=exp(-pow((lx+.28)*10.,2.))*.3*l;
+    verre: COMMON + `uniform vec3 M;
+float L(vec2 p,float t){vec2 a=vec2(.62+.20*sin(t*.33),.06+.22*cos(t*.41));vec2 b=vec2(.36+.22*cos(t*.27),-.28+.16*sin(t*.37));vec2 c=vec2(.85+.10*sin(t*.5+1.),-.05+.25*sin(t*.29));
+return exp(-dot(p-a,p-a)*5.5)*.85+exp(-dot(p-b,p-b)*9.)*.45+exp(-dot(p-c,p-c)*14.)*.3*(.6+.4*sin(t*.9));}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;float t=T*.55;float rib=R.y/11.;float x=gl_FragCoord.x/rib+.05*sin(T*.2);float lx=fract(x)-.5;
+vec2 mp=(M.xy-.5*R)/R.y;float md=length(uv-mp);float hov=M.z*exp(-md*md*9.);
+float sway=.006*sin(T*.6+uv.y*2.)+.004*sin(T*.37+uv.y*5.)+hov*.02*sin(uv.y*14.-T*2.);vec2 q=uv+vec2(lx*(.14+hov*.06)+sway,0.);
+float l=L(q,t)+hov*.22*exp(-dot(q-mp,q-mp)*12.);float shade=1.-.6*pow(abs(lx)*2.,2.);float hi=exp(-pow((lx+.28)*10.,2.))*.3*l;
 float c=l*shade+hi+.01;float mask=smoothstep(.0,.45,uv.x);c*=mask*.75;c*=vig(uv);gl_FragColor=vec4(tone(c)+dither(gl_FragCoord.xy),1.);}`,
     soie: COMMON + `float f3(vec2 p){float f=0.,a=.5;for(int i=0;i<3;i++){f+=a*snoise(p);p=p*1.9+vec2(1.7,9.2);a*=.5;}return f;}
 float H(vec2 p,float t){vec2 q=vec2(f3(p+vec2(0.,t)),f3(p+vec2(5.2,1.3)-t*.8));return f3(p+1.6*q+vec2(t*.3,-t*.2));}
@@ -66,6 +69,20 @@ c*=vig(uv);gl_FragColor=vec4(tone(min(c,1.))+dither(gl_FragCoord.xy),1.);}`
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T");
+  var uM = gl.getUniformLocation(pr, "M");
+
+  // Souris : une lueur douce suit le pointeur et les cannelures se déforment
+  // à peine autour. Le point suit en retard (lissage) pour rester discret.
+  var mouse = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 };
+  var host = cv.parentElement;
+  host.addEventListener("pointermove", function (e) {
+    var r = cv.getBoundingClientRect();
+    mouse.tx = (e.clientX - r.left) / r.width * cv.width;
+    mouse.ty = (1 - (e.clientY - r.top) / r.height) * cv.height;
+    if (mouse.a === 0) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
+    mouse.ta = e.pointerType === "mouse" ? 1 : 0;
+  });
+  host.addEventListener("pointerleave", function () { mouse.ta = 0; });
 
   // Résolution : nette mais raisonnable (les fonds sont doux, inutile de calculer chaque pixel en 3x)
   function size() {
@@ -76,7 +93,12 @@ c*=vig(uv);gl_FragColor=vec4(tone(min(c,1.))+dither(gl_FragCoord.xy),1.);}`
   size(); window.addEventListener("resize", size);
   cv.classList.add("is-on");                       // masque le dégradé CSS de secours
 
-  function draw(ms) { gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, ms / 1000 + 4); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function draw(ms) {
+    mouse.x += (mouse.tx - mouse.x) * 0.06; mouse.y += (mouse.ty - mouse.y) * 0.06; mouse.a += (mouse.ta - mouse.a) * 0.04;
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, ms / 1000 + 4);
+    if (uM) gl.uniform3f(uM, mouse.x, mouse.y, mouse.a);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
   window.__fond = draw;                            // utilisé pour produire les vidéos de démonstration
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(0); return; }
