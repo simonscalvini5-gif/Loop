@@ -992,7 +992,6 @@ p { text-wrap: pretty; }
   content: ""; position: absolute; inset: 6% -10%; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0));
 }
-.st-caption { position: relative; margin-top: 22px; font-size: var(--fs-small); color: var(--c-dark-text-3); text-align: center; }
 .statement.demo { overflow-x: clip; }
 .demo .phone { --phs: 0.86; margin-bottom: -100px; }
 .demo .phone { box-shadow: inset 0 0 0 1.5px #7a7a7a, inset 0 0 0 4px #0b0b0b, 0 0 0 1px rgba(255, 255, 255, 0.14), 0 60px 120px -30px rgba(0, 0, 0, 0.95), 0 0 120px rgba(255, 255, 255, 0.08); }
