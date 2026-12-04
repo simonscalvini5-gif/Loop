@@ -148,7 +148,7 @@ Créez un compte [Google Search Console](https://search.google.com/search-consol
 ## 7. Choix techniques
 
 - **Noir, blanc et gris uniquement.** Les contrastes de texte respectent les recommandations d'accessibilité (WCAG AA).
-- **Animations** : logo qui se dessine à l'ouverture, logo de l'en-tête qui se redessine au survol, section « Ce que fait LOOP » où le logo se trace pendant le défilement, titres qui apparaissent mot par mot, bandeau noir qui s'élargit, section « Notre solution » bloquée à l'écran pendant que les cartes arrivent de la gauche, du dessous et de la droite, aperçu d'application qui se redresse au défilement, cartes qui passent en noir au survol, grand logo animé en bas de page. Elles sont **toutes désactivées** si le visiteur l'a demandé dans les réglages de son téléphone ou ordinateur (« réduire les animations »).
+- **Animations** : logo qui se dessine à l'ouverture, logo de l'en-tête qui se redessine au survol, section « Ce que fait LOOP » où le logo se trace pendant le défilement, titres qui apparaissent mot par mot, bandeau noir qui s'élargit, section « Notre solution » bloquée à l'écran pendant que les cartes arrivent de la gauche, du dessous et de la droite, cartes qui passent en noir au survol, grand logo animé en bas de page. Elles sont **toutes désactivées** si le visiteur l'a demandé dans les réglages de son téléphone ou ordinateur (« réduire les animations »).
 - **Sans JavaScript**, tout le contenu reste visible.
 - **Défilement fluide** grâce à Lenis (hébergé sur le site, licence MIT).
 - **Police Inter hébergée sur le site** : plus rapide, et aucune donnée de visiteur n'est envoyée à Google (pas de bandeau cookies nécessaire).

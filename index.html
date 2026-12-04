@@ -126,7 +126,7 @@
          1. ACCUEIL
          ==================================================================== -->
     <section class="hero on-dark" data-theme="dark" data-hero aria-labelledby="titre-accueil">
-      <div class="container hero-grid hero-grid--stack">
+      <div class="container hero-grid">
         <div class="hero-text" data-hero-text>
           <h1 class="hero-title" id="titre-accueil">
             <span class="line"><span style="--i:0">Remplacez vos fichiers Excel et votre ERP</span></span>
@@ -147,83 +147,6 @@
           <p class="hero-note hero-fade" style="--i:3">Intervention dans toute la France.</p>
         </div>
 
-        <!-- Visuel : aperçu d'une application LOOP (données fictives).
-             Il s'incline légèrement et se redresse au défilement. -->
-        <div class="hero-visual" data-hero-visual>
-          <div class="app mockup-in" role="img" aria-label="Aperçu d'une application LOOP : tableau de bord avec les dépenses des 30 derniers jours, les commandes en cours, les articles sous le seuil, une courbe des dépenses mensuelles, le planning de la semaine et les dernières commandes fournisseurs.">
-            <div class="app-frame" aria-hidden="true">
-              <aside class="app-side">
-                <div class="app-org">
-                  <svg viewBox="99 73 254 104"><path d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z" fill="none" stroke="currentColor" stroke-width="20"/></svg>
-                  <span>Dupont &amp; Fils</span>
-                </div>
-                <ul class="app-nav">
-                  <li class="is-active"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z"/></svg>Tableau de bord</li>
-                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h10v8H2zM12 9h3.5L18 11.5V14h-6z"/><circle cx="5.5" cy="15" r="1.5"/><circle cx="14.5" cy="15" r="1.5"/></svg>Fournisseurs</li>
-                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg>Stock<em>3</em></li>
-                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12.5" rx="1.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>Planning</li>
-                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2.5l2 9.5h9L17.5 6H5.2"/><circle cx="8" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>Achats</li>
-                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h14M6 17v-5M10 17V7M14 17v-8"/></svg>Rapports</li>
-                </ul>
-                <div class="app-user"><b>SD</b><span>Sophie Dupont</span></div>
-              </aside>
-
-              <div class="app-main">
-                <div class="app-top">
-                  <span class="app-crumb">Tableau de bord</span>
-                  <span class="app-search"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></svg>Rechercher…<kbd>⌘K</kbd></span>
-                  <span class="app-btn">+ Nouvelle commande</span>
-                </div>
-
-                <div class="app-head">
-                  <strong>Vue d'ensemble</strong>
-                  <span class="app-seg"><span>7 j</span><span class="is-on">30 j</span><span>12 mois</span></span>
-                </div>
-
-                <div class="app-kpis">
-                  <div class="app-kpi"><span>Dépenses · 30 j</span><strong>18 420 €</strong><em>+4,2 % vs mois dernier</em></div>
-                  <div class="app-kpi"><span>Commandes en cours</span><strong>12</strong><em>2 à valider</em></div>
-                  <div class="app-kpi"><span>Articles sous le seuil</span><strong>3</strong><em>Réappro. suggéré</em></div>
-                  <div class="app-kpi"><span>Projets actifs</span><strong>7</strong><em>dont 2 cette semaine</em></div>
-                </div>
-
-                <div class="app-grid">
-                  <div class="app-card app-card--chart">
-                    <div class="app-card-head"><b>Dépenses mensuelles</b><span>12 derniers mois</span></div>
-                    <svg class="app-chart" viewBox="0 0 600 200" preserveAspectRatio="none">
-                      <g class="app-chart-grid"><line x1="34" x2="592" y1="174.0" y2="174.0"/><text x="26" y="177.5" text-anchor="end">10 k</text><line x1="34" x2="592" y1="133.0" y2="133.0"/><line x1="34" x2="592" y1="92.0" y2="92.0"/><text x="26" y="95.5" text-anchor="end">15 k</text><line x1="34" x2="592" y1="51.0" y2="51.0"/><line x1="34" x2="592" y1="10.0" y2="10.0"/><text x="26" y="13.5" text-anchor="end">20 k</text><text x="84.7" y="194" text-anchor="middle">Janv.</text><text x="186.2" y="194" text-anchor="middle">Mars</text><text x="287.6" y="194" text-anchor="middle">Mai</text><text x="389.1" y="194" text-anchor="middle">Juil.</text><text x="490.5" y="194" text-anchor="middle">Sept.</text><text x="592.0" y="194" text-anchor="middle">Nov.</text></g>
-                      <path class="app-chart-area" d="M34.0,139.6 L84.7,118.2 L135.5,144.5 L186.2,93.6 L236.9,88.7 L287.6,113.3 L338.4,62.5 L389.1,77.2 L439.8,52.6 L490.5,72.3 L541.3,28.0 L592.0,36.2 L592.0,174 L34.0,174 Z"/>
-                      <path class="app-chart-line" pathLength="1" d="M34.0,139.6 L84.7,118.2 L135.5,144.5 L186.2,93.6 L236.9,88.7 L287.6,113.3 L338.4,62.5 L389.1,77.2 L439.8,52.6 L490.5,72.3 L541.3,28.0 L592.0,36.2"/>
-                      <circle class="app-chart-dot" cx="541.3" cy="28.0" r="4"/>
-                    </svg>
-                  </div>
-                  <div class="app-card app-card--plan">
-                    <div class="app-card-head"><b>Planning</b><span>Semaine 47</span></div>
-                    <div class="app-gantt">
-                      <div class="app-gantt-days"><span>Lun.</span><span>Mar.</span><span>Mer.</span><span>Jeu.</span><span>Ven.</span></div>
-                      <div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--solid" style="--s:0;--w:2.5">OF-2041 · Assemblage</span></div>
-<div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--grey" style="--s:1;--w:3">Chantier Martin</span></div>
-<div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--outline" style="--s:2.4;--w:1.6">Livraison Négoce Sud</span></div>
-<div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--solid" style="--s:3;--w:2">OF-2042 · Contrôle</span></div>
-                    </div>
-                  </div>
-                  <div class="app-card app-card--table">
-                    <div class="app-card-head"><b>Dernières commandes</b><span>Voir tout</span></div>
-                    <table class="app-table">
-                      <thead><tr><th>Référence</th><th>Fournisseur</th><th class="num">Montant</th><th>Statut</th></tr></thead>
-                      <tbody>
-<tr><td>CMD-1048</td><td>Négoce Sud</td><td class="num">2 340,00 €</td><td><span class="pill pill--done">Livrée</span></td></tr>
-<tr><td>CMD-1047</td><td>Bureau Plus</td><td class="num">486,50 €</td><td><span class="pill pill--progress">En cours</span></td></tr>
-<tr><td>CMD-1046</td><td>Logistique Est</td><td class="num">1 120,00 €</td><td><span class="pill pill--todo">À valider</span></td></tr>
-<tr><td>CMD-1045</td><td>Emballages Pro</td><td class="num">312,80 €</td><td><span class="pill pill--done">Livrée</span></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
     </section>

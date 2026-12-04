@@ -620,7 +620,7 @@ p { text-wrap: pretty; }
   flex-direction: column;
   justify-content: center;
   padding-top: calc(var(--header-h) + clamp(48px, 8vw, 112px));
-  padding-bottom: 0;
+  padding-bottom: clamp(72px, 10vw, 140px);
   background: var(--c-deep);
   color: var(--c-white);
   overflow: hidden;
@@ -718,228 +718,6 @@ p { text-wrap: pretty; }
   from { transform: translateY(-14px); }
   to   { transform: translateY(44px); }
 }
-
-/* --- Aperçu d'application (HTML + CSS, aucune image) -----------------------
-   Toutes les tailles sont en « em » : l'ensemble s'agrandit ou rétrécit
-   d'un bloc selon la largeur disponible (unités cqw). Données fictives. */
-.hero-visual {
-  position: relative;
-  container-type: inline-size;
-  perspective: 1800px;
-  transform: translate3d(0, calc(var(--hp, 0) * -60px), 0);
-}
-/* Fondu vers le noir en bas de l'aperçu */
-.hero-visual::after {
-  content: "";
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  height: 38%;
-  background: linear-gradient(to bottom, rgba(5, 5, 5, 0), var(--c-deep) 92%);
-  pointer-events: none;
-}
-.app {
-  width: 100cqw;
-  font-size: calc(100cqw / 78);
-  user-select: none;
-}
-/* Légère inclinaison qui se redresse au défilement */
-.app-frame {
-  display: grid;
-  grid-template-columns: 13.5em 1fr;
-  overflow: hidden;
-  border-radius: 0.9em;
-  background: #ffffff;
-  color: #111111;
-  line-height: 1.35;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 3em 8em -2em rgba(255, 255, 255, 0.08);
-  transform-origin: 50% 0;
-  transform: rotateX(calc(max(0, 14 - var(--hp, 0) * 55) * 1deg));
-}
-.app .ico { width: 1.15em; height: 1.15em; flex: none; }
-
-.app-side {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4em;
-  padding: 1.3em 0.9em;
-  background: #f7f7f7;
-  border-right: 1px solid #e9e9e9;
-}
-.app-org { display: flex; align-items: center; gap: 0.6em; padding: 0 0.5em; }
-.app-org svg { width: 2.2em; height: auto; }
-.app-org span { font-size: 0.85em; font-weight: 600; }
-.app-nav { display: grid; gap: 0.15em; }
-.app-nav li {
-  display: flex;
-  align-items: center;
-  gap: 0.75em;
-  padding: 0.6em 0.7em;
-  border-radius: 0.5em;
-  font-size: 0.8em;
-  color: #555555;
-}
-.app-nav li.is-active { background: #ffffff; color: #111111; font-weight: 500; box-shadow: 0 0 0 1px #e6e6e6; }
-.app-nav em {
-  margin-left: auto;
-  padding: 0.05em 0.55em;
-  border-radius: 1em;
-  background: #111111;
-  color: #ffffff;
-  font-size: 0.8em;
-  font-style: normal;
-}
-.app-user { display: flex; align-items: center; gap: 0.6em; margin-top: auto; padding: 0 0.5em; }
-.app-user b {
-  display: grid;
-  place-items: center;
-  width: 2.3em;
-  height: 2.3em;
-  border-radius: 50%;
-  background: #111111;
-  color: #ffffff;
-  font-size: 0.7em;
-  font-weight: 600;
-}
-.app-user span { font-size: 0.78em; color: #555555; }
-
-.app-main { display: flex; flex-direction: column; gap: 1.1em; min-width: 0; padding: 1.1em 1.5em 1.6em; }
-.app-top {
-  display: flex;
-  align-items: center;
-  gap: 1em;
-  padding-bottom: 0.9em;
-  border-bottom: 1px solid #eeeeee;
-}
-.app-crumb { font-size: 0.8em; color: #6e6e6e; }
-.app-search {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  width: 17em;
-  margin-left: auto;
-  padding: 0.5em 0.75em;
-  border: 1px solid #e6e6e6;
-  border-radius: 0.55em;
-  font-size: 0.75em;
-  color: #8a8a8a;
-}
-.app-search kbd {
-  margin-left: auto;
-  padding: 0 0.4em;
-  border: 1px solid #e6e6e6;
-  border-radius: 0.3em;
-  background: #fafafa;
-  font: inherit;
-  font-size: 0.9em;
-}
-.app-btn {
-  padding: 0.6em 0.95em;
-  border-radius: 0.55em;
-  background: #111111;
-  color: #ffffff;
-  font-size: 0.75em;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.app-head { display: flex; align-items: center; justify-content: space-between; }
-.app-head strong { font-size: 1.2em; font-weight: 600; letter-spacing: -0.02em; }
-.app-seg { display: inline-flex; padding: 0.2em; border-radius: 0.55em; background: #f2f2f2; }
-.app-seg span { padding: 0.35em 0.8em; border-radius: 0.4em; font-size: 0.72em; color: #6e6e6e; }
-.app-seg .is-on { background: #ffffff; color: #111111; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
-
-.app-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8em; }
-.app-kpi { padding: 0.9em 1em; border: 1px solid #ececec; border-radius: 0.7em; }
-.app-kpi span { display: block; font-size: 0.7em; color: #6e6e6e; }
-.app-kpi strong {
-  display: block;
-  margin: 0.3em 0 0.25em;
-  font-size: 1.45em;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.app-kpi em { font-size: 0.66em; font-style: normal; color: #6e6e6e; }
-
-.app-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0.8em; }
-.app-card { min-width: 0; padding: 0.9em 1em; border: 1px solid #ececec; border-radius: 0.7em; }
-.app-card--table { grid-column: 1 / -1; }
-.app-card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.7em; }
-.app-card-head b { font-size: 0.8em; font-weight: 600; }
-.app-card-head span { font-size: 0.68em; color: #8a8a8a; }
-
-.app-chart { display: block; width: 100%; height: auto; overflow: visible; }
-.app-chart-grid line { stroke: #efefef; stroke-width: 1; }
-.app-chart-grid text { fill: #9a9a9a; font-size: 11px; font-family: var(--font); }
-.app-chart-area { fill: rgba(17, 17, 17, 0.06); }
-.app-chart-line { fill: none; stroke: #111111; stroke-width: 2; stroke-linejoin: round; }
-.app-chart-dot { fill: #ffffff; stroke: #111111; stroke-width: 2; }
-
-.app-gantt-days {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding-bottom: 0.5em;
-  border-bottom: 1px solid #eeeeee;
-  font-size: 0.66em;
-  color: #8a8a8a;
-}
-.app-gantt-row {
-  position: relative;
-  height: 2.1em;
-  margin-top: 0.45em;
-  background: linear-gradient(90deg, #f1f1f1 1px, transparent 1px) 0 0 / 20% 100%;
-}
-.app-gantt-bar {
-  position: absolute;
-  top: 0.25em;
-  bottom: 0.25em;
-  left: calc(var(--s) * 20%);
-  width: calc(var(--w) * 20% - 0.4em);
-  display: flex;
-  align-items: center;
-  padding: 0 0.7em;
-  overflow: hidden;
-  border-radius: 0.4em;
-  font-size: 0.62em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  transform-origin: left;
-}
-.app-gantt-bar--solid { background: #111111; color: #ffffff; }
-.app-gantt-bar--grey { background: #e4e4e4; color: #111111; }
-.app-gantt-bar--outline { border: 1px dashed #9a9a9a; color: #555555; background: #ffffff; }
-
-.app-table { width: 100%; border-collapse: collapse; }
-.app-table th {
-  padding: 0 0 0.6em;
-  border-bottom: 1px solid #eeeeee;
-  font-size: 0.66em;
-  font-weight: 500;
-  color: #8a8a8a;
-  text-align: left;
-}
-.app-table td {
-  padding: 0.6em 0;
-  border-bottom: 1px solid #f3f3f3;
-  font-size: 0.74em;
-  font-variant-numeric: tabular-nums;
-}
-.app-table tr:last-child td { border-bottom: 0; }
-.app-table .num { padding-right: 2em; text-align: right; }
-.pill { display: inline-block; padding: 0.15em 0.65em; border-radius: 1em; font-size: 0.9em; }
-.pill--done { background: #111111; color: #ffffff; }
-.pill--progress { box-shadow: inset 0 0 0 1px #cfcfcf; color: #333333; }
-.pill--todo { background: #f0f0f0; color: #555555; }
-
-/* Téléphone : pas de menu latéral, l'aperçu déborde à droite comme une capture */
-@media (max-width: 719px) {
-  .app { width: 165cqw; font-size: calc(165cqw / 62); }
-  .app-frame { grid-template-columns: 1fr; }
-  .app-side { display: none; }
-}
-
 
 /* 10. Histoire --------------------------------------------------------------
    La section est très haute ; son contenu reste « épinglé » à l'écran
@@ -1811,28 +1589,7 @@ body.quote-open { overflow: hidden; }
 }
 @keyframes fade-up { to { opacity: 1; transform: none; } }
 
-/* Maquette : légère mise au point, puis les données se remplissent */
-.js .mockup-in {
-  opacity: 0;
-  transform: translateY(60px);
-  animation: mockup-in 1.6s var(--ease-out) forwards;
-  animation-delay: calc(var(--intro-delay) + 0.35s);
-}
-@keyframes mockup-in { to { opacity: 1; transform: none; } }
 
-/* Aperçu : la courbe et le planning se dessinent à l'arrivée */
-.js .app-chart-line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.8s var(--ease-inout) forwards;
-  animation-delay: calc(var(--intro-delay) + 0.9s);
-}
-.js .app-gantt-bar {
-  transform: scaleX(0);
-  animation: grow-x 1.2s var(--ease-out) forwards;
-  animation-delay: calc(var(--intro-delay) + 1s);
-}
-@keyframes grow-x { to { transform: none; } }
 
 /* Effet de profondeur sur la maquette (piloté par main.js) */
 .parallax { will-change: transform; }
@@ -1864,6 +1621,5 @@ body.quote-open { overflow: hidden; }
   .story-count { display: none; }
   .statement { clip-path: none; }
   .js .split .w > span { transform: none; }
-  .app-frame { transform: none; }
   .js .solution.is-pinned { height: auto; }
 }
