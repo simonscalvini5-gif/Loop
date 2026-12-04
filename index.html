@@ -97,7 +97,6 @@
       <nav class="nav" id="menu" aria-label="Navigation principale">
         <ul class="nav-list">
           <li><a href="#solution">Notre solution</a></li>
-          <li><a href="#exemple">Exemple</a></li>
           <li><a href="#methode">Notre processus</a></li>
           <li><a href="#offre">Offre</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -268,8 +267,8 @@
 
     <!-- Bandeau noir : il s'élargit jusqu'aux bords, puis les mots s'éclairent -->
     <div class="statement-wrap">
-      <section class="statement on-dark" data-theme="dark" data-expand aria-label="Notre promesse">
-        <div class="container">
+      <section class="statement demo on-dark" data-theme="dark" data-expand data-demo aria-label="Notre promesse">
+        <div class="container st-grid">
           <!-- Deux lignes : la première arrive par la gauche, la seconde par la
                droite, un filet se trace entre elles et les mots s'éclairent -->
           <p class="statement-text" data-words>
@@ -277,29 +276,10 @@
             <span class="st-rule" aria-hidden="true"></span>
             <span class="st-line st-line--right">nous le construisons.</span>
           </p>
-        </div>
-      </section>
-    </div>
-
-
-    <!-- ====================================================================
-         EXEMPLE CONCRET : l'ERP d'un client (fictif), sur téléphone
-         ==================================================================== -->
-    <section class="section demo" id="exemple" aria-labelledby="titre-exemple" data-demo>
-      <div class="container demo-grid">
-        <div class="demo-text">
-          <h2 class="split" id="titre-exemple">Un exemple concret.</h2>
-          <p class="lead reveal" style="--d:1">Voici l'ERP de Morel Agencement, un client fictif : ses couleurs, ses écrans, ses habitudes. Le vôtre sera à votre image.</p>
-          <ol class="demo-list reveal" data-from="left">
-            <li data-k="home"><span class="n">01</span><div><b>Tableau de bord</b>Dépenses du mois, commandes, stock bas et tâches du jour.</div></li>
-            <li data-k="stock"><span class="n">02</span><div><b>Alerte et commande</b>Le stock passe sous le seuil : la commande fournisseur part en deux gestes.</div></li>
-            <li data-k="plan"><span class="n">03</span><div><b>Planning</b>Chantiers et ordres de fabrication, déplacés du bout du doigt.</div></li>
-            <li data-k="dep"><span class="n">04</span><div><b>Dépenses et fournisseurs</b>Par chantier, par fournisseur, et vos données reprises d'Excel.</div></li>
-          </ol>
-          <p class="demo-note">Données et entreprise fictives, pour l'exemple.</p>
-        </div>
-        <div class="demo-stage" aria-hidden="true">
-          <div class="phone" id="ph-phone"><div class="screen" id="ph-screen">
+          <!-- Démo : l'ERP d'un client fictif (« Morel Agencement ») sur téléphone.
+               Il monte pendant la transition, puis l'animation tourne en boucle. -->
+          <div class="st-phone" aria-hidden="true">
+            <div class="phone" id="ph-phone"><div class="screen" id="ph-screen">
     <div class="island"></div><div class="status" id="ph-status"><span>9:41</span><span><i></i></span></div>
 
     <!-- 1. Accueil -->
@@ -379,9 +359,12 @@
     <div class="notif" id="ph-notif"><span class="ic">!</span><div><b>Stock bas</b><span>Panneau chêne 19 mm : 4 restants</span></div><small>maint.</small></div>
     <div class="finger" id="ph-finger"></div>
   </div></div>
+            <p class="st-caption">Exemple : l'ERP de Morel Agencement · client fictif</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+
 
     <!-- ====================================================================
          3. COMMENT ÇA MARCHE

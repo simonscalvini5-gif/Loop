@@ -284,7 +284,8 @@
     });
     onScrollFrame(function () {
       // Les lignes glissent en place pendant que le bandeau arrive…
-      wordsBlock.style.setProperty("--st", progressOf(wordsBlock, 1, 0.55).toFixed(4));
+      // sur le bandeau entier : les lignes ET le téléphone suivent la même progression
+      (wordsBlock.closest(".statement") || wordsBlock).style.setProperty("--st", progressOf(wordsBlock, 1, 0.55).toFixed(4));
       // …puis les mots s'éclairent un à un
       var lit = Math.round(progressOf(wordsBlock, 0.8, 0.4) * words.length);
       words.forEach(function (w, i) { w.classList.toggle("is-lit", i < lit); });

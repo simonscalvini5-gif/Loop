@@ -971,30 +971,33 @@ p { text-wrap: pretty; }
 
 
 
-/* 12b. Exemple concret : démo téléphone ------------------------------------
-   Application fictive d'un client (« Morel Agencement ») avec ses propres
-   couleurs : chaque client a son ERP, à son image. Animation pilotée par
-   main.js (section 14), uniquement quand la section est visible. */
-.demo { overflow-x: clip; }
-.demo-text .lead { margin-top: 20px; }
-.demo-grid { display: grid; gap: clamp(48px, 7vw, 80px); align-items: center; }
-@media (min-width: 960px) { .demo-grid { grid-template-columns: 5fr 6fr; } }
-.demo-stage { position: relative; display: grid; justify-items: center; perspective: 2000px; padding-block: 20px; }
-.demo-stage::before {                 /* halo doux derrière le téléphone */
-  content: ""; position: absolute; inset: 10% 5%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0)); filter: blur(10px);
+/* 12b. Démo téléphone dans le bandeau noir --------------------------------
+   Application fictive d'un client (« Morel Agencement ») : chaque client a
+   son ERP, à son image. Animation pilotée par main.js (section 14). */
+.st-grid { display: grid; gap: clamp(48px, 7vw, 88px); align-items: center; }
+@media (min-width: 1080px) {
+  .st-grid { grid-template-columns: 7fr 5fr; }
+  .st-grid .statement-text { font-size: clamp(3rem, 4.4vw, 5.4rem); }
 }
-@media (max-width: 520px) { .demo .phone { --phs: 0.84; margin-bottom: -125px; } }
-.demo-list { display: grid; gap: 0; margin-top: 32px; border-top: 1px solid var(--c-line); }
-.demo-list li {
-  display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start;
-  padding-block: 16px; border-bottom: 1px solid var(--c-line); color: var(--c-text-2);
-  transition: color 0.4s ease;
+.st-phone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  perspective: 2000px;
+  /* monte et se met au point pendant la transition (--st, main.js) */
+  opacity: var(--st, 1);
+  transform: translate3d(0, calc((1 - var(--st, 1)) * 140px), 0) scale(calc(0.9 + var(--st, 1) * 0.1));
 }
-.demo-list li b { display: block; color: var(--c-text); font-weight: 600; }
-.demo-list li span.n { font-size: var(--fs-small); color: var(--c-text-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.demo-list li.is-on b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.demo-note { margin-top: 20px; font-size: var(--fs-small); color: var(--c-text-3); }
+.st-phone::before {            /* halo clair derrière le téléphone, sur le noir */
+  content: ""; position: absolute; inset: 6% -10%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0));
+}
+.st-caption { position: relative; margin-top: 22px; font-size: var(--fs-small); color: var(--c-dark-text-3); text-align: center; }
+.statement.demo { overflow-x: clip; }
+.demo .phone { --phs: 0.86; margin-bottom: -100px; }
+.demo .phone { box-shadow: inset 0 0 0 1.5px #7a7a7a, inset 0 0 0 4px #0b0b0b, 0 0 0 1px rgba(255, 255, 255, 0.14), 0 60px 120px -30px rgba(0, 0, 0, 0.95), 0 0 120px rgba(255, 255, 255, 0.08); }
+@media (max-width: 520px) { .demo .phone { --phs: 0.78; margin-bottom: -170px; } }
+
 /* Couleurs du client fictif : changer ces variables suffit à recolorer la démo */
 .demo{--g:#16181D;--g2:#0B0C0F;--y:#A3E635;--bg:#F4F5F2;--ink:#111312;--mut:#6B6F68;--l:#E7EAE2;--a:#EF4444;--ao:#FDDCDC;--ad:#B91C1C;--sh:rgba(0,0,0,.35);--line:#EAECE6}
 .demo .phone{position:relative;width:372px;height:780px;border-radius:62px;padding:13px;
