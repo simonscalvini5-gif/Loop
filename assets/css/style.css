@@ -627,6 +627,68 @@ p { text-wrap: pretty; }
   isolation: isolate;
 }
 
+/* Fond animé : de grandes zones de lumière blanche, très diffuses, glissent
+   lentement sur le noir. Le texte reste à gauche, sur la partie la plus
+   sombre ; le bas se fond dans le noir pour enchaîner avec la suite. */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #262626 0%, rgba(5, 5, 5, 0) 60%),
+    var(--c-deep);
+}
+.hero-bg::after {               /* fondu vers le noir en bas */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(to bottom, rgba(5, 5, 5, 0), var(--c-deep));
+}
+.hero-bg span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.hero-bg span:nth-child(1) {
+  width: 90vmax;
+  height: 90vmax;
+  top: -45vmax;
+  right: -30vmax;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 35%, rgba(255, 255, 255, 0) 65%);
+  animation: hero-drift-1 22s ease-in-out infinite alternate;
+}
+.hero-bg span:nth-child(2) {
+  width: 70vmax;
+  height: 70vmax;
+  bottom: -40vmax;
+  right: 5vmax;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 62%);
+  animation: hero-drift-2 28s ease-in-out infinite alternate;
+}
+.hero-bg span:nth-child(3) {
+  width: 60vmax;
+  height: 60vmax;
+  top: -20vmax;
+  left: -35vmax;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 60%);
+  animation: hero-drift-3 34s ease-in-out infinite alternate;
+}
+@keyframes hero-drift-1 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-12vw, 10vh, 0) scale(1.12); }
+  100% { transform: translate3d(-4vw, 22vh, 0) scale(0.95); }
+}
+@keyframes hero-drift-2 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-22vw, -14vh, 0) scale(1.18); }
+}
+@keyframes hero-drift-3 {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(18vw, 26vh, 0); }
+}
+
 .hero-grid {
   display: grid;
   gap: clamp(56px, 7vw, 88px);
@@ -806,6 +868,9 @@ p { text-wrap: pretty; }
 }
 .story-count strong { color: var(--c-white); font-weight: 600; }
 .no-js .story-count { display: none; }
+.story .scroll-cue { display: flex; bottom: 18px; transition: opacity 0.5s ease; }
+.story.is-end .scroll-cue { opacity: 0; }   /* disparaît à la dernière étape */
+.no-js .story .scroll-cue { display: none; }
 
 
 /* 11. La solution -------------------------------------------------------- */
@@ -1610,6 +1675,7 @@ body.quote-open { overflow: hidden; }
     transition-delay: 0s !important;
   }
   .has-intro .intro { display: none; }
+  .hero-bg span { animation: none; }
   .scroll-cue i::after { display: none; }
   .statement-text .word { color: var(--c-white); }
   .step { opacity: 1; }

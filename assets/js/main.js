@@ -235,6 +235,7 @@
       draw.style.setProperty("--s-cross", (1 - clamp((p - 0.72) / 0.08, 0, 1)).toFixed(4));
       draw.style.setProperty("--s-lp", (1 - clamp((p - 0.8) / 0.15, 0, 1)).toFixed(4));
       logo.style.setProperty("--sp", clamp(p * 1.4, 0, 1).toFixed(4));
+      story.classList.toggle("is-end", p > 0.9);   // masque « Défiler » à la fin
 
       var index = Math.min(lines.length - 1, Math.floor(p * lines.length * 0.999));
       if (index !== currentLine) {
