@@ -265,10 +265,10 @@
   if (wordsBlock && !reduceMotion) {
     // Chaque ligne est découpée en mots ; le texte complet reste lisible
     // par les lecteurs d'écran grâce à aria-label.
-    var lines = wordsBlock.querySelectorAll(".st-line");
+    var stLines = wordsBlock.querySelectorAll(".st-line");   // nom distinct de « lines » (section 8)
     wordsBlock.setAttribute("aria-label", wordsBlock.textContent.trim().replace(/\s+/g, " "));
     var words = [];
-    lines.forEach(function (line) {
+    stLines.forEach(function (line) {
       var parts = line.textContent.trim().split(/\s+/);
       line.textContent = "";
       line.setAttribute("aria-hidden", "true");

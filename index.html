@@ -96,7 +96,7 @@
       <nav class="nav" id="menu" aria-label="Navigation principale">
         <ul class="nav-list">
           <li><a href="#solution">Notre solution</a></li>
-          <li><a href="#methode">Notre approche</a></li>
+          <li><a href="#methode">Notre processus</a></li>
           <li><a href="#offre">Offre</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -128,7 +128,7 @@
     <section class="hero on-dark" data-theme="dark" data-hero aria-labelledby="titre-accueil">
       <!-- Fond animé : dégradé noir et blanc qui ondule lentement (décoratif) -->
       <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="container hero-grid">
+      <div class="container hero-grid hero-grid--art">
         <div class="hero-text" data-hero-text>
           <h1 class="hero-title" id="titre-accueil">
             <span class="line"><span style="--i:0">Remplacez vos fichiers Excel et votre ERP</span></span>
@@ -147,6 +147,33 @@
           </div>
 
           <p class="hero-note hero-fade" style="--i:3">Intervention dans toute la France.</p>
+        </div>
+
+        <!-- Visuel animé (décoratif) : le dossier LOOP d'où sortent les fiches
+             de l'ERP, et des notifications qui apparaissent à tour de rôle.
+             Entièrement en code (aucune image) : net sur tous les écrans. -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="fold">
+            <div class="fold-back"><i class="fold-tab"></i></div>
+            <div class="sheet s1"><div class="sheet-head"><b>Stock</b><span>Inventaire · Entrepôt</span></div><div class="sheet-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:64%"></i><i style="--w:88%"></i></div></div>
+            <div class="sheet s2"><div class="sheet-head"><b>Planning</b><span>Semaine 47 · 4 OF</span></div><div class="sheet-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:64%"></i><i style="--w:88%"></i></div></div>
+            <div class="sheet s3"><div class="sheet-head"><b>Approvisionnement</b><span>12 commandes en cours</span></div><div class="sheet-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:64%"></i><i style="--w:88%"></i></div></div>
+            <div class="fold-front">
+              <small>ERP personnalisé · Sur mesure</small>
+              <svg class="fold-logo" viewBox="22 74 419 102">
+                <mask id="m-fold" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300"><rect width="600" height="300" fill="#fff"/><path d="M213.5,139.1 L238.5,110.9" stroke="#000" stroke-width="36"/></mask>
+                <g fill="none" stroke="currentColor" stroke-width="16">
+                  <path class="fd" pathLength="1" d="M30,74 V168 H86"/>
+                  <path class="fd" pathLength="1" mask="url(#m-fold)" stroke-linejoin="round" d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z"/>
+                  <path class="fd fd--x" pathLength="1" d="M210,143 L242,107"/>
+                  <path class="fd" pathLength="1" d="M374,176 V82 H408 A25,25 0 0 1 408,132 H374"/>
+                </g>
+              </svg>
+              <div class="fold-foot"><small>Fournisseurs · Stock · Planning</small><small>2026</small></div>
+            </div>
+          </div>
+          <div class="hn hn1"><span class="hn-i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg></span><span class="hn-t"><b>Stock bas</b><em>Étiquettes A4 : 3 restantes</em></span><small>maintenant</small></div>
+          <div class="hn hn2"><span class="hn-i"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12.5" rx="1.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg></span><span class="hn-t"><b>Planning</b><em>OF-2042 démarre demain à 8 h</em></span><small>2 min</small></div>
         </div>
 
       </div>
@@ -209,7 +236,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="split" id="titre-solution">Une seule application, pensée pour votre façon de travailler.</h2>
+            <h2 class="split" id="titre-solution">Nous vous aidons à créer votre ERP personnalisé, selon votre métier et votre façon de travailler.</h2>
           </div>
         </div>
 
@@ -283,7 +310,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="split" id="titre-methode">Notre approche.</h2>
+            <h2 class="split" id="titre-methode">Notre processus.</h2>
           </div>
         </div>
 
@@ -453,7 +480,7 @@
           <h2 id="pied-nav">Le site</h2>
           <ul>
             <li><a class="link" href="index.html#solution">Notre solution</a></li>
-            <li><a class="link" href="index.html#methode">Notre approche</a></li>
+            <li><a class="link" href="index.html#methode">Notre processus</a></li>
             <li><a class="link" href="index.html#offre">Offre</a></li>
             <li><a class="link" href="index.html#faq">FAQ</a></li>
           </ul>
