@@ -925,20 +925,46 @@ p { text-wrap: pretty; }
   padding-block: clamp(120px, 18vw, 240px);
   clip-path: inset(calc(var(--ex, 0) * 4%) calc(var(--ex, 0) * 6%) round calc(var(--ex, 0) * 40px));
 }
-.statement-symbol {
-  width: 72px;
-  height: auto;
-  margin-bottom: clamp(32px, 5vw, 56px);
-}
 .statement-text {
-  max-width: 14em;
-  font-size: clamp(2.5rem, 6vw + 0.5rem, 6rem);
+  display: grid;
+  font-size: clamp(2.75rem, 8.2vw, 9.5rem);
   font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
   color: var(--c-white);
 }
-/* Les mots passent du gris au blanc au fil du défilement (main.js) */
+/* Ligne 1 à gauche, ligne 2 à droite : la phrase occupe toute la largeur.
+   Elles glissent vers leur place selon le défilement (--st, main.js). */
+.st-line {
+  display: block;
+  white-space: nowrap;
+  transform: translate3d(calc((1 - var(--st, 1)) * -12vw), 0, 0);
+}
+.st-line--right {
+  justify-self: end;
+  transform: translate3d(calc((1 - var(--st, 1)) * 12vw), 0, 0);
+}
+/* Filet fin qui se trace entre les deux lignes */
+.st-rule {
+  display: block;
+  height: 1px;
+  margin: 0.32em 0 0.28em;
+  background: var(--c-dark-line);
+  position: relative;
+  overflow: hidden;
+}
+.st-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-white);
+  transform: scaleX(var(--st, 1));
+  transform-origin: left;
+}
+@media (max-width: 639px) {
+  .st-line { white-space: normal; }
+  .st-line--right { text-align: right; }
+}
 .statement-text .word {
   color: #3a3a3a;
   transition: color 0.4s ease;
@@ -1686,6 +1712,7 @@ body.quote-open { overflow: hidden; }
   .js .story-draw g path { stroke-dashoffset: 0 !important; }
   .story-count { display: none; }
   .statement { clip-path: none; }
+  .st-line, .st-line--right { transform: none; }
   .js .split .w > span { transform: none; }
   .js .solution.is-pinned { height: auto; }
 }

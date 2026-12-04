@@ -261,20 +261,29 @@
 
   var wordsBlock = document.querySelector("[data-words]");
   if (wordsBlock && !reduceMotion) {
-    var text = wordsBlock.textContent.trim().replace(/\s+/g, " ");
-    wordsBlock.setAttribute("aria-label", text);
-    wordsBlock.textContent = "";
-    var words = text.split(" ").map(function (w, i, all) {
-      var span = document.createElement("span");
-      span.className = "word";
-      span.setAttribute("aria-hidden", "true");
-      span.textContent = w;
-      wordsBlock.appendChild(span);
-      if (i < all.length - 1) wordsBlock.appendChild(document.createTextNode(" "));
-      return span;
+    // Chaque ligne est découpée en mots ; le texte complet reste lisible
+    // par les lecteurs d'écran grâce à aria-label.
+    var lines = wordsBlock.querySelectorAll(".st-line");
+    wordsBlock.setAttribute("aria-label", wordsBlock.textContent.trim().replace(/\s+/g, " "));
+    var words = [];
+    lines.forEach(function (line) {
+      var parts = line.textContent.trim().split(/\s+/);
+      line.textContent = "";
+      line.setAttribute("aria-hidden", "true");
+      parts.forEach(function (w, i) {
+        var span = document.createElement("span");
+        span.className = "word";
+        span.textContent = w;
+        line.appendChild(span);
+        if (i < parts.length - 1) line.appendChild(document.createTextNode(" "));
+        words.push(span);
+      });
     });
     onScrollFrame(function () {
-      var lit = Math.round(progressOf(wordsBlock, 0.85, 0.4) * words.length);
+      // Les lignes glissent en place pendant que le bandeau arrive…
+      wordsBlock.style.setProperty("--st", progressOf(wordsBlock, 1, 0.55).toFixed(4));
+      // …puis les mots s'éclairent un à un
+      var lit = Math.round(progressOf(wordsBlock, 0.8, 0.4) * words.length);
       words.forEach(function (w, i) { w.classList.toggle("is-lit", i < lit); });
     });
   }

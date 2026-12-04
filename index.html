@@ -265,17 +265,13 @@
     <div class="statement-wrap">
       <section class="statement on-dark" data-theme="dark" data-expand aria-label="Notre promesse">
         <div class="container">
-          <svg class="statement-symbol reveal" viewBox="99 73 254 104" width="254" height="104" aria-hidden="true" focusable="false">
-            <mask id="m-statement" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300">
-              <rect width="600" height="300" fill="#fff"/>
-              <path d="M213.5,139.1 L238.5,110.9" stroke="#000" stroke-width="40"/>
-            </mask>
-            <g fill="none" stroke="#fff" stroke-width="18">
-              <path mask="url(#m-statement)" stroke-linejoin="round" d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z"/>
-              <path d="M209,144 L243,106"/>
-            </g>
-          </svg>
-          <p class="statement-text" data-words>Vous l'imaginez, nous le construisons.</p>
+          <!-- Deux lignes : la première arrive par la gauche, la seconde par la
+               droite, un filet se trace entre elles et les mots s'éclairent -->
+          <p class="statement-text" data-words>
+            <span class="st-line">Vous l'imaginez,</span>
+            <span class="st-rule" aria-hidden="true"></span>
+            <span class="st-line st-line--right">nous le construisons.</span>
+          </p>
         </div>
       </section>
     </div>
