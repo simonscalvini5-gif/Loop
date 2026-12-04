@@ -995,7 +995,8 @@ p { text-wrap: pretty; }
 .demo-list li span.n { font-size: var(--fs-small); color: var(--c-text-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
 .demo-list li.is-on b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .demo-note { margin-top: 20px; font-size: var(--fs-small); color: var(--c-text-3); }
-.demo{--g:#0F5D4E;--g2:#0B4A3E;--y:#F2B705;--bg:#F4F6F5;--ink:#0f1a17;--mut:#6b7a75}
+/* Couleurs du client fictif : changer ces variables suffit à recolorer la démo */
+.demo{--g:#2E3192;--g2:#1F2170;--y:#FF7A59;--bg:#F4F5FA;--ink:#121433;--mut:#6B6F8E;--l:#E3E5F7;--a:#E5484D;--ao:#FBDADB;--ad:#A3262A;--sh:rgba(46,49,146,.35);--line:#ECEEF6}
 .demo .phone{position:relative;width:372px;height:780px;border-radius:62px;padding:13px;
   background:linear-gradient(145deg,#3a3a3a 0%,#121212 30%,#1f1f1f 60%,#4a4a4a 100%);
   box-shadow:inset 0 0 0 1.5px #6b6b6b,inset 0 0 0 4px #0b0b0b,0 60px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.05),0 0 120px rgba(255,255,255,.05);
@@ -1019,32 +1020,32 @@ p { text-wrap: pretty; }
 .demo .delta{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;background:rgba(242,183,5,.18);color:var(--y);padding:3px 8px;border-radius:20px}
 .demo .body{padding:16px 18px 100px;display:grid;gap:12px}
 .demo .kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:-34px}
-.demo .kpi{background:#fff;border-radius:14px;padding:10px 11px;box-shadow:0 6px 18px -10px rgba(15,93,78,.4)}
+.demo .kpi{background:#fff;border-radius:14px;padding:10px 11px;box-shadow:0 6px 18px -10px var(--sh)}
 .demo .kpi span{font-size:10.5px;color:var(--mut)}
 .demo .kpi strong{display:block;font-size:18px;letter-spacing:-.02em;margin-top:2px}
-.demo .kpi.alert strong{color:#C2410C}
+.demo .kpi.alert strong{color:var(--a)}
 .demo .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 6px 18px -12px rgba(0,0,0,.25)}
 .demo .card h4{font-size:13px;display:flex;justify-content:space-between;align-items:baseline}
 .demo .card h4 small{font-weight:500;color:var(--mut);font-size:11px}
 .demo .chart{height:90px;margin-top:8px}
-.demo .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef1f0;font-size:12.5px}
+.demo .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
 .demo .row:first-of-type{border-top:0}
 .demo .row .dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
 .demo .row .dot.y{background:var(--y)}
-.demo .row .dot.o{background:#C2410C}
+.demo .row .dot.o{background:var(--a)}
 .demo .row em{margin-left:auto;font-style:normal;color:var(--mut);font-size:11.5px}
-.demo .title{padding:62px 20px 10px;background:#fff;border-bottom:1px solid #eef1f0}
+.demo .title{padding:62px 20px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .demo .title small{font-size:11px;color:var(--mut);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .demo .title h3{font-size:24px;letter-spacing:-.03em;margin-top:2px}
 .demo .item{background:#fff;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;box-shadow:0 4px 14px -10px rgba(0,0,0,.3)}
 .demo .item b{font-size:13.5px}
 .demo .item span{font-size:11px;color:var(--mut)}
 .demo .item strong{font-size:14px;text-align:right}
-.demo .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#e7ecea;overflow:hidden}
+.demo .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .demo .bar i{display:block;height:100%;border-radius:3px;background:var(--g)}
-.demo .item.low{box-shadow:0 0 0 2px #C2410C,0 4px 14px -10px rgba(0,0,0,.3)}
-.demo .item.low .bar i{background:#C2410C}
-.demo .item.low strong{color:#C2410C}
+.demo .item.low{box-shadow:0 0 0 2px var(--a),0 4px 14px -10px rgba(0,0,0,.3)}
+.demo .item.low .bar i{background:var(--a)}
+.demo .item.low strong{color:var(--a)}
 .demo .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;background:var(--y);color:var(--g2);font-weight:700;font-size:13px}
 .demo .btn.g{background:var(--g);color:#fff}
 .demo .sheet{position:absolute;left:0;right:0;bottom:0;height:58%;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -20px 40px -20px rgba(0,0,0,.35);padding:12px 20px 20px;z-index:20;will-change:transform}
@@ -1063,15 +1064,15 @@ p { text-wrap: pretty; }
 .demo .days{display:grid;grid-template-columns:repeat(5,1fr);padding:10px 14px 6px;background:#fff;font-size:11px;color:var(--mut);text-align:center}
 .demo .days b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
 .demo .days .on b{width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--g);color:#fff;margin:2px auto 0}
-.demo .grid{position:relative;margin:8px 14px;height:430px;background:linear-gradient(90deg,#e3e8e6 1px,transparent 1px) 0 0/20% 100%,#fff;border-radius:14px;overflow:hidden}
+.demo .grid{position:relative;margin:8px 14px;height:430px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20% 100%,#fff;border-radius:14px;overflow:hidden}
 .demo .blk{position:absolute;border-radius:10px;padding:7px 9px;font-size:10.5px;line-height:1.25;color:#fff;background:var(--g);box-shadow:0 6px 14px -8px rgba(0,0,0,.5);will-change:transform}
 .demo .blk b{display:block;font-size:11.5px}
 .demo .blk.y{background:var(--y);color:var(--g2)}
-.demo .blk.l{background:#d9ebe5;color:var(--g2)}
-.demo .blk.o{background:#F7DCCB;color:#9A3412}
+.demo .blk.l{background:var(--l);color:var(--g2)}
+.demo .blk.o{background:var(--ao);color:var(--ad)}
 .demo .av{display:flex;margin-top:5px}
 .demo .av i{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;margin-right:-5px;background:rgba(255,255,255,.35)}
-.demo .tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid #e6ebe9;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px 26px;z-index:25}
+.demo .tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px 26px;z-index:25}
 .demo .tab{display:grid;justify-items:center;gap:3px;font-size:10px;color:#94a3a0;font-weight:600}
 .demo .tab svg{width:22px;height:22px}
 .demo .tab.on{color:var(--g)}
