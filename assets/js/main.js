@@ -13,7 +13,7 @@
    8.  Histoire : le logo se dessine et les phrases se succèdent
    9.  Bandeau noir : il s'élargit, puis les mots s'éclairent
    10. Méthode : le symbole se dessine au fil des étapes
-   11. Bandeau de mots qui glissent
+   11. « Notre solution » : section bloquée, cartes qui arrivent
    12. Fenêtre « Demander un devis » et formulaire (FormSubmit)
    13. Année du pied de page
    ========================================================================== */
@@ -316,19 +316,33 @@
   }
 
 
-  /* 11. Bandeau de mots ----------------------------------------------------- */
-  var ticker = document.querySelector("[data-ticker]");
-  if (ticker && !reduceMotion) {
-    var rows = ticker.querySelectorAll("[data-dir]");
+  /* 11. « Notre solution » : section bloquée, cartes qui arrivent ----------
+     Sur grand écran (assez haut pour tout voir), la section reste à l'écran
+     pendant le défilement et les six cartes arrivent une à une depuis la
+     gauche, le dessous ou la droite. Ailleurs : simple apparition. */
+  var pin = document.querySelector("[data-pin]");
+  if (pin && !reduceMotion) {
+    var cards = pin.querySelectorAll(".feature");
+    var pinQuery = window.matchMedia("(min-width: 1024px) and (min-height: 820px)");
+    var updatePinMode = function () {
+      var on = pinQuery.matches;
+      pin.classList.toggle("is-pinned", on);
+      if (!on) cards.forEach(function (c) { c.style.removeProperty("--q"); });
+    };
+    updatePinMode();
+    pinQuery.addEventListener("change", function () { updatePinMode(); requestTick(); });
+
     onScrollFrame(function () {
-      var rect = ticker.getBoundingClientRect();
-      var vh = window.innerHeight;
-      if (rect.bottom < 0 || rect.top > vh) return;
-      // Les deux lignes glissent en sens inverse, proportionnellement au défilement
-      var travel = (vh - rect.top) * 0.45;
-      rows.forEach(function (row) {
-        var dir = parseFloat(row.getAttribute("data-dir"));
-        row.style.setProperty("--tx", (dir * travel).toFixed(1) + "px");
+      if (!pin.classList.contains("is-pinned")) return;
+      var rect = pin.getBoundingClientRect();
+      var scrollable = rect.height - window.innerHeight;
+      var p = clamp(-rect.top / scrollable, 0, 1);
+      cards.forEach(function (card, i) {
+        // Chaque carte a sa fenêtre d'apparition, décalée de la précédente
+        var start = 0.04 + i * 0.1;
+        var q = clamp((p - start) / 0.22, 0, 1);
+        q = 1 - Math.pow(1 - q, 3);          // ralenti en fin de course
+        card.style.setProperty("--q", q.toFixed(4));
       });
     });
   }

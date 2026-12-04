@@ -138,7 +138,7 @@ Créez un compte [Google Search Console](https://search.google.com/search-consol
 | Changer un texte | `index.html` : chaque section est signalée par un grand commentaire (`1. ACCUEIL`, `2. LA SOLUTION`…) |
 | Changer une couleur de gris, une taille de titre, un espacement | Variables en haut de `assets/css/style.css` (partie 2) ; `--c-deep` est le noir profond |
 | Modifier le menu ou le pied de page | Ils sont présents dans **chaque page HTML** : faites la modification dans les 4 fichiers |
-| Changer les phrases de « Ce que fait LOOP » | Bloc `HISTOIRE` dans `index.html` (garder 4 phrases) |
+| Changer les phrases de « Ce que fait LOOP » | Bloc `HISTOIRE` dans `index.html` (5 phrases ; le compteur « / 05 » est juste en dessous) |
 | Ajouter une question à la FAQ | Copiez un bloc `<details class="faq-item">…</details>` dans `index.html` |
 | Désactiver l'animation d'ouverture | Supprimez le bloc `<div class="intro">…</div>` dans `index.html` |
 | Accélérer ou ralentir les animations | Durées dans `style.css` (parties 7 et 19) |
@@ -148,7 +148,7 @@ Créez un compte [Google Search Console](https://search.google.com/search-consol
 ## 7. Choix techniques
 
 - **Noir, blanc et gris uniquement.** Les contrastes de texte respectent les recommandations d'accessibilité (WCAG AA).
-- **Animations** : logo qui se dessine à l'ouverture, point lumineux qui tourne sans fin dans le symbole de l'accueil, logo de l'en-tête qui se redessine au survol, section « Ce que fait LOOP » où le logo se trace pendant le défilement, titres qui apparaissent mot par mot, bandeau noir qui s'élargit, mots qui glissent selon le défilement, cartes qui passent en noir au survol, grand logo animé en bas de page. Elles sont **toutes désactivées** si le visiteur l'a demandé dans les réglages de son téléphone ou ordinateur (« réduire les animations »).
+- **Animations** : logo qui se dessine à l'ouverture, logo de l'en-tête qui se redessine au survol, section « Ce que fait LOOP » où le logo se trace pendant le défilement, titres qui apparaissent mot par mot, bandeau noir qui s'élargit, section « Notre solution » bloquée à l'écran pendant que les cartes arrivent de la gauche, du dessous et de la droite, aperçu d'application qui se redresse au défilement, cartes qui passent en noir au survol, grand logo animé en bas de page. Elles sont **toutes désactivées** si le visiteur l'a demandé dans les réglages de son téléphone ou ordinateur (« réduire les animations »).
 - **Sans JavaScript**, tout le contenu reste visible.
 - **Défilement fluide** grâce à Lenis (hébergé sur le site, licence MIT).
 - **Police Inter hébergée sur le site** : plus rapide, et aucune donnée de visiteur n'est envoyée à Google (pas de bandeau cookies nécessaire).

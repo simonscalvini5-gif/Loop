@@ -14,13 +14,13 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="LOOP">
-  <meta property="og:title" content="LOOP · Remplacez vos fichiers Excel et votre ERP par un outil taillé pour vous">
+  <meta property="og:title" content="LOOP · Remplacez vos fichiers Excel et votre ERP par un outil personnalisé">
   <meta property="og:description" content="Fournisseurs, stock, alertes et dépenses par projet au même endroit, sur ordinateur comme sur téléphone.">
   <meta property="og:url" content="https://erp-loop.fr/">
   <meta property="og:image" content="https://erp-loop.fr/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo LOOP et le message : Remplacez vos fichiers Excel et votre ERP par un outil taillé pour vous.">
+  <meta property="og:image:alt" content="Logo LOOP et le message : Remplacez vos fichiers Excel et votre ERP par un outil personnalisé.">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- ========== Icônes ========== -->
@@ -126,11 +126,11 @@
          1. ACCUEIL
          ==================================================================== -->
     <section class="hero on-dark" data-theme="dark" data-hero aria-labelledby="titre-accueil">
-      <div class="container hero-grid">
+      <div class="container hero-grid hero-grid--stack">
         <div class="hero-text" data-hero-text>
           <h1 class="hero-title" id="titre-accueil">
             <span class="line"><span style="--i:0">Remplacez vos fichiers Excel et votre ERP</span></span>
-            <span class="line line--muted"><span style="--i:1">par un outil taillé pour vous.</span></span>
+            <span class="line line--muted"><span style="--i:1">par un outil personnalisé.</span></span>
           </h1>
 
           <div class="hero-actions hero-fade" style="--i:2">
@@ -147,60 +147,85 @@
           <p class="hero-note hero-fade" style="--i:3">Intervention dans toute la France.</p>
         </div>
 
-        <!-- Maquette stylisée : exemple de tableau de bord + téléphone.
-             Les chiffres sont fictifs. -->
+        <!-- Visuel : aperçu d'une application LOOP (données fictives).
+             Il s'incline légèrement et se redresse au défilement. -->
         <div class="hero-visual" data-hero-visual>
-          <div class="mockup mockup-in" role="img" aria-label="Exemple d'application LOOP : tableau de bord avec les dépenses du mois, les articles en stock bas et les dépenses par fournisseur, et sur téléphone une alerte de réapprovisionnement.">
-            <div class="mock-window" aria-hidden="true">
-              <div class="mock-bar"><i></i><i></i><i></i><b>Tableau de bord · Novembre</b></div>
-              <div class="mock-body">
-                <div class="mock-kpis">
-                  <div class="mock-kpi"><span>Dépenses du mois</span><strong>4 280 €</strong></div>
-                  <div class="mock-kpi"><span>Projets en cours</span><strong>5</strong></div>
-                  <div class="mock-kpi mock-kpi--dark"><span>Stock bas</span><strong>3 articles</strong></div>
+          <div class="app mockup-in" role="img" aria-label="Aperçu d'une application LOOP : tableau de bord avec les dépenses des 30 derniers jours, les commandes en cours, les articles sous le seuil, une courbe des dépenses mensuelles, le planning de la semaine et les dernières commandes fournisseurs.">
+            <div class="app-frame" aria-hidden="true">
+              <aside class="app-side">
+                <div class="app-org">
+                  <svg viewBox="99 73 254 104"><path d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z" fill="none" stroke="currentColor" stroke-width="20"/></svg>
+                  <span>Dupont &amp; Fils</span>
                 </div>
-                <div class="mock-panels">
-                  <div class="mock-panel">
-                    <b>Dépenses par mois</b>
-                    <div class="mock-bars">
-                      <span style="--h:52%;--i:0"></span>
-                      <span style="--h:68%;--i:1"></span>
-                      <span style="--h:44%;--i:2"></span>
-                      <span style="--h:80%;--i:3"></span>
-                      <span style="--h:61%;--i:4"></span>
-                      <span style="--h:92%;--i:5"></span>
-                    </div>
-                    <div class="mock-months"><span>Juin</span><span>Juil.</span><span>Août</span><span>Sept.</span><span>Oct.</span><span>Nov.</span></div>
+                <ul class="app-nav">
+                  <li class="is-active"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z"/></svg>Tableau de bord</li>
+                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h10v8H2zM12 9h3.5L18 11.5V14h-6z"/><circle cx="5.5" cy="15" r="1.5"/><circle cx="14.5" cy="15" r="1.5"/></svg>Fournisseurs</li>
+                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg>Stock<em>3</em></li>
+                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12.5" rx="1.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>Planning</li>
+                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2.5l2 9.5h9L17.5 6H5.2"/><circle cx="8" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/></svg>Achats</li>
+                  <li class=""><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h14M6 17v-5M10 17V7M14 17v-8"/></svg>Rapports</li>
+                </ul>
+                <div class="app-user"><b>SD</b><span>Sophie Dupont</span></div>
+              </aside>
+
+              <div class="app-main">
+                <div class="app-top">
+                  <span class="app-crumb">Tableau de bord</span>
+                  <span class="app-search"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></svg>Rechercher…<kbd>⌘K</kbd></span>
+                  <span class="app-btn">+ Nouvelle commande</span>
+                </div>
+
+                <div class="app-head">
+                  <strong>Vue d'ensemble</strong>
+                  <span class="app-seg"><span>7 j</span><span class="is-on">30 j</span><span>12 mois</span></span>
+                </div>
+
+                <div class="app-kpis">
+                  <div class="app-kpi"><span>Dépenses · 30 j</span><strong>18 420 €</strong><em>+4,2 % vs mois dernier</em></div>
+                  <div class="app-kpi"><span>Commandes en cours</span><strong>12</strong><em>2 à valider</em></div>
+                  <div class="app-kpi"><span>Articles sous le seuil</span><strong>3</strong><em>Réappro. suggéré</em></div>
+                  <div class="app-kpi"><span>Projets actifs</span><strong>7</strong><em>dont 2 cette semaine</em></div>
+                </div>
+
+                <div class="app-grid">
+                  <div class="app-card app-card--chart">
+                    <div class="app-card-head"><b>Dépenses mensuelles</b><span>12 derniers mois</span></div>
+                    <svg class="app-chart" viewBox="0 0 600 200" preserveAspectRatio="none">
+                      <g class="app-chart-grid"><line x1="34" x2="592" y1="174.0" y2="174.0"/><text x="26" y="177.5" text-anchor="end">10 k</text><line x1="34" x2="592" y1="133.0" y2="133.0"/><line x1="34" x2="592" y1="92.0" y2="92.0"/><text x="26" y="95.5" text-anchor="end">15 k</text><line x1="34" x2="592" y1="51.0" y2="51.0"/><line x1="34" x2="592" y1="10.0" y2="10.0"/><text x="26" y="13.5" text-anchor="end">20 k</text><text x="84.7" y="194" text-anchor="middle">Janv.</text><text x="186.2" y="194" text-anchor="middle">Mars</text><text x="287.6" y="194" text-anchor="middle">Mai</text><text x="389.1" y="194" text-anchor="middle">Juil.</text><text x="490.5" y="194" text-anchor="middle">Sept.</text><text x="592.0" y="194" text-anchor="middle">Nov.</text></g>
+                      <path class="app-chart-area" d="M34.0,139.6 L84.7,118.2 L135.5,144.5 L186.2,93.6 L236.9,88.7 L287.6,113.3 L338.4,62.5 L389.1,77.2 L439.8,52.6 L490.5,72.3 L541.3,28.0 L592.0,36.2 L592.0,174 L34.0,174 Z"/>
+                      <path class="app-chart-line" pathLength="1" d="M34.0,139.6 L84.7,118.2 L135.5,144.5 L186.2,93.6 L236.9,88.7 L287.6,113.3 L338.4,62.5 L389.1,77.2 L439.8,52.6 L490.5,72.3 L541.3,28.0 L592.0,36.2"/>
+                      <circle class="app-chart-dot" cx="541.3" cy="28.0" r="4"/>
+                    </svg>
                   </div>
-                  <div class="mock-panel">
-                    <b>Par fournisseur</b>
-                    <div class="mock-rows">
-                      <div class="mock-row">Négoce Sud<em>1 840 €</em><i style="--w:86%;--i:0"></i></div>
-                      <div class="mock-row">Bureau Plus<em>1 120 €</em><i style="--w:54%;--i:1"></i></div>
-                      <div class="mock-row">Logistique Est<em>790 €</em><i style="--w:38%;--i:2"></i></div>
-                      <div class="mock-row">Emballages Pro<em>530 €</em><i style="--w:24%;--i:3"></i></div>
+                  <div class="app-card app-card--plan">
+                    <div class="app-card-head"><b>Planning</b><span>Semaine 47</span></div>
+                    <div class="app-gantt">
+                      <div class="app-gantt-days"><span>Lun.</span><span>Mar.</span><span>Mer.</span><span>Jeu.</span><span>Ven.</span></div>
+                      <div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--solid" style="--s:0;--w:2.5">OF-2041 · Assemblage</span></div>
+<div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--grey" style="--s:1;--w:3">Chantier Martin</span></div>
+<div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--outline" style="--s:2.4;--w:1.6">Livraison Négoce Sud</span></div>
+<div class="app-gantt-row"><span class="app-gantt-bar app-gantt-bar--solid" style="--s:3;--w:2">OF-2042 · Contrôle</span></div>
                     </div>
+                  </div>
+                  <div class="app-card app-card--table">
+                    <div class="app-card-head"><b>Dernières commandes</b><span>Voir tout</span></div>
+                    <table class="app-table">
+                      <thead><tr><th>Référence</th><th>Fournisseur</th><th class="num">Montant</th><th>Statut</th></tr></thead>
+                      <tbody>
+<tr><td>CMD-1048</td><td>Négoce Sud</td><td class="num">2 340,00 €</td><td><span class="pill pill--done">Livrée</span></td></tr>
+<tr><td>CMD-1047</td><td>Bureau Plus</td><td class="num">486,50 €</td><td><span class="pill pill--progress">En cours</span></td></tr>
+<tr><td>CMD-1046</td><td>Logistique Est</td><td class="num">1 120,00 €</td><td><span class="pill pill--todo">À valider</span></td></tr>
+<tr><td>CMD-1045</td><td>Emballages Pro</td><td class="num">312,80 €</td><td><span class="pill pill--done">Livrée</span></td></tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               </div>
             </div>
-
-            <div class="mock-phone" aria-hidden="true">
-              <b>Stock · Entrepôt</b>
-              <div class="mock-item">Cartons 40×30<em>24</em></div>
-              <div class="mock-item">Étiquettes A4<em>3 bt.</em></div>
-              <div class="mock-item">Ruban adhésif<em>2 rl.</em></div>
-              <div class="mock-alert"><strong>Seuil atteint</strong><span>Étiquettes A4 : commander chez Bureau Plus</span></div>
-            </div>
           </div>
         </div>
       </div>
-      </div>
 
-      <!-- Indication de défilement -->
-      <a class="scroll-cue hero-fade" style="--i:4" href="#histoire" aria-label="Faire défiler vers la suite">
-        <span>Défiler</span><i aria-hidden="true"></i>
-      </a>
     </section>
 
     <!-- ====================================================================
@@ -209,7 +234,6 @@
          ==================================================================== -->
     <section class="story on-dark" id="histoire" data-theme="dark" data-story aria-labelledby="titre-histoire">
       <div class="story-sticky">
-        <p class="eyebrow story-eyebrow">Ce que fait LOOP</p>
         <h2 class="sr-only" id="titre-histoire">Tout est relié, au même endroit</h2>
 
         <div class="story-logo">
@@ -242,67 +266,64 @@
         <ol class="story-lines">
           <li class="is-current"><strong>Vos fournisseurs.</strong></li>
           <li><strong>Votre stock.</strong></li>
+          <li><strong>Votre planification.</strong></li>
           <li><strong>Vos dépenses.</strong></li>
           <li><strong>Tout est relié.</strong><span>Un seul outil, pensé pour votre entreprise.</span></li>
         </ol>
 
-        <p class="story-count" aria-hidden="true"><strong data-story-count>01</strong> / 04</p>
+        <p class="story-count" aria-hidden="true"><strong data-story-count>01</strong> / 05</p>
       </div>
     </section>
 
     <!-- ====================================================================
          2. LA SOLUTION
          ==================================================================== -->
-    <section class="section solution" id="solution" aria-labelledby="titre-solution">
+    <section class="section solution" id="solution" aria-labelledby="titre-solution" data-pin>
+      <div class="solution-pin">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow reveal">01 · Notre solution</p>
             <h2 class="split" id="titre-solution">Une seule application, pensée pour votre façon de travailler.</h2>
           </div>
-          <p class="lead reveal" style="--d:2">
-            Pas un logiciel générique à apprivoiser : une application construite autour
-            de vos habitudes, avec seulement ce qui vous sert.
-          </p>
         </div>
 
         <ul class="features">
-          <li class="feature reveal">
+          <li class="feature reveal" data-from="left" style="--d:0">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M3 9h20v18H3zM23 15h8l6 6v6H23z"/><circle cx="10" cy="29" r="3" fill="#fff"/><circle cx="30" cy="29" r="3" fill="#fff"/></svg>
             </span>
             <h3>Fournisseurs</h3>
             <p>Coordonnées, conditions, historique des achats : toutes les informations réunies sur une fiche.</p>
           </li>
-          <li class="feature reveal" style="--d:1">
+          <li class="feature reveal" data-from="bottom" style="--d:0">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M20 4l15 7v18l-15 7-15-7V11zM5 11l15 7 15-7M20 18v18M12.5 7.5l15 7"/></svg>
             </span>
-            <h3>Consommables et stock</h3>
-            <p>Ce qui entre, ce qui sort, ce qui reste. Au bureau, en entrepôt ou en boutique.</p>
+            <h3>Stock et alertes</h3>
+            <p>Ce qui entre, ce qui sort, ce qui reste. Vous fixez un seuil, l'application vous prévient avant la rupture.</p>
           </li>
-          <li class="feature reveal" style="--d:2">
+          <li class="feature reveal" data-from="right" style="--d:0">
             <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M11 28V18a9 9 0 0 1 18 0v10l3 3H8zM16.5 33a3.5 3.5 0 0 0 7 0M20 5v4"/></svg>
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><rect x="4" y="7" width="32" height="29" rx="2"/><path d="M4 15h32M12 4v6M28 4v6M9 21h10M9 27h16M23 21h8"/></svg>
             </span>
-            <h3>Alertes de réapprovisionnement</h3>
-            <p>Vous fixez un seuil, l'application vous prévient avant la rupture.</p>
+            <h3>Planification</h3>
+            <p>Chantiers, ordres de fabrication, interventions : planifiez, affectez les équipes et suivez l'avancement.</p>
           </li>
-          <li class="feature reveal">
+          <li class="feature reveal" data-from="left" style="--d:1">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 35h32M9 35V23M17 35V14M25 35V26M33 35V7"/></svg>
             </span>
             <h3>Tableaux de bord</h3>
             <p>Vos dépenses par fournisseur, par projet et par mois, en un coup d'œil.</p>
           </li>
-          <li class="feature reveal" style="--d:1">
+          <li class="feature reveal" data-from="bottom" style="--d:1">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M9 4h15l7 7v25H9zM24 4v7h7M20 15v14M14 23l6 6 6-6"/></svg>
             </span>
             <h3>Reprise de vos données</h3>
             <p>Vos fichiers Excel et les données de votre logiciel actuel sont importés. Vous ne repartez pas de zéro.</p>
           </li>
-          <li class="feature reveal" style="--d:2">
+          <li class="feature reveal" data-from="right" style="--d:1">
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><rect x="11" y="3" width="18" height="34" rx="3"/><path d="M17 32h6"/></svg>
             </span>
@@ -310,6 +331,7 @@
             <p>Consultez et mettez à jour où que vous soyez, sans rien installer de compliqué.</p>
           </li>
         </ul>
+      </div>
       </div>
     </section>
 
@@ -339,19 +361,14 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow reveal">02 · Notre approche</p>
-            <h2 class="split" id="titre-methode">Quatre étapes, sans mauvaise surprise.</h2>
+            <h2 class="split" id="titre-methode">Notre approche.</h2>
           </div>
-          <p class="lead reveal" style="--d:2">
-            Vous savez à chaque étape ce qui se passe, ce que ça coûte et ce que vous
-            obtiendrez.
-          </p>
         </div>
 
         <div class="method-grid" data-method>
           <!-- Le symbole LOOP se dessine au fur et à mesure des étapes -->
           <div class="method-visual" aria-hidden="true">
-            <svg class="method-symbol" viewBox="99 73 254 104" width="254" height="104" focusable="false">
+            <svg class="method-symbol reveal" data-from="left" viewBox="99 73 254 104" width="254" height="104" focusable="false">
               <mask id="m-method" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300">
                 <rect width="600" height="300" fill="#fff"/>
                 <path d="M213.5,139.1 L238.5,110.9" stroke="#000" stroke-width="40"/>
@@ -393,12 +410,6 @@
       </div>
     </section>
 
-    <!-- Bandeau de mots qui glissent selon le défilement (décoratif) -->
-    <div class="ticker on-dark" data-theme="dark" data-ticker aria-hidden="true">
-      <p class="ticker-row" data-dir="-1">Fournisseurs <i></i> Stock <i></i> Alertes <i></i> Tableaux de bord <i></i> Fournisseurs <i></i> Stock <i></i> Alertes <i></i></p>
-      <p class="ticker-row ticker-row--outline" data-dir="1">Sur mobile <i></i> Import Excel <i></i> Accompagnement <i></i> Sur mobile <i></i> Import Excel <i></i> Accompagnement <i></i></p>
-    </div>
-
     <!-- ====================================================================
          4. L'OFFRE
          ==================================================================== -->
@@ -406,17 +417,12 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow reveal">03 · L'offre</p>
             <h2 class="split" id="titre-offre">Un abonnement. Tout est compris.</h2>
           </div>
-          <p class="lead reveal" style="--d:2">
-            Pas de logiciel à acheter&nbsp;: nous créons votre application, nous l'hébergeons,
-            nous protégeons vos données et nous la faisons évoluer, pour un abonnement annuel ou mensuel, pensé pour le budget d'une PME.
-          </p>
         </div>
 
         <!-- Une seule offre : l'abonnement (annuel ou mensuel), tout compris -->
-        <article class="offer-card offer-card--dark offer-card--single on-dark reveal">
+        <article class="offer-card offer-card--dark offer-card--single on-dark reveal" data-from="right">
           <div class="offer-main">
             <p class="offer-kicker"><span>Tout compris</span></p>
             <h3>Abonnement annuel ou mensuel</h3>
@@ -448,12 +454,11 @@
     <section class="section faq" id="faq" aria-labelledby="titre-faq">
       <div class="container faq-grid">
         <div class="faq-intro">
-          <p class="eyebrow reveal">04 · Questions fréquentes</p>
           <h2 class="split" id="titre-faq">Vos questions, des réponses simples.</h2>
           <p class="reveal" style="--d:2">Une autre question ? <a class="link" href="mailto:simon.scalvini@erp-loop.fr">Écrivez-nous</a></p>
         </div>
 
-        <div class="faq-list reveal">
+        <div class="faq-list reveal" data-from="right">
           <details class="faq-item">
             <summary>Mes données sont-elles en sécurité ?<span class="faq-sign" aria-hidden="true"></span></summary>
             <div class="faq-answer">
