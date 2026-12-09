@@ -3,6 +3,8 @@
    Journée, devis signés sur l'écran, factures, relances, clients
    ========================================================================== */
 import { createApp, esc, eur, num, icon, sum, uid, dateFr } from "./core.js";
+import { addAchats } from "./achats.js";
+const DAY_A = 864e5;
 
 const DAY = 864e5;
 const ht = (d) => sum(d.lines, (l) => l.q * l.pu);
@@ -425,5 +427,18 @@ cfg.script = [
   { title: "Tout ce qui se répète est automatisé", text: "Acomptes, relances, rappels de rendez-vous, avis clients, envoi au comptable : <b>LOOP s'en charge</b>.",
     steps: [{ go: "auto", wait: 1500 }, { hover: ".switch", wait: 1200 }, { scroll: ".card:nth-child(2) .list", wait: 2400 }] },
 ];
+
+addAchats(cfg, (now) => ({
+  fourn: [
+    { n: "Bois & Panneaux Savoie", cat: "Chêne, contreplaqué", delai: "4 jours", ok: 92 },
+    { n: "Quincaillerie Alpine", cat: "Charnières, coulisses", delai: "48 h", ok: 96 },
+    { n: "Vernis Pro Annecy", cat: "Vernis, huiles", delai: "3 jours", ok: 74 },
+  ],
+  pos: [
+    { id: "BC-0094", f: "Vernis Pro Annecy", n: "Huile dure naturelle 5 L", q: 2, u: "bidons", pu: 89, due: now - 2 * DAY_A, st: "envoye" },
+    { id: "BC-0095", f: "Bois & Panneaux Savoie", n: "Plateau chêne massif 30 mm", q: 6, u: "m²", pu: 145, due: now + 3 * DAY_A, st: "envoye" },
+    { id: "BC-0093", f: "Quincaillerie Alpine", n: "Coulisses tiroir Blum", q: 12, u: "paires", pu: 24, due: now - 4 * DAY_A, st: "recu" },
+  ],
+}));
 
 createApp(cfg);

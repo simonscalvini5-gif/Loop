@@ -23,8 +23,18 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# Ancienne adresse de la démo « gestion »
+# Anciennes démos « PME / Gestion / Achat » : les achats sont maintenant dans chaque démo
 [[redirects]]
   from = "/demo/pme/*"
-  to = "/demo/gestion/"
+  to = "/demo/"
+  status = 301
+
+[[redirects]]
+  from = "/demo/gestion/*"
+  to = "/demo/"
+  status = 301
+
+[[redirects]]
+  from = "/demo/achat/*"
+  to = "/demo/"
   status = 301

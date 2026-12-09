@@ -772,7 +772,7 @@ dialog.ai.is-open { opacity: 1; transform: none; }
 
 /* ==========================================================================
    MISES EN PAGE : chaque démo a la sienne
-   side    : menu latéral (PME)              top     : menu en haut (BTP)
+   side    : menu latéral              top     : menu en haut (BTP)
    control : salle de contrôle sombre (Usine) mobile  : application téléphone (Artisan)
    ========================================================================== */
 .topnav, .top-co, .phone-side { display: none; }
@@ -962,7 +962,7 @@ html:has(.player) .ai-btn, html:has(.player) .icon-btn, html:has(.player) .searc
 .device button[aria-pressed="true"] { background: #fff; color: #111; }
 .device button:hover:not([aria-pressed="true"]) { color: #fff; }
 
-/* ---- Rail d'icônes (PME) ---- */
+/* ---- Rail d'icônes ---- */
 @media (min-width: 1000px) {
   [data-layout="rail"] .app { grid-template-columns: 92px minmax(0, 1fr); }
   [data-layout="rail"] .side { padding: 18px 10px; gap: 16px; align-items: center; }
@@ -1105,3 +1105,10 @@ html:has(.player) .ai-btn, html:has(.player) .icon-btn, html:has(.player) .searc
 .topnav { overflow-x: auto; scrollbar-width: none; }
 .topnav::-webkit-scrollbar { display: none; }
 .topnav-item { white-space: nowrap; flex: none; }
+
+/* ---- Module Achats (commun aux démos) ---- */
+.po-act { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+@container main (max-width: 560px) {
+  .po-row { flex-wrap: wrap; }
+  .po-row .po-act { flex-basis: 100%; justify-content: flex-start; padding-left: 52px; }
+}

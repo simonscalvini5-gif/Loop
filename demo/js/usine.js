@@ -4,6 +4,8 @@
    matières premières, maintenance
    ========================================================================== */
 import { createApp, esc, num, pct, icon, ring, spark, clamp, draggable } from "./core.js";
+import { addAchats } from "./achats.js";
+const DAY_A = 864e5;
 
 const NOMINAL = 60;          // cadence maximale de la ligne (flacons / min)
 const TICK = 200;            // ms réelles entre deux calculs
@@ -482,5 +484,20 @@ cfg.actions.aiCad = (app) => {
   app.update((S) => { S.cad = 45; });
   app.toast("Cadence réglée à 45 / min", "Le meilleur équilibre vitesse / qualité.", "ok");
 };
+
+addAchats(cfg, (now) => ({
+  fourn: [
+    { n: "Verpack Industrie", cat: "Flacons PET", delai: "5 jours", ok: 91 },
+    { n: "Pompes & Capsules SA", cat: "Bouchons pompe", delai: "1 semaine", ok: 68 },
+    { n: "Imprimerie Lumière", cat: "Étiquettes", delai: "3 jours", ok: 95 },
+    { n: "Cartonnages du Rhône", cat: "Cartons d'expédition", delai: "4 jours", ok: 89 },
+  ],
+  pos: [
+    { id: "BC-2207", f: "Pompes & Capsules SA", n: "Bouchons pompe blancs", q: 10000, u: "u", pu: 0.12, due: now - 2 * DAY_A, st: "envoye" },
+    { id: "BC-2208", f: "Imprimerie Lumière", n: "Étiquettes « Agrume »", q: 5000, u: "u", pu: 0.04, due: now + 1 * DAY_A, st: "envoye" },
+    { id: "BC-2209", f: "Verpack Industrie", n: "Flacons vides 250 ml", q: 8000, u: "u", pu: 0.21, due: now + 4 * DAY_A, st: "envoye" },
+    { id: "BC-2205", f: "Cartonnages du Rhône", n: "Cartons 12 flacons", q: 600, u: "u", pu: 0.55, due: now - 5 * DAY_A, st: "recu" },
+  ],
+}));
 
 createApp(cfg);

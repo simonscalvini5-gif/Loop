@@ -2118,3 +2118,17 @@ body.quote-open { overflow: hidden; }
   .sol-stage::after { content: ""; position: absolute; left: -40px; right: -40px; top: 100%; height: 40px; z-index: -1; background: linear-gradient(var(--c-soft), transparent); }
   .sol-item { transform: none; }
 }
+
+/* 20. Confort sur téléphone ----------------------------------------------
+   Textes qui tiennent dans l'écran, zones à toucher d'au moins 44 px. */
+@media (max-width: 600px) {
+  .statement-text { font-size: clamp(2rem, 10vw, 2.75rem); overflow-wrap: anywhere; }
+  .footer-col ul { gap: 2px; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-bottom ul { gap: 0 20px; }
+  .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (pointer: coarse) {
+  .nav-sub a, .nav-top { min-height: 44px; }
+}

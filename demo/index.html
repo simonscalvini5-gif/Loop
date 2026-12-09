@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Démo · LOOP</title>
-  <meta name="description" content="Les démos LOOP : BTP, artisan, production et gestion. Choisissez votre métier et voyez ce que LOOP peut faire, sur ordinateur et téléphone.">
+  <meta name="description" content="Les démos LOOP : BTP, artisan et production. Choisissez votre métier et voyez ce que LOOP peut faire, sur ordinateur et téléphone.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://erp-loop.fr/demo/">
   <meta name="theme-color" content="#050505">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="LOOP">
   <meta property="og:title" content="Démo · LOOP">
-  <meta property="og:description" content="Les démos LOOP : BTP, artisan, production et gestion. Choisissez votre métier et voyez ce que LOOP peut faire, sur ordinateur et téléphone.">
+  <meta property="og:description" content="Les démos LOOP : BTP, artisan et production. Choisissez votre métier et voyez ce que LOOP peut faire, sur ordinateur et téléphone.">
   <meta property="og:url" content="https://erp-loop.fr/demo/">
   <meta property="og:image" content="https://erp-loop.fr/assets/img/og-image.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -64,11 +64,10 @@
           <li class="nav-group">
             <a class="nav-top" href="/demo/" aria-current="page">Démo <svg class="caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
             <ul class="nav-sub">
-              <li><a href="/demo/#guide">Trouver ma démo</a></li>
+              <li><a href="/demo/trouver/">Trouver ma démo</a></li>
               <li><a href="/demo/btp/"><i style="--c:#f5a524"></i>Loop‑BTP</a></li>
               <li><a href="/demo/artisan/"><i style="--c:#4f7cff"></i>Loop‑Artisan</a></li>
               <li><a href="/demo/usine/"><i style="--c:#a3e635"></i>Loop‑Usine</a></li>
-              <li><a href="/demo/gestion/"><i style="--c:#8b5cf6"></i>Loop‑Gestion</a></li>
             </ul>
           </li>
         </ul>
@@ -133,86 +132,9 @@
           <span class="line" style="--i:1"><span>LOOP peut faire !</span></span>
         </h1>
         <div class="hub-hero-actions">
-          <a class="btn btn--light" href="#guide">Trouver ma démo <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="btn btn--light" href="/demo/trouver/">Trouver ma démo <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           <a class="btn btn--ghost-light" href="#demos">Toutes les démos</a>
         </div>
-      </div>
-    </section>
-
-    <!-- 2. Le guide : métier puis besoin -->
-    <section class="section hub-guide" id="guide" aria-labelledby="titre-guide">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="split" id="titre-guide">Trouvez votre démo.</h2>
-        </div>
-
-        <form class="guide" data-guide>
-          <fieldset class="guide-step">
-            <legend><span class="guide-num">1</span> Votre métier</legend>
-            <div class="metiers">
-              <label class="metier reveal" data-from="bottom" style="--c:#f5a524;--d:0">
-                <input type="radio" name="metier" value="btp">
-                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
-                  <path class="ln" d="M28 86V14M10 14h92M28 26l12-12M28 38l12-12"/>
-                  <g class="mt-swing"><path class="ln" d="M84 14v30"/><path class="ln" d="M78 44h12v6a6 6 0 0 1-12 0z"/></g>
-                  <rect class="fl" x="56" y="66" width="20" height="20" rx="1"/><rect class="fl o" x="78" y="66" width="20" height="20" rx="1"/><rect class="fl o" x="67" y="50" width="20" height="14" rx="1"/>
-                </svg>
-                <span class="mt-t">BTP</span><span class="mt-s">Chantiers et équipes</span>
-              </label>
-              <label class="metier reveal" data-from="bottom" style="--c:#4f7cff;--d:1">
-                <input type="radio" name="metier" value="artisan">
-                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
-                  <rect class="ln" x="42" y="6" width="36" height="78" rx="8"/>
-                  <rect class="fl o" x="48" y="16" width="24" height="8" rx="2"/>
-                  <path class="ln mt-sign" d="M48 56c4-10 8-10 9-2s4 8 7-2 5-4 8 0"/>
-                  <path class="ln" d="M48 66h24"/>
-                </svg>
-                <span class="mt-t">Artisan</span><span class="mt-s">Devis et interventions</span>
-              </label>
-              <label class="metier reveal" data-from="bottom" style="--c:#a3e635;--d:2">
-                <input type="radio" name="metier" value="usine">
-                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
-                  <g class="mt-gear"><circle class="ln" cx="96" cy="26" r="10"/><path class="ln" d="M96 12v-4M96 44v-4M82 26h-4M114 26h-4M86 16l-3-3M106 36l3 3M106 16l3-3M86 36l-3 3"/></g>
-                  <path class="ln" d="M6 70h108M6 80h108"/>
-                  <g class="mt-belt"><rect class="fl" x="0" y="56" width="14" height="14" rx="2"/><rect class="fl o" x="40" y="56" width="14" height="14" rx="2"/><rect class="fl" x="80" y="56" width="14" height="14" rx="2"/><rect class="fl o" x="120" y="56" width="14" height="14" rx="2"/></g>
-                </svg>
-                <span class="mt-t">Production</span><span class="mt-s">Atelier et machines</span>
-              </label>
-              <label class="metier reveal" data-from="bottom" style="--c:#8b5cf6;--d:3">
-                <input type="radio" name="metier" value="pme">
-                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
-                  <path class="ln" d="M10 84h100"/>
-                  <rect class="fl mt-bar" x="18" y="54" width="14" height="30" rx="2" style="--k:0"/>
-                  <rect class="fl mt-bar o" x="40" y="42" width="14" height="42" rx="2" style="--k:1"/>
-                  <rect class="fl mt-bar" x="62" y="48" width="14" height="36" rx="2" style="--k:2"/>
-                  <rect class="fl mt-bar o" x="84" y="24" width="14" height="60" rx="2" style="--k:3"/>
-                  <path class="ln mt-trend" d="M14 44l26-14 22 8 34-26"/>
-                </svg>
-                <span class="mt-t">PME</span><span class="mt-s">Commerce et services</span>
-              </label>
-              <label class="metier metier--autre reveal" data-from="bottom" style="--c:#e5e5e5;--d:4">
-                <input type="radio" name="metier" value="autre">
-                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
-                  <circle class="ln" cx="60" cy="45" r="30" stroke-dasharray="3 5"/>
-                  <g class="mt-orbit"><circle class="fl" cx="60" cy="15" r="5"/><circle class="fl o" cx="90" cy="45" r="5"/><circle class="fl" cx="60" cy="75" r="5"/><circle class="fl o" cx="30" cy="45" r="5"/></g>
-                  <circle class="fl" cx="60" cy="45" r="8"/>
-                </svg>
-                <span class="mt-t">Autre</span><span class="mt-s">Sur mesure</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="guide-step" data-step2>
-            <legend><span class="guide-num">2</span> Ce que vous cherchez</legend>
-            <div class="besoins">
-              <label class="besoin"><input type="radio" name="besoin" value="erp"><span class="bs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="bs-t">Un ERP complet</span><span class="bs-s">Tout au même endroit</span></label>
-              <label class="besoin"><input type="radio" name="besoin" value="outil"><span class="bs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11" rx="1.5"/><path d="M17 10v11M11.5 15.5h11"/></svg></span><span class="bs-t">Un outil en plus</span><span class="bs-s">Avec vos logiciels actuels</span></label>
-              <label class="besoin"><input type="radio" name="besoin" value="ia"><span class="bs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><span class="bs-t">Un assistant IA</span><span class="bs-s">Il répond avec vos chiffres</span></label>
-            </div>
-          </fieldset>
-
-          <div class="guide-result" data-result aria-live="polite" hidden></div>
-        </form>
       </div>
     </section>
 
@@ -241,19 +163,11 @@
               <span class="dc-go">Voir la démo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
             </a>
           </li>
-          <li class="demo-card reveal" data-from="bottom" style="--c:#a3e635;--dx:0;--dy:220" data-card="usine">
+          <li class="demo-card reveal" data-from="right" style="--c:#a3e635;--dx:160;--dy:0" data-card="usine">
             <a href="/demo/usine/">
               <span class="dc-shot dc-shot--dark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               <span class="dc-name">Loop‑Usine</span>
               <span class="dc-text">La ligne en direct.</span>
-              <span class="dc-go">Voir la démo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-            </a>
-          </li>
-          <li class="demo-card reveal" data-from="right" style="--c:#8b5cf6;--dx:160;--dy:0" data-card="gestion">
-            <a href="/demo/gestion/">
-              <span class="dc-shot dc-shot--rail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="dc-name">Loop‑Gestion</span>
-              <span class="dc-text">Ventes, stock, achats.</span>
               <span class="dc-go">Voir la démo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
             </a>
           </li>
@@ -262,20 +176,6 @@
       </div>
     </section>
 
-    <!-- 6. Tout peut être réuni dans un seul ERP -->
-    <section class="hub-merge on-dark" data-theme="dark" data-merge aria-labelledby="titre-merge">
-      <div class="merge-pin">
-        <div class="merge-art" aria-hidden="true">
-          <span class="mg" style="--c:#f5a524;--x:-1;--y:-1">BTP</span>
-          <span class="mg" style="--c:#4f7cff;--x:1;--y:-1">Artisan</span>
-          <span class="mg" style="--c:#a3e635;--x:-1;--y:1">Usine</span>
-          <span class="mg" style="--c:#8b5cf6;--x:1;--y:1">Gestion</span>
-          <span class="mg-core">Votre ERP</span>
-        </div>
-        <h2 class="merge-title" id="titre-merge">Besoin de tout ? On réunit ces exemples dans un seul ERP.</h2>
-        <a class="btn btn--light" href="mailto:simon.scalvini@erp-loop.fr" data-quote>Demander un devis</a>
-      </div>
-    </section>
   </main>
 
 

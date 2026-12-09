@@ -1,4 +1,4 @@
-/* LOOP · Rubrique Démo : le guide (métier puis besoin), le décor qui suit
+/* LOOP · Rubrique Démo : le guide (choix du métier), le décor qui suit
    la souris et les effets au défilement. Script simple, sans dépendance. */
 (function () {
   "use strict";
@@ -11,60 +11,33 @@
     btp:     { nom: "BTP", demo: "btp", app: "Loop‑BTP", color: "#f5a524" },
     artisan: { nom: "Artisan", demo: "artisan", app: "Loop‑Artisan", color: "#4f7cff" },
     usine:   { nom: "Production", demo: "usine", app: "Loop‑Usine", color: "#a3e635" },
-    pme:     { nom: "PME", demo: "gestion", app: "Loop‑Gestion", color: "#8b5cf6" },
-    autre:   { nom: "Sur mesure", demo: "gestion", app: "Loop‑Gestion", color: "#d4d4d4" }
+    autre:   { nom: "Sur mesure", demo: null, app: "", color: "#d4d4d4" }
   };
 
-  /* ---- Ce que l'on propose, selon le métier et le besoin --------------- */
+  /* ---- Ce que l'on propose, selon le métier --------------- */
   var C = {
     btp: {
-      erp: { t: "Chaque chantier suivi, du devis à la dernière facture.",
-        l: ["Budget et marge par chantier", "Planning des équipes", "Stock de matériaux", "Devis, situations, factures", "Photos depuis le chantier"],
-        a: "<strong>Automatique :</strong> alerte à 90 % du budget." },
-      outil: { t: "Gardez votre logiciel. On ajoute ce qui manque.",
-        l: ["Planning partagé sur téléphone", "Pointage des heures", "Suivi des dépenses", "Import de vos Excel"],
-        a: "<strong>Automatique :</strong> les heures remontent dans le budget." },
-      ia: { t: "Un assistant qui connaît tous vos chantiers.",
-        l: ["« Quel chantier perd de l'argent ? »", "« Il manque quoi lundi ? »", "Alerte météo sur le planning", "Lit les factures fournisseurs"],
-        a: "<strong>Dans la démo :</strong> l'IA décale une équipe à cause de la pluie." }
+      t: "Chaque chantier suivi, du devis à la dernière facture.",
+      l: ["Budget et marge par chantier", "Planning des équipes", "Stock de matériaux", "Devis, situations, factures", "Photos depuis le chantier"],
+      a: "<strong>Automatique :</strong> alerte à 90 % du budget."
     },
     artisan: {
-      erp: { t: "Votre bureau dans la poche.",
-        l: ["Agenda des interventions", "Devis avec vos prix", "Signature sur le téléphone", "Factures et relances", "Fichier clients"],
-        a: "<strong>Automatique :</strong> devis signé = acompte envoyé." },
-      outil: { t: "Juste l'outil qu'il vous faut.",
-        l: ["Devis rapides sur place", "Bons d'intervention avec photos", "Relance des impayés", "Export pour le comptable"],
-        a: "<strong>Automatique :</strong> bon signé = facture prête." },
-      ia: { t: "Un assistant qui fait la paperasse.",
-        l: ["« Fais un devis salle de bain 6 m² »", "« Qui ne m'a pas payé ? »", "Résumé de votre journée", "TVA à déclarer"],
-        a: "<strong>Dans la démo :</strong> un devis complet à partir d'une phrase." }
+      t: "Votre bureau dans la poche.",
+      l: ["Agenda des interventions", "Devis avec vos prix", "Signature sur le téléphone", "Factures et relances", "Fichier clients"],
+      a: "<strong>Automatique :</strong> devis signé = acompte envoyé."
     },
     usine: {
-      erp: { t: "Votre ligne de production, en direct.",
-        l: ["Cadence et TRS en direct", "Ordres de fabrication", "Matières et réassort", "Maintenance des machines", "Qualité et traçabilité"],
-        a: "<strong>Automatique :</strong> machine arrêtée = SMS au technicien." },
-      outil: { t: "Un écran d'atelier relié à votre ERP.",
-        l: ["Écrans de poste", "Déclaration sur tablette", "Carnet de maintenance", "Étiquettes par lot"],
-        a: "<strong>Automatique :</strong> chaque pièce met le stock à jour." },
-      ia: { t: "Un assistant qui surveille la ligne.",
-        l: ["« Pourquoi le TRS a baissé ? »", "Prévoit les ruptures", "Propose l'ordre de passage", "Résumé de fin de poste"],
-        a: "<strong>Dans la démo :</strong> l'IA trouve comment tenir le délai après une panne." }
+      t: "Votre ligne de production, en direct.",
+      l: ["Cadence et TRS en direct", "Ordres de fabrication", "Matières et réassort", "Maintenance des machines", "Qualité et traçabilité"],
+      a: "<strong>Automatique :</strong> machine arrêtée = SMS au technicien."
     },
-    pme: {
-      erp: { t: "Ventes, stock et achats, enfin au même endroit.",
-        l: ["Commandes et factures", "Stock en direct", "Achats et fournisseurs", "CA et marges", "Export Excel et comptable"],
-        a: "<strong>Automatique :</strong> stock bas = commande prête." },
-      outil: { t: "On relie vos outils au lieu de tout changer.",
-        l: ["Un tableau de bord commun", "Réassort automatique", "Commandes en ligne", "Import et export Excel"],
-        a: "<strong>Automatique :</strong> plus de double saisie." },
-      ia: { t: "Un assistant qui répond avec vos chiffres.",
-        l: ["« Quel produit rapporte le plus ? »", "« Combien le mois prochain ? »", "Prépare les commandes", "Classe les factures reçues"],
-        a: "<strong>Dans la démo :</strong> l'IA prévoit les ventes et prépare l'achat." }
+    autre: {
+      t: "Votre métier est différent&nbsp;? On construit le vôtre.",
+      l: ["Vos étapes, vos documents", "Achats et fournisseurs", "Stock et commandes", "Tableaux de bord", "Un assistant IA sur vos chiffres"],
+      a: "<strong>Le mieux :</strong> regardez une démo proche, puis parlons de la vôtre."
     }
   };
-  C.autre = C.pme;
 
-  var BESOINS = { erp: "ERP complet", outil: "Outil en plus", ia: "Assistant IA" };
   var ARROW = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
   var form = document.querySelector("[data-guide]");
@@ -72,20 +45,14 @@
   var hub = document.querySelector(".hub");
 
   if (form) {
-    var step2 = form.querySelector("[data-step2]");
     var result = form.querySelector("[data-result]");
-    step2.setAttribute("data-locked", "");
 
     form.addEventListener("submit", function (e) { e.preventDefault(); });
     form.addEventListener("change", function (e) {
       var m = form.elements.metier.value;
-      var b = form.elements.besoin.value;
-      if (e.target.name === "metier") {
-        step2.removeAttribute("data-locked");
-        highlight(m);
-        if (!b) scrollToEl(step2);
-      }
-      if (m && b) show(m, b, e.target.name === "besoin");
+      if (!m) return;
+      highlight(m);
+      show(m);
     });
   }
 
@@ -104,18 +71,20 @@
     });
   }
 
-  function show(m, b, jump) {
-    var meta = METIERS[m], c = C[m][b];
+  function show(m) {
+    var meta = METIERS[m], c = C[m], jump = false;
     result.style.setProperty("--c", meta.color);
     result.innerHTML =
       '<div class="gr-head">' +
-        '<span class="gr-tag">' + meta.nom + " · " + BESOINS[b] + "</span>" +
+        '<span class="gr-tag">' + meta.nom + "</span>" +
         '<h3 class="gr-title">' + c.t + "</h3>" +
       "</div>" +
       '<ul class="gr-list">' + c.l.map(function (x, k) { return '<li style="--k:' + k + '">' + x + "</li>"; }).join("") + "</ul>" +
       '<p class="gr-auto">' + c.a + "</p>" +
       '<div class="gr-actions">' +
-        '<a class="btn btn--accent" href="/demo/' + meta.demo + '/">Voir la démo ' + meta.app + " " + ARROW + "</a>" +
+        (meta.demo
+          ? '<a class="btn btn--accent" href="/demo/' + meta.demo + '/">Voir la démo ' + meta.app + " " + ARROW + "</a>"
+          : '<a class="btn btn--accent" href="/demo/#demos">Voir toutes les démos ' + ARROW + "</a>") +
         '<a class="btn btn--ghost-light" href="mailto:simon.scalvini@erp-loop.fr" data-quote>Demander un devis</a>' +
       "</div>";
     if (result.hidden) { result.hidden = false; jump = true; }
@@ -167,7 +136,6 @@
   /* ---- Effets liés au défilement ------------------------------------- */
   var dpin = document.querySelector("[data-dpin]");
   var dcards = dpin ? dpin.querySelectorAll(".demo-card") : [];
-  var merge = document.querySelector("[data-merge]");
   var bigQuery = window.matchMedia("(min-width: 1024px) and (min-height: 760px)");
 
   var setPin = function () {
@@ -176,7 +144,6 @@
       dpin.classList.toggle("is-pinned", on);
       if (!on) dcards.forEach(function (c) { c.style.removeProperty("--q"); });
     }
-    if (merge) merge.classList.toggle("is-pinned", !reduce);
   };
   setPin();
   bigQuery.addEventListener("change", setPin);
@@ -195,10 +162,6 @@
         var q = clamp((p - 0.02 - i * 0.13) / 0.3, 0, 1);
         card.style.setProperty("--q", (1 - Math.pow(1 - q, 3)).toFixed(4));
       });
-    }
-    if (merge && merge.classList.contains("is-pinned")) {
-      var m = clamp((progress(merge) - 0.1) / 0.6, 0, 1);
-      merge.style.setProperty("--m", (m * m * (3 - 2 * m)).toFixed(4));
     }
   };
   if (!reduce) {

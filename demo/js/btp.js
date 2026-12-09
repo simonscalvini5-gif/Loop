@@ -3,6 +3,8 @@
    Chantiers, budgets, planning des équipes, matériaux
    ========================================================================== */
 import { createApp, esc, eur, num, pct, icon, bars, ring, sum, clamp, uid, draggable } from "./core.js";
+import { addAchats } from "./achats.js";
+const DAY_A = 864e5;
 
 /* Semaines affichées dans le planning : à partir de la semaine en cours */
 const WEEKS = 10;
@@ -424,5 +426,20 @@ cfg.script = [
   { title: "Tout ce qui se répète est automatisé", text: "Alertes, factures, commandes, rapports clients : chaque règle travaille pour vous, et <b>tout est tracé</b> dans le journal.",
     steps: [{ go: "auto", wait: 1500 }, { hover: ".switch", wait: 1200 }, { scroll: ".card:nth-child(2) .list", wait: 2400 }] },
 ];
+
+addAchats(cfg, (now) => ({
+  fourn: [
+    { n: "Point.P Lyon Sud", cat: "Ciment, parpaings", delai: "48 h", ok: 94 },
+    { n: "Béton Rhône Centrale", cat: "Béton prêt à l'emploi", delai: "24 h", ok: 97 },
+    { n: "Matériaux Rhône", cat: "Acier, treillis", delai: "3 jours", ok: 71 },
+    { n: "Loxam Vénissieux", cat: "Location de matériel", delai: "24 h", ok: 88 },
+  ],
+  pos: [
+    { id: "BC-0318", f: "Matériaux Rhône", n: "Treillis soudé ST25", q: 40, u: "panneaux", pu: 38, due: now - 1 * DAY_A, st: "envoye" },
+    { id: "BC-0319", f: "Point.P Lyon Sud", n: "Parpaings 20×50", q: 600, u: "u", pu: 1.6, due: now + 2 * DAY_A, st: "envoye" },
+    { id: "BC-0317", f: "Loxam Vénissieux", n: "Mini-pelle 2,5 t (1 semaine)", q: 1, u: "location", pu: 690, due: now + 1 * DAY_A, st: "envoye" },
+    { id: "BC-0315", f: "Béton Rhône Centrale", n: "Béton C25/30", q: 18, u: "m³", pu: 112, due: now - 3 * DAY_A, st: "recu" },
+  ],
+}));
 
 createApp(cfg);

@@ -172,18 +172,9 @@
   padding: 0; margin-bottom: 24px;
   font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em;
 }
-.guide-num {
-  display: inline-grid; place-items: center;
-  width: 32px; height: 32px; border-radius: 50%;
-  background: var(--c-black); color: var(--c-white);
-  font-size: 0.875rem; font-weight: 600;
-}
-.guide-step[data-locked] { opacity: 0.3; pointer-events: none; }
-
 /* Cartes métier : illustration animée sur fond noir */
 .metiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (min-width: 760px) { .metiers { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1100px) { .metiers { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 760px) { .metiers { grid-template-columns: repeat(4, 1fr); } }
 .metier {
   --c: #fff;
   position: relative;
@@ -239,29 +230,6 @@
 .mt-belt { clip-path: inset(0 0 0 0); }
 .metier .mt-art { clip-path: inset(-20px 0 -20px 0); }
 
-/* Besoin */
-.besoins { display: grid; gap: 10px; }
-@media (min-width: 760px) { .besoins { grid-template-columns: repeat(3, 1fr); } }
-.besoin {
-  position: relative;
-  display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center;
-  padding: 20px;
-  border: 1px solid var(--c-line); border-radius: 16px;
-  background: var(--c-white);
-  cursor: pointer;
-  transition: border-color .3s, transform .5s var(--ease-out), box-shadow .5s var(--ease-out), background .3s, color .3s;
-}
-.besoin:hover { border-color: var(--c-black); transform: translateY(-3px); }
-.besoin input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.besoin:has(input:focus-visible) { outline: 2px solid var(--c-black); outline-offset: 3px; }
-.besoin:has(input:checked) { background: var(--c-black); color: var(--c-white); border-color: var(--c-black); box-shadow: 0 20px 40px -24px rgba(0,0,0,.6); }
-.bs-ico { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--c-soft); transition: background .3s, color .3s; }
-.besoin:has(input:checked) .bs-ico { background: var(--c-acc); color: var(--c-black); }
-.bs-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.bs-t { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
-.bs-s { font-size: var(--fs-small); color: var(--c-text-2); transition: color .3s; }
-.besoin:has(input:checked) .bs-s { color: var(--c-dark-text-2); }
-
 /* Résultat */
 .guide-result {
   --c: var(--c-acc);
@@ -305,8 +273,7 @@
 
 /* 5. Démos (section bloquée, cartes qui arrivent) ------------------------ */
 .demo-cards { display: grid; gap: 16px; padding: 0; margin: 0; list-style: none; }
-@media (min-width: 700px) { .demo-cards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1160px) { .demo-cards { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 760px) { .demo-cards { grid-template-columns: repeat(3, 1fr); } }
 .demo-card a {
   display: grid; gap: 6px; height: 100%; align-content: start;
   padding: 14px 14px 22px;
@@ -355,36 +322,16 @@
 .dc-go svg { transition: transform 0.4s var(--ease-out); }
 .demo-card a:hover .dc-go svg { transform: translateX(4px); }
 
-/* 6. Tout réunir dans un seul ERP --------------------------------------- */
-.hub-merge { --m: 0; position: relative; background: var(--c-deep); color: var(--c-white); }
-.merge-pin { display: grid; justify-items: center; gap: 36px; padding: var(--section-y) var(--gutter); text-align: center; }
-.js .hub-merge.is-pinned { height: 220vh; }
-.js .hub-merge.is-pinned .merge-pin { position: sticky; top: 0; min-height: 100vh; align-content: center; padding-block: calc(var(--header-h) + 20px) 40px; }
-.merge-art { position: relative; width: min(560px, 100%); height: 260px; }
-.mg, .mg-core {
-  position: absolute; left: 50%; top: 50%;
-  padding: 14px 22px; border-radius: 999px;
-  font-weight: 600; white-space: nowrap;
-}
-.mg {
-  background: color-mix(in oklab, var(--c) 16%, #0b0b0b);
-  border: 1px solid color-mix(in oklab, var(--c) 60%, transparent);
-  color: var(--c-white);
-  transform: translate(-50%, -50%) translate(calc(var(--x) * (1 - var(--m)) * min(190px, 34vw)), calc(var(--y) * (1 - var(--m)) * 90px)) scale(calc(1 - var(--m) * .5));
-  opacity: calc(1 - var(--m) * .9);
-}
-.mg::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c); vertical-align: middle; }
-.mg-core {
-  background: var(--c-white); color: var(--c-black);
-  font-size: 1.25rem; padding: 18px 30px;
-  transform: translate(-50%, -50%) scale(calc(.4 + var(--m) * .6));
-  opacity: calc(var(--m) * 1.4);
-  box-shadow: 0 0 calc(var(--m) * 80px) color-mix(in oklab, #8b5cf6 60%, transparent);
-}
-.merge-title { max-width: 16em; font-size: clamp(1.875rem, 3.4vw + 0.6rem, 3.5rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; color: var(--c-white); }
-
 @media (prefers-reduced-motion: reduce) {
   .hx-scene, .hx-scene *, .hub-web::before, .node, .dc-shot--dark i:nth-child(4), .mt-art * { animation: none !important; }
   .guide-result, .gr-list li { animation: none; }
-  .hub-merge { --m: 1; }
 }
+
+/* Page « Trouver ma démo » --------------------------------------------- */
+.hub-guide--page { padding-top: calc(var(--header-h) + clamp(40px, 7vw, 96px)); min-height: 100vh; }
+.hub-guide--page .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.hub-guide--page h1 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; }
+.guide-lead { margin-top: 14px; font-size: 1.125rem; color: var(--c-text-2); }
+.guide-all { margin-top: clamp(28px, 4vw, 44px); text-align: center; }
+.guide-all .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.guide-result[hidden] { display: none; }
