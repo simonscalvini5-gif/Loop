@@ -165,7 +165,6 @@
   }
 
   /* ---- Effets liés au défilement ------------------------------------- */
-  var pars = document.querySelectorAll("[data-par]");
   var dpin = document.querySelector("[data-dpin]");
   var dcards = dpin ? dpin.querySelectorAll(".demo-card") : [];
   var merge = document.querySelector("[data-merge]");
@@ -190,11 +189,6 @@
   var frame = function () {
     var vh = window.innerHeight;
     if (hero) hero.style.setProperty("--sp", clamp(window.scrollY / vh, 0, 1).toFixed(4));
-    pars.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      el.style.setProperty("--pp", clamp(((r.top + r.height / 2) - vh / 2) / vh, -1, 1).toFixed(4));
-    });
     if (dpin && dpin.classList.contains("is-pinned")) {
       var p = progress(dpin);
       dcards.forEach(function (card, i) {
@@ -215,36 +209,4 @@
     frame();
   }
 
-  /* ---- Les règles automatiques s'allument une à une ------------------ */
-  var rules = document.querySelector("[data-rules]");
-  var chat = document.querySelector("[data-chat]");
-
-  function onVisible(el, fn) {
-    if (!el) return;
-    if (!("IntersectionObserver" in window) || reduce) { fn(); return; }
-    var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { io.disconnect(); fn(); }
-    }, { threshold: 0.4 });
-    io.observe(el);
-  }
-
-  onVisible(rules, function () {
-    var items = rules.querySelectorAll("li");
-    if (reduce) { items.forEach(function (li) { li.classList.add("on"); }); return; }
-    items.forEach(function (li, i) { setTimeout(function () { li.classList.add("on"); }, 350 + i * 450); });
-    var k = 0;
-    setTimeout(function next() {
-      items.forEach(function (li) { li.classList.remove("fire"); });
-      items[k % items.length].classList.add("fire");
-      k++;
-      setTimeout(next, 1800);
-    }, 350 + items.length * 450);
-  });
-
-  onVisible(chat, function () {
-    chat.querySelectorAll("p").forEach(function (p, i) {
-      if (reduce) { p.classList.add("in"); return; }
-      setTimeout(function () { p.classList.add("in"); }, 300 + i * 1100);
-    });
-  });
 })();

@@ -103,6 +103,7 @@
               <li><a href="#methode">Notre processus</a></li>
               <li><a href="#offre">Offre</a></li>
               <li><a href="#faq">FAQ</a></li>
+              <li><a href="#possible">Tout ce qu'un ERP peut faire</a></li>
             </ul>
           </li>
           <li class="nav-group">
@@ -113,7 +114,6 @@
               <li><a href="/demo/artisan/"><i style="--c:#4f7cff"></i>Loop‑Artisan</a></li>
               <li><a href="/demo/usine/"><i style="--c:#a3e635"></i>Loop‑Usine</a></li>
               <li><a href="/demo/gestion/"><i style="--c:#8b5cf6"></i>Loop‑Gestion</a></li>
-              <li><a href="/demo/#possible">Tout ce qu'un ERP peut faire</a></li>
             </ul>
           </li>
         </ul>
@@ -223,8 +223,7 @@
     <!-- ====================================================================
          2. LA SOLUTION
          ==================================================================== -->
-    <section class="section solution" id="solution" aria-labelledby="titre-solution" data-pin>
-      <div class="solution-pin">
+    <section class="section solution" id="solution" aria-labelledby="titre-solution">
       <div class="container">
         <div class="section-head">
           <div>
@@ -232,51 +231,103 @@
           </div>
         </div>
 
-        <ul class="features">
-          <li class="feature reveal" data-from="left" style="--d:0">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M3 9h20v18H3zM23 15h8l6 6v6H23z"/><circle cx="10" cy="29" r="3" fill="#fff"/><circle cx="30" cy="29" r="3" fill="#fff"/></svg>
-            </span>
-            <h3>Fournisseurs</h3>
-            <p>Coordonnées, conditions, historique des achats : toutes les informations réunies sur une fiche.</p>
-          </li>
-          <li class="feature reveal" data-from="bottom" style="--d:0">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M20 4l15 7v18l-15 7-15-7V11zM5 11l15 7 15-7M20 18v18M12.5 7.5l15 7"/></svg>
-            </span>
-            <h3>Stock et alertes</h3>
-            <p>Ce qui entre, ce qui sort, ce qui reste. Vous fixez un seuil, l'application vous prévient avant la rupture.</p>
-          </li>
-          <li class="feature reveal" data-from="right" style="--d:0">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><rect x="4" y="7" width="32" height="29" rx="2"/><path d="M4 15h32M12 4v6M28 4v6M9 21h10M9 27h16M23 21h8"/></svg>
-            </span>
-            <h3>Planification</h3>
-            <p>Chantiers, ordres de fabrication, interventions : planifiez, affectez les équipes et suivez l'avancement.</p>
-          </li>
-          <li class="feature reveal" data-from="left" style="--d:1">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 35h32M9 35V23M17 35V14M25 35V26M33 35V7"/></svg>
-            </span>
-            <h3>Tableaux de bord</h3>
-            <p>Vos dépenses par fournisseur, par projet et par mois, en un coup d'œil.</p>
-          </li>
-          <li class="feature reveal" data-from="bottom" style="--d:1">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M9 4h15l7 7v25H9zM24 4v7h7M20 15v14M14 23l6 6 6-6"/></svg>
-            </span>
-            <h3>Reprise de vos données</h3>
-            <p>Vos fichiers Excel et les données de votre logiciel actuel sont importés. Vous ne repartez pas de zéro.</p>
-          </li>
-          <li class="feature reveal" data-from="right" style="--d:1">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><rect x="11" y="3" width="18" height="34" rx="3"/><path d="M17 32h6"/></svg>
-            </span>
-            <h3>Sur votre téléphone</h3>
-            <p>Consultez et mettez à jour où que vous soyez, sans rien installer de compliqué.</p>
-          </li>
-        </ul>
-      </div>
+        <!-- Les rubriques défilent à gauche ; le visuel de la rubrique en cours
+             reste à l'écran à droite (en haut sur téléphone) -->
+        <div class="sol" data-sol>
+          <div class="sol-stage" aria-hidden="true">
+            <div class="sol-screen">
+              <!-- 1. Tout relié -->
+              <div class="sol-vis sv-web is-on">
+                <span class="node node--c">Votre ERP</span>
+                <span class="node" style="--a:0deg">Clients</span>
+                <span class="node" style="--a:60deg">Fournisseurs</span>
+                <span class="node" style="--a:120deg">Factures</span>
+                <span class="node" style="--a:180deg">Stock</span>
+                <span class="node" style="--a:240deg">Planning</span>
+                <span class="node" style="--a:300deg">Équipe</span>
+              </div>
+              <!-- 2. Stock et automatisations -->
+              <ul class="sol-vis sv-rules">
+                <li><span class="rd-when">Stock sous le seuil</span><span class="rd-then">Commande fournisseur prête</span><i></i></li>
+                <li><span class="rd-when">Devis signé</span><span class="rd-then">Facture d'acompte envoyée</span><i></i></li>
+                <li><span class="rd-when">Facture en retard</span><span class="rd-then">Relance envoyée</span><i></i></li>
+                <li><span class="rd-when">Chaque lundi</span><span class="rd-then">Planning envoyé aux équipes</span><i></i></li>
+              </ul>
+              <!-- 3. Planification -->
+              <div class="sol-vis sv-plan">
+                <div class="sv-days"><span></span><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span></div>
+                <div class="sv-row"><b>Équipe A</b><i style="--s:0;--w:3;--c:#f5a524">Chantier Mora</i></div>
+                <div class="sv-row"><b>Équipe B</b><i style="--s:1;--w:2;--c:#4f7cff">Pose cuisine</i><i style="--s:3;--w:2;--c:#a3e635">Dépannage</i></div>
+                <div class="sv-row"><b>Atelier</b><i style="--s:0;--w:2;--c:#8b5cf6">OF‑1042</i><i style="--s:2;--w:3;--c:#f5a524">OF‑1043</i></div>
+                <div class="sv-row"><b>Julien</b><i style="--s:2;--w:1;--c:#4f7cff">Devis</i><i style="--s:4;--w:1;--c:#a3e635">SAV</i></div>
+              </div>
+              <!-- 4. Tableaux de bord -->
+              <div class="sol-vis sv-dash">
+                <div class="sv-kpis"><p><small>Chiffre d'affaires</small><b>128 450 €</b></p><p><small>Marge</small><b>34 %</b></p></div>
+                <div class="sv-bars"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:74%"></i><i style="--h:70%"></i><i style="--h:88%"></i><i style="--h:80%"></i><i style="--h:96%"></i></div>
+              </div>
+              <!-- 5. Assistant IA -->
+              <div class="sol-vis sv-chat">
+                <p class="cd-q">Quel produit rapporte le plus ?</p>
+                <p class="cd-a">Le café Moka : 31 % de marge, 312 ventes ce trimestre.</p>
+                <p class="cd-q">Et qui ne m'a pas payé ?</p>
+                <p class="cd-a">Deux clients, 3 140 €. Je les relance ?</p>
+              </div>
+              <!-- 6. Reprise des données et téléphone -->
+              <div class="sol-vis sv-dev">
+                <span class="sv-xls">Excel<i></i></span>
+                <span class="dv dv--pc"><i></i><i></i><i></i></span>
+                <span class="dv dv--tel"><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="sol-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <ol class="sol-list">
+            <li class="sol-item is-on">
+              <span class="sol-n">01</span>
+              <h3>Tout au même endroit</h3>
+              <p>Clients, fournisseurs, stock, factures : tout est relié. Saisi une fois, utilisé partout.</p>
+            </li>
+            <li class="sol-item">
+              <span class="sol-n">02</span>
+              <h3>Stock et automatisations</h3>
+              <p>Vous fixez la règle, l'ERP s'en charge : commande quand le stock baisse, relance quand une facture traîne.</p>
+            </li>
+            <li class="sol-item">
+              <span class="sol-n">03</span>
+              <h3>Planification</h3>
+              <p>Chantiers, fabrications, interventions : chacun sait où il doit être.</p>
+            </li>
+            <li class="sol-item">
+              <span class="sol-n">04</span>
+              <h3>Tableaux de bord</h3>
+              <p>Ventes, marges, dépenses : vos chiffres à jour, en un coup d'œil.</p>
+            </li>
+            <li class="sol-item">
+              <span class="sol-n">05</span>
+              <h3>Un assistant IA</h3>
+              <p>Posez une question simple, il répond avec vos chiffres.</p>
+            </li>
+            <li class="sol-item">
+              <span class="sol-n">06</span>
+              <h3>Vos données, partout</h3>
+              <p>Vos fichiers Excel sont repris. Ensuite, tout s'ouvre sur ordinateur et téléphone.</p>
+            </li>
+          </ol>
+        </div>
+        <!-- Liste complète, repliée : s'ouvre si le visiteur veut tout voir -->
+        <details class="caps" id="possible">
+          <summary>Tout ce qu'un ERP peut faire<span class="caps-plus" aria-hidden="true"></span></summary>
+          <div class="caps-grid">
+            <div><h3>Vendre</h3><p>Clients · Devis · Signature électronique · Factures et acomptes · Relances · Commandes en ligne · Portail client</p></div>
+            <div><h3>Acheter et stocker</h3><p>Stock en direct · Réassort automatique · Commandes fournisseurs · Étiquettes et QR codes · Inventaire · Plusieurs dépôts</p></div>
+            <div><h3>Produire et réaliser</h3><p>Chantiers · Ordres de fabrication · Qualité et traçabilité · Maintenance · Bons d'intervention · Photos terrain</p></div>
+            <div><h3>L'équipe</h3><p>Planning · Pointage · Congés · Notes de frais · Tournées · Droits d'accès</p></div>
+            <div><h3>Piloter</h3><p>Tableaux de bord · Marges · Prévisions · Trésorerie · Export comptable</p></div>
+            <div><h3>Automatiser</h3><p>Règles automatiques · Assistant IA · Lecture des factures · Emails et SMS · Import Excel · Liaison logiciels</p></div>
+          </div>
+        </details>
       </div>
     </section>
 

@@ -315,6 +315,7 @@ export function createApp(cfg) {
       </div>
       <a class="ribbon-cta" href="${QUOTE}">Le même pour moi</a>
     </div>
+    <div class="mac">
     <div class="screen">
     <div class="app">
       <aside class="side" aria-label="Menu">
@@ -347,7 +348,10 @@ export function createApp(cfg) {
     </div>
     <div class="toasts" aria-live="polite"></div>
     </div>
+    <span class="mac-chin" aria-hidden="true"></span>
     <span class="stand" aria-hidden="true"></span>
+    </div>
+    <span class="island" aria-hidden="true"></span>
     <nav class="tabbar" aria-label="Menu">
       ${cfg.views.map((v) => `<button class="tab" type="button" data-go="${v.id}">${icon(v.icon)}<span>${esc(v.short || v.label)}</span></button>`).join("")}
     </nav>

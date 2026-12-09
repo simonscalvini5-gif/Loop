@@ -366,6 +366,54 @@
   }
 
 
+  /* 11 bis. « Notre solution » : la rubrique au milieu de l'écran s'allume,
+     et le visuel qui reste à l'écran change avec elle. */
+  var sol = document.querySelector("[data-sol]");
+  if (sol) {
+    var solItems = sol.querySelectorAll(".sol-item");
+    var solVis = sol.querySelectorAll(".sol-vis");
+    var solDots = sol.querySelectorAll(".sol-dots i");
+    var solStage = sol.querySelector(".sol-stage");
+    var solCurrent = -1;
+    var setSol = function (n) {
+      if (n === solCurrent) return;
+      solCurrent = n;
+      solItems.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+      solVis.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+      solDots.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+    };
+    setSol(0);
+    onScrollFrame(function () {
+      // Ligne de lecture : milieu de l'écran, ou milieu de la zone sous le
+      // visuel quand celui-ci est en haut (téléphone)
+      var vh = window.innerHeight;
+      var wide = window.innerWidth >= 960;
+      var top = wide ? 0 : solStage.getBoundingClientRect().bottom;
+      var line = top + (vh - top) * 0.5;
+      var best = 0, dist = Infinity;
+      solItems.forEach(function (el, i) {
+        var r = el.getBoundingClientRect();
+        var d = Math.abs(r.top + r.height / 2 - line);
+        if (d < dist) { dist = d; best = i; }
+      });
+      setSol(best);
+    });
+  }
+
+
+  // « Tout ce qu'un ERP peut faire » : la liste s'ouvre quand on y va par le menu
+  var caps = document.getElementById("possible");
+  if (caps && caps.tagName === "DETAILS") {
+    var openCaps = function () { caps.open = true; };
+    if (window.location.hash === "#possible") openCaps();
+    window.addEventListener("hashchange", function () { if (window.location.hash === "#possible") openCaps(); });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href$="#possible"]');
+      if (a) openCaps();
+    }, true);
+  }
+
+
   /* 12. Fenêtre « Demander un devis » --------------------------------------- */
   var quote = document.querySelector("[data-quote-dialog]");
   if (quote && typeof quote.showModal === "function") {
