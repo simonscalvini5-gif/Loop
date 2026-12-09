@@ -1833,3 +1833,15 @@ body.quote-open { overflow: hidden; }
   .js .split .w > span { transform: none; }
   .js .solution.is-pinned { height: auto; }
 }
+
+/* Astérisque « Modifications à tout moment » et sa note */
+.offer-star { margin-left: 2px; font-size: 0.8em; color: var(--c-dark-text-2); }
+.offer-note {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--c-dark-text-2);
+}
+.offer-note span { margin-right: 4px; }
+.offer-card--single .offer-side .check-list { margin-top: 40px; }
+@media (min-width: 960px) { .offer-card--single .offer-side .check-list { margin-top: 0; } }
