@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Démo · LOOP</title>
-  <meta name="description" content="Choisissez votre métier et ce que vous cherchez : ERP complet, outil en complément ou assistant IA. LOOP vous montre une démo animée, sur ordinateur et téléphone.">
+  <meta name="description" content="Les démos LOOP : BTP, artisan, production et gestion. Choisissez votre métier et voyez ce que LOOP peut faire, sur ordinateur et téléphone.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://erp-loop.fr/demo/">
   <meta name="theme-color" content="#050505">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="LOOP">
   <meta property="og:title" content="Démo · LOOP">
-  <meta property="og:description" content="Choisissez votre métier et ce que vous cherchez : ERP complet, outil en complément ou assistant IA. LOOP vous montre une démo animée, sur ordinateur et téléphone.">
+  <meta property="og:description" content="Les démos LOOP : BTP, artisan, production et gestion. Choisissez votre métier et voyez ce que LOOP peut faire, sur ordinateur et téléphone.">
   <meta property="og:url" content="https://erp-loop.fr/demo/">
   <meta property="og:image" content="https://erp-loop.fr/assets/img/og-image.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -51,11 +51,26 @@
 
       <nav class="nav" id="menu" aria-label="Navigation principale">
         <ul class="nav-list">
-          <li><a href="/#solution">Notre solution</a></li>
-          <li><a href="/#methode">Notre processus</a></li>
-          <li><a href="/#offre">Offre</a></li>
-          <li><a href="/#faq">FAQ</a></li>
-          <li><a href="/demo/" aria-current="page">Démo</a></li>
+          <li class="nav-group">
+            <a class="nav-top" href="/#solution">Notre solution <svg class="caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <ul class="nav-sub">
+              <li><a href="/#solution">Ce que nous faisons</a></li>
+              <li><a href="/#methode">Notre processus</a></li>
+              <li><a href="/#offre">Offre</a></li>
+              <li><a href="/#faq">FAQ</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <a class="nav-top" href="/demo/" aria-current="page">Démo <svg class="caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <ul class="nav-sub">
+              <li><a href="/demo/#guide">Trouver ma démo</a></li>
+              <li><a href="/demo/btp/"><i style="--c:#f5a524"></i>Loop‑BTP</a></li>
+              <li><a href="/demo/artisan/"><i style="--c:#4f7cff"></i>Loop‑Artisan</a></li>
+              <li><a href="/demo/usine/"><i style="--c:#a3e635"></i>Loop‑Usine</a></li>
+              <li><a href="/demo/gestion/"><i style="--c:#8b5cf6"></i>Loop‑Gestion</a></li>
+              <li><a href="/demo/#possible">Tout ce qu'un ERP peut faire</a></li>
+            </ul>
+          </li>
         </ul>
         <div class="nav-contact">
           <a href="mailto:simon.scalvini@erp-loop.fr">simon.scalvini@erp-loop.fr</a>
@@ -79,22 +94,48 @@
 
   <main id="contenu" class="hub">
 
-    <!-- 1. Ouverture -->
-    <section class="hub-hero on-dark" data-theme="dark" aria-labelledby="titre-demo">
-      <div class="container">
-        <p class="eyebrow">Démo</p>
-        <h1 id="titre-demo">Voyez ce que LOOP ferait pour vous.</h1>
-        <p class="hub-hero-lead">Deux questions, puis l'exemple le plus proche de votre métier. Chaque démo se joue toute seule, comme une vidéo, sur ordinateur et sur téléphone.</p>
-        <div class="hub-hero-actions">
-          <a class="btn btn--light" href="#guide">Commencer <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a class="btn btn--ghost-light" href="#demos">Voir toutes les démos</a>
+    <!-- 1. Ouverture : un ERP en 3D, flouté, qui tourne en fond -->
+    <section class="hub-hero on-dark" data-theme="dark" data-hero-hub aria-labelledby="titre-demo">
+      <div class="hx" aria-hidden="true">
+        <div class="hx-stage">
+          <div class="hx-scene">
+            <div class="hx-pc">
+              <div class="hx-screen">
+                <div class="hx-side"><i class="hx-logo"></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                <div class="hx-main">
+                  <div class="hx-top"><b></b><span></span><em></em></div>
+                  <div class="hx-kpis">
+                    <div style="--c:#f5a524"><small></small><b data-tick="128450" data-unit=" €">128 450 €</b><i></i></div>
+                    <div style="--c:#4f7cff"><small></small><b data-tick="47">47</b><i></i></div>
+                    <div style="--c:#a3e635"><small></small><b data-tick="92" data-unit=" %">92 %</b><i></i></div>
+                    <div style="--c:#8b5cf6"><small></small><b data-tick="18">18</b><i></i></div>
+                  </div>
+                  <div class="hx-row">
+                    <div class="hx-chart"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:66%"></i><i style="--h:61%"></i><i style="--h:74%"></i><i style="--h:70%"></i><i style="--h:83%"></i><i style="--h:78%"></i><i style="--h:90%"></i><i style="--h:86%"></i><i style="--h:97%"></i></div>
+                    <div class="hx-ring"><span></span></div>
+                  </div>
+                  <div class="hx-list"><p><i></i><b></b><em style="--c:#a3e635"></em></p><p><i></i><b></b><em style="--c:#f5a524"></em></p><p><i></i><b></b><em style="--c:#4f7cff"></em></p><p><i></i><b></b><em style="--c:#8b5cf6"></em></p></div>
+                </div>
+              </div>
+              <div class="hx-foot"></div>
+            </div>
+            <div class="hx-float hx-float--1"><i style="--c:#a3e635"></i>Facture envoyée</div>
+            <div class="hx-float hx-float--2"><i style="--c:#f5a524"></i>Commande préparée</div>
+            <div class="hx-float hx-float--3"><i style="--c:#8b5cf6"></i>Assistant IA</div>
+            <div class="hx-phone"><span></span><span></span><span></span></div>
+          </div>
         </div>
-        <ul class="hub-hero-dots" aria-hidden="true">
-          <li style="--c:#f5a524">Loop‑BTP</li>
-          <li style="--c:#4f7cff">Loop‑Artisan</li>
-          <li style="--c:#a3e635">Loop‑Usine</li>
-          <li style="--c:#8b5cf6">Loop‑PME</li>
-        </ul>
+      </div>
+      <div class="hx-glow" aria-hidden="true"></div>
+      <div class="container hub-hero-in">
+        <h1 class="hub-title" id="titre-demo">
+          <span class="line" style="--i:0"><span>Voyez ce que</span></span>
+          <span class="line" style="--i:1"><span>LOOP peut faire !</span></span>
+        </h1>
+        <div class="hub-hero-actions">
+          <a class="btn btn--light" href="#guide">Trouver ma démo <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="btn btn--ghost-light" href="#demos">Toutes les démos</a>
+        </div>
       </div>
     </section>
 
@@ -102,28 +143,71 @@
     <section class="section hub-guide" id="guide" aria-labelledby="titre-guide">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Le guide</p>
-          <h2 id="titre-guide">Dites-nous qui vous êtes. Nous vous montrons le bon exemple.</h2>
+          <h2 class="split" id="titre-guide">Trouvez votre démo.</h2>
         </div>
 
         <form class="guide" data-guide>
           <fieldset class="guide-step">
             <legend><span class="guide-num">1</span> Votre métier</legend>
-            <div class="guide-choices">
-              <label class="choice" style="--c:#f5a524"><input type="radio" name="metier" value="btp"><span class="choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/></svg></span><span class="choice-t">BTP</span><span class="choice-s">Chantiers, équipes, matériaux</span></label>
-              <label class="choice" style="--c:#4f7cff"><input type="radio" name="metier" value="artisan"><span class="choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z M12 6l6 6"/></svg></span><span class="choice-t">Artisan</span><span class="choice-s">Interventions, devis, factures</span></label>
-              <label class="choice" style="--c:#a3e635"><input type="radio" name="metier" value="usine"><span class="choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V9l6 4V9l6 4V5h6v15z"/></svg></span><span class="choice-t">Production</span><span class="choice-s">Atelier, ligne, machines</span></label>
-              <label class="choice" style="--c:#8b5cf6"><input type="radio" name="metier" value="pme"><span class="choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/></svg></span><span class="choice-t">PME</span><span class="choice-s">Commerce, négoce, services</span></label>
-              <label class="choice" style="--c:#9a9a9a"><input type="radio" name="metier" value="autre"><span class="choice-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="choice-t">Autre</span><span class="choice-s">Votre métier n'est pas listé</span></label>
+            <div class="metiers">
+              <label class="metier reveal" data-from="bottom" style="--c:#f5a524;--d:0">
+                <input type="radio" name="metier" value="btp">
+                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
+                  <path class="ln" d="M28 86V14M10 14h92M28 26l12-12M28 38l12-12"/>
+                  <g class="mt-swing"><path class="ln" d="M84 14v30"/><path class="ln" d="M78 44h12v6a6 6 0 0 1-12 0z"/></g>
+                  <rect class="fl" x="56" y="66" width="20" height="20" rx="1"/><rect class="fl o" x="78" y="66" width="20" height="20" rx="1"/><rect class="fl o" x="67" y="50" width="20" height="14" rx="1"/>
+                </svg>
+                <span class="mt-t">BTP</span><span class="mt-s">Chantiers et équipes</span>
+              </label>
+              <label class="metier reveal" data-from="bottom" style="--c:#4f7cff;--d:1">
+                <input type="radio" name="metier" value="artisan">
+                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
+                  <rect class="ln" x="42" y="6" width="36" height="78" rx="8"/>
+                  <rect class="fl o" x="48" y="16" width="24" height="8" rx="2"/>
+                  <path class="ln mt-sign" d="M48 56c4-10 8-10 9-2s4 8 7-2 5-4 8 0"/>
+                  <path class="ln" d="M48 66h24"/>
+                </svg>
+                <span class="mt-t">Artisan</span><span class="mt-s">Devis et interventions</span>
+              </label>
+              <label class="metier reveal" data-from="bottom" style="--c:#a3e635;--d:2">
+                <input type="radio" name="metier" value="usine">
+                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
+                  <g class="mt-gear"><circle class="ln" cx="96" cy="26" r="10"/><path class="ln" d="M96 12v-4M96 44v-4M82 26h-4M114 26h-4M86 16l-3-3M106 36l3 3M106 16l3-3M86 36l-3 3"/></g>
+                  <path class="ln" d="M6 70h108M6 80h108"/>
+                  <g class="mt-belt"><rect class="fl" x="0" y="56" width="14" height="14" rx="2"/><rect class="fl o" x="40" y="56" width="14" height="14" rx="2"/><rect class="fl" x="80" y="56" width="14" height="14" rx="2"/><rect class="fl o" x="120" y="56" width="14" height="14" rx="2"/></g>
+                </svg>
+                <span class="mt-t">Production</span><span class="mt-s">Atelier et machines</span>
+              </label>
+              <label class="metier reveal" data-from="bottom" style="--c:#8b5cf6;--d:3">
+                <input type="radio" name="metier" value="pme">
+                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
+                  <path class="ln" d="M10 84h100"/>
+                  <rect class="fl mt-bar" x="18" y="54" width="14" height="30" rx="2" style="--k:0"/>
+                  <rect class="fl mt-bar o" x="40" y="42" width="14" height="42" rx="2" style="--k:1"/>
+                  <rect class="fl mt-bar" x="62" y="48" width="14" height="36" rx="2" style="--k:2"/>
+                  <rect class="fl mt-bar o" x="84" y="24" width="14" height="60" rx="2" style="--k:3"/>
+                  <path class="ln mt-trend" d="M14 44l26-14 22 8 34-26"/>
+                </svg>
+                <span class="mt-t">PME</span><span class="mt-s">Commerce et services</span>
+              </label>
+              <label class="metier metier--autre reveal" data-from="bottom" style="--c:#e5e5e5;--d:4">
+                <input type="radio" name="metier" value="autre">
+                <svg class="mt-art" viewBox="0 0 120 90" aria-hidden="true">
+                  <circle class="ln" cx="60" cy="45" r="30" stroke-dasharray="3 5"/>
+                  <g class="mt-orbit"><circle class="fl" cx="60" cy="15" r="5"/><circle class="fl o" cx="90" cy="45" r="5"/><circle class="fl" cx="60" cy="75" r="5"/><circle class="fl o" cx="30" cy="45" r="5"/></g>
+                  <circle class="fl" cx="60" cy="45" r="8"/>
+                </svg>
+                <span class="mt-t">Autre</span><span class="mt-s">Sur mesure</span>
+              </label>
             </div>
           </fieldset>
 
           <fieldset class="guide-step" data-step2>
             <legend><span class="guide-num">2</span> Ce que vous cherchez</legend>
-            <div class="guide-choices guide-choices--3">
-              <label class="choice choice--wide"><input type="radio" name="besoin" value="erp"><span class="choice-t">Un ERP complet</span><span class="choice-s">Tout votre travail au même endroit : clients, ventes, stock, équipe, chiffres.</span></label>
-              <label class="choice choice--wide"><input type="radio" name="besoin" value="outil"><span class="choice-t">Un outil en complément</span><span class="choice-s">Vous gardez vos logiciels. On ajoute l'outil qui manque et on relie le tout.</span></label>
-              <label class="choice choice--wide"><input type="radio" name="besoin" value="ia"><span class="choice-t">Un assistant IA</span><span class="choice-s">Vous posez une question, il répond avec vos chiffres. Il prépare aussi le travail.</span></label>
+            <div class="besoins">
+              <label class="besoin"><input type="radio" name="besoin" value="erp"><span class="bs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="bs-t">Un ERP complet</span><span class="bs-s">Tout au même endroit</span></label>
+              <label class="besoin"><input type="radio" name="besoin" value="outil"><span class="bs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11" rx="1.5"/><path d="M17 10v11M11.5 15.5h11"/></svg></span><span class="bs-t">Un outil en plus</span><span class="bs-s">Avec vos logiciels actuels</span></label>
+              <label class="besoin"><input type="radio" name="besoin" value="ia"><span class="bs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><span class="bs-t">Un assistant IA</span><span class="bs-s">Il répond avec vos chiffres</span></label>
             </div>
           </fieldset>
 
@@ -132,22 +216,21 @@
       </div>
     </section>
 
-    <!-- 3. La trame : ce que l'on peut faire -->
+    <!-- 3. Ce que l'on peut faire -->
     <section class="hub-trame on-dark" data-theme="dark" aria-labelledby="titre-trame">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Ce que nous pouvons faire</p>
-          <h2 id="titre-trame">Un seul outil. Il travaille pendant que vous travaillez.</h2>
+          <h2 class="split" id="titre-trame">Il travaille pendant que vous travaillez.</h2>
         </div>
 
         <ol class="trame">
-          <li class="trame-row reveal">
-            <div class="trame-text">
+          <li class="trame-row">
+            <div class="trame-text reveal" data-from="left">
               <span class="trame-n">01</span>
               <h3>Tout au même endroit</h3>
-              <p>Clients, devis, stock, planning, factures : tout est relié. Une information saisie une fois sert partout. Fini les fichiers Excel qui se contredisent.</p>
+              <p>Saisi une fois, utilisé partout.</p>
             </div>
-            <div class="trame-visual hub-web" aria-hidden="true">
+            <div class="trame-visual hub-web reveal" data-from="right" data-par aria-hidden="true">
               <span class="node node--c">Votre ERP</span>
               <span class="node" style="--a:0deg">Clients</span>
               <span class="node" style="--a:60deg">Devis</span>
@@ -158,42 +241,42 @@
             </div>
           </li>
 
-          <li class="trame-row reveal">
-            <div class="trame-text">
+          <li class="trame-row">
+            <div class="trame-text reveal" data-from="right">
               <span class="trame-n">02</span>
-              <h3>Tout ce qui se répète peut être automatisé</h3>
-              <p>Vous décrivez la règle avec vos mots : « quand ceci arrive, fais cela ». Ensuite, l'ERP s'en charge, tout seul, chaque jour. Vous gardez la main : chaque règle se coupe en un clic.</p>
+              <h3>Tout peut être automatisé</h3>
+              <p>Quand ceci arrive, l'ERP fait cela. Tout seul.</p>
             </div>
-            <ul class="trame-visual rules-demo" data-rules aria-label="Exemples d'automatisations">
-              <li><span class="rd-when">Quand un devis est signé</span><span class="rd-then">la facture d'acompte part toute seule</span><span class="rd-sw" aria-hidden="true"></span></li>
-              <li><span class="rd-when">Quand le stock passe sous le seuil</span><span class="rd-then">la commande est préparée chez le meilleur fournisseur</span><span class="rd-sw" aria-hidden="true"></span></li>
-              <li><span class="rd-when">Quand une facture a 15 jours de retard</span><span class="rd-then">une relance polie est envoyée</span><span class="rd-sw" aria-hidden="true"></span></li>
-              <li><span class="rd-when">Quand une machine s'arrête</span><span class="rd-then">le responsable reçoit un SMS</span><span class="rd-sw" aria-hidden="true"></span></li>
-              <li><span class="rd-when">Chaque lundi à 7 h</span><span class="rd-then">le planning de la semaine part aux équipes</span><span class="rd-sw" aria-hidden="true"></span></li>
+            <ul class="trame-visual rules-demo reveal" data-from="left" data-par data-rules aria-label="Exemples d'automatisations">
+              <li><span class="rd-when">Devis signé</span><span class="rd-then">Facture d'acompte envoyée</span><span class="rd-sw" aria-hidden="true"></span></li>
+              <li><span class="rd-when">Stock bas</span><span class="rd-then">Commande fournisseur prête</span><span class="rd-sw" aria-hidden="true"></span></li>
+              <li><span class="rd-when">Facture en retard</span><span class="rd-then">Relance envoyée</span><span class="rd-sw" aria-hidden="true"></span></li>
+              <li><span class="rd-when">Machine arrêtée</span><span class="rd-then">SMS au technicien</span><span class="rd-sw" aria-hidden="true"></span></li>
+              <li><span class="rd-when">Chaque lundi</span><span class="rd-then">Planning envoyé aux équipes</span><span class="rd-sw" aria-hidden="true"></span></li>
             </ul>
           </li>
 
-          <li class="trame-row reveal">
-            <div class="trame-text">
+          <li class="trame-row">
+            <div class="trame-text reveal" data-from="left">
               <span class="trame-n">03</span>
-              <h3>De l'IA pour simplifier, pas pour compliquer</h3>
-              <p>Un assistant intégré à votre ERP. Il connaît vos données et répond en français : combien on me doit, ce qui manque en stock, le chantier qui dérape. Il peut aussi rédiger un devis, lire une facture fournisseur ou résumer la semaine.</p>
+              <h3>Une IA qui simplifie</h3>
+              <p>Posez une question, elle répond avec vos chiffres.</p>
             </div>
-            <div class="trame-visual chat-demo" data-chat aria-label="Exemple de conversation avec l'assistant">
+            <div class="trame-visual chat-demo reveal" data-from="right" data-par data-chat aria-label="Exemple de conversation avec l'assistant">
               <p class="cd-q">Combien nos clients nous doivent-ils ?</p>
-              <p class="cd-a">7 420 € au total. Deux factures ont plus de 30 jours : Dupont (2 180 €) et Atelier Mora (960 €). Je prépare les relances ?</p>
-              <p class="cd-q">Oui, envoie-les.</p>
-              <p class="cd-a">C'est fait. Je vous préviens dès qu'un paiement arrive.</p>
+              <p class="cd-a">7 420 €. Deux factures ont plus de 30 jours. Je relance ?</p>
+              <p class="cd-q">Oui.</p>
+              <p class="cd-a">C'est fait ✓</p>
             </div>
           </li>
 
-          <li class="trame-row reveal">
-            <div class="trame-text">
+          <li class="trame-row">
+            <div class="trame-text reveal" data-from="right">
               <span class="trame-n">04</span>
-              <h3>Au bureau, à l'atelier, sur le chantier</h3>
-              <p>Votre ERP s'ouvre dans le navigateur, sur ordinateur, tablette et téléphone. Rien à installer. Chacun voit ce qui le concerne, selon ses droits.</p>
+              <h3>Partout</h3>
+              <p>Ordinateur, tablette, téléphone. Rien à installer.</p>
             </div>
-            <div class="trame-visual devices" aria-hidden="true">
+            <div class="trame-visual devices reveal" data-from="left" data-par aria-hidden="true">
               <span class="dv dv--pc"><i></i><i></i><i></i></span>
               <span class="dv dv--tab"><i></i><i></i></span>
               <span class="dv dv--tel"><i></i><i></i></span>
@@ -207,138 +290,145 @@
     <section class="section hub-modules" id="possible" aria-labelledby="titre-modules">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">La liste complète</p>
-          <h2 id="titre-modules">Tout ce qu'un ERP peut faire pour vous.</h2>
-          <p class="lead">Vous ne prenez que ce qui vous sert. On commence petit, on ajoute le reste quand vous en avez besoin. <span class="mod-hint" data-mod-hint hidden>En couleur : l'essentiel pour votre métier.</span></p>
+          <h2 class="split" id="titre-modules">Tout ce qu'un ERP peut faire.</h2>
         </div>
 
         <div class="mods" data-mods>
-          <section class="mod-group">
+          <section class="mod-group reveal" style="--d:0">
             <h3>Vendre</h3>
             <ul>
-              <li data-m="btp artisan pme">Fichier clients et prospects</li>
-              <li data-m="btp artisan pme usine">Devis en quelques clics</li>
+              <li data-m="btp artisan pme">Clients et prospects</li>
+              <li data-m="btp artisan pme usine">Devis</li>
               <li data-m="btp artisan">Signature électronique</li>
               <li data-m="btp artisan pme usine">Factures et acomptes</li>
-              <li data-m="btp artisan pme">Relances automatiques</li>
+              <li data-m="btp artisan pme">Relances</li>
               <li data-m="pme">Commandes en ligne</li>
               <li data-m="pme">Portail client</li>
               <li>Catalogue et tarifs</li>
             </ul>
           </section>
-          <section class="mod-group">
+          <section class="mod-group reveal" style="--d:1">
             <h3>Acheter et stocker</h3>
             <ul>
-              <li data-m="btp pme usine">Stock en temps réel</li>
-              <li data-m="pme usine">Réapprovisionnement automatique</li>
+              <li data-m="btp pme usine">Stock en direct</li>
+              <li data-m="pme usine">Réassort automatique</li>
               <li data-m="btp pme usine">Commandes fournisseurs</li>
-              <li data-m="pme">Comparaison des fournisseurs</li>
+              <li data-m="pme">Comparaison fournisseurs</li>
               <li data-m="usine pme">Étiquettes et QR codes</li>
               <li>Inventaire au téléphone</li>
               <li>Plusieurs dépôts</li>
             </ul>
           </section>
-          <section class="mod-group">
+          <section class="mod-group reveal" style="--d:2">
             <h3>Produire et réaliser</h3>
             <ul>
               <li data-m="btp">Suivi des chantiers</li>
-              <li data-m="btp">Budget et marge par chantier</li>
+              <li data-m="btp">Marge par chantier</li>
               <li data-m="usine">Ordres de fabrication</li>
-              <li data-m="usine">Suivi de la ligne en direct</li>
+              <li data-m="usine">Ligne en direct</li>
               <li data-m="usine">Qualité et traçabilité</li>
-              <li data-m="usine btp">Maintenance des machines</li>
+              <li data-m="usine btp">Maintenance</li>
               <li data-m="artisan">Bons d'intervention</li>
-              <li data-m="artisan btp">Photos et rapports terrain</li>
+              <li data-m="artisan btp">Photos et rapports</li>
             </ul>
           </section>
-          <section class="mod-group">
+          <section class="mod-group reveal" style="--d:0">
             <h3>L'équipe</h3>
             <ul>
-              <li data-m="btp artisan usine">Planning des équipes</li>
+              <li data-m="btp artisan usine">Planning</li>
               <li data-m="btp artisan">Pointage des heures</li>
-              <li>Congés et absences</li>
+              <li>Congés</li>
               <li data-m="btp">Notes de frais</li>
-              <li data-m="artisan btp">Tournées et géolocalisation</li>
-              <li>Droits d'accès par personne</li>
+              <li data-m="artisan btp">Tournées et GPS</li>
+              <li>Droits d'accès</li>
             </ul>
           </section>
-          <section class="mod-group">
+          <section class="mod-group reveal" style="--d:1">
             <h3>Piloter</h3>
             <ul>
-              <li data-m="btp artisan pme usine">Tableau de bord du jour</li>
-              <li data-m="pme">Chiffre d'affaires et marges</li>
-              <li data-m="pme">Prévisions de ventes</li>
-              <li data-m="artisan pme">Trésorerie et rapprochement bancaire</li>
-              <li data-m="artisan pme">Export pour le comptable</li>
-              <li data-m="usine">Rendement des machines (TRS)</li>
+              <li data-m="btp artisan pme usine">Tableau de bord</li>
+              <li data-m="pme">CA et marges</li>
+              <li data-m="pme">Prévisions</li>
+              <li data-m="artisan pme">Trésorerie et banque</li>
+              <li data-m="artisan pme">Export comptable</li>
+              <li data-m="usine">Rendement machines</li>
             </ul>
           </section>
-          <section class="mod-group">
+          <section class="mod-group reveal" style="--d:2">
             <h3>Automatiser et connecter</h3>
             <ul>
               <li data-m="btp artisan pme usine">Règles automatiques</li>
               <li data-m="btp artisan pme usine">Assistant IA</li>
-              <li>Lecture des factures fournisseurs</li>
-              <li>Emails et SMS automatiques</li>
-              <li>Documents rangés et retrouvés</li>
-              <li>Import de vos fichiers Excel</li>
-              <li>Liaison avec vos logiciels (API)</li>
-              <li>Plusieurs sociétés ou sites</li>
+              <li>Lecture des factures</li>
+              <li>Emails et SMS</li>
+              <li>Documents</li>
+              <li>Import Excel</li>
+              <li>Liaison logiciels (API)</li>
+              <li>Multi-sociétés</li>
             </ul>
           </section>
         </div>
       </div>
     </section>
 
-    <!-- 5. Les démos -->
-    <section class="section hub-demos" id="demos" aria-labelledby="titre-demos">
+    <!-- 5. Les démos (la section reste à l'écran, les cartes arrivent) -->
+    <section class="section hub-demos" id="demos" aria-labelledby="titre-demos" data-dpin>
+      <div class="dpin">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Les démos</p>
-          <h2 id="titre-demos">Quatre entreprises inventées. Quatre outils très différents.</h2>
-          <p class="lead">Chaque démo se joue toute seule. En haut de l'écran, passez de la vue ordinateur à la vue téléphone.</p>
+          <h2 class="split" id="titre-demos">Nos démos.</h2>
         </div>
 
         <ul class="demo-cards">
-          <li class="demo-card" style="--c:#f5a524" data-card="btp">
+          <li class="demo-card reveal" data-from="left" style="--c:#f5a524;--dx:-160;--dy:0" data-card="btp">
             <a href="/demo/btp/">
               <span class="dc-shot dc-shot--top" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="dc-meta">BTP</span>
               <span class="dc-name">Loop‑BTP</span>
-              <span class="dc-text">Chantiers, budget, planning des équipes et matériaux. Barre de menu en haut, vue chantier par chantier.</span>
+              <span class="dc-text">Chantiers, budget, planning.</span>
               <span class="dc-go">Voir la démo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
             </a>
           </li>
-          <li class="demo-card" style="--c:#4f7cff" data-card="artisan">
+          <li class="demo-card reveal" data-from="bottom" style="--c:#4f7cff;--dx:0;--dy:160" data-card="artisan">
             <a href="/demo/artisan/">
               <span class="dc-shot dc-shot--tel" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="dc-meta">Artisan</span>
               <span class="dc-name">Loop‑Artisan</span>
-              <span class="dc-text">Pensé d'abord pour le téléphone : agenda, devis signé sur place, acompte envoyé tout seul.</span>
+              <span class="dc-text">Devis signé sur place.</span>
               <span class="dc-go">Voir la démo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
             </a>
           </li>
-          <li class="demo-card" style="--c:#a3e635" data-card="usine">
+          <li class="demo-card reveal" data-from="bottom" style="--c:#a3e635;--dx:0;--dy:220" data-card="usine">
             <a href="/demo/usine/">
               <span class="dc-shot dc-shot--dark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="dc-meta">Ligne de production</span>
               <span class="dc-name">Loop‑Usine</span>
-              <span class="dc-text">Salle de contrôle en mode sombre : la ligne en direct, les ordres de fabrication, les pannes et la maintenance.</span>
+              <span class="dc-text">La ligne en direct.</span>
               <span class="dc-go">Voir la démo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
             </a>
           </li>
-          <li class="demo-card" style="--c:#8b5cf6" data-card="pme">
-            <a href="/demo/pme/">
+          <li class="demo-card reveal" data-from="right" style="--c:#8b5cf6;--dx:160;--dy:0" data-card="gestion">
+            <a href="/demo/gestion/">
               <span class="dc-shot dc-shot--rail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="dc-meta">PME · négoce</span>
-              <span class="dc-name">Loop‑PME</span>
-              <span class="dc-text">Ventes, stock, achats et chiffres. Une commande client fait baisser le stock, et l'achat se prépare tout seul.</span>
+              <span class="dc-name">Loop‑Gestion</span>
+              <span class="dc-text">Ventes, stock, achats.</span>
               <span class="dc-go">Voir la démo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
             </a>
           </li>
         </ul>
+      </div>
+      </div>
+    </section>
 
-        <p class="hub-note">Ces entreprises et ces chiffres sont inventés. Votre ERP sera conçu pour vous : il ne ressemblera à aucun de ces exemples.</p>
+    <!-- 6. Tout peut être réuni dans un seul ERP -->
+    <section class="hub-merge on-dark" data-theme="dark" data-merge aria-labelledby="titre-merge">
+      <div class="merge-pin">
+        <div class="merge-art" aria-hidden="true">
+          <span class="mg" style="--c:#f5a524;--x:-1;--y:-1">BTP</span>
+          <span class="mg" style="--c:#4f7cff;--x:1;--y:-1">Artisan</span>
+          <span class="mg" style="--c:#a3e635;--x:-1;--y:1">Usine</span>
+          <span class="mg" style="--c:#8b5cf6;--x:1;--y:1">Gestion</span>
+          <span class="mg-core">Votre ERP</span>
+        </div>
+        <h2 class="merge-title" id="titre-merge">Besoin de tout ? On réunit ces exemples dans un seul ERP.</h2>
+        <a class="btn btn--light" href="mailto:simon.scalvini@erp-loop.fr" data-quote>Demander un devis</a>
       </div>
     </section>
   </main>

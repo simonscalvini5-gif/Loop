@@ -154,7 +154,7 @@
   }
 
   // Lien du menu correspondant à la section visible
-  var navLinks = document.querySelectorAll('.nav-list a[href^="#"]');
+  var navLinks = document.querySelectorAll('.nav-sub a[href^="#"]');
   if (navLinks.length && "IntersectionObserver" in window) {
     var linkFor = {};
     navLinks.forEach(function (a) { linkFor[a.getAttribute("href").slice(1)] = a; });
@@ -164,6 +164,9 @@
         if (!link || !entry.isIntersecting) return;
         navLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
         link.setAttribute("aria-current", "true");
+        // La rubrique qui contient ce lien est aussi mise en avant
+        var top = link.closest(".nav-group").querySelector(".nav-top");
+        if (top) top.setAttribute("aria-current", "true");
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(linkFor).forEach(function (id) {

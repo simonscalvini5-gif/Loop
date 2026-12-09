@@ -39,7 +39,7 @@ const cfg = {
   accent: "#a3e635",
   layout: "control",
   theme: "dark",
-  pitch: "Votre ligne de production en direct : cadence, pannes, matières et TRS.",
+  pitch: "Votre ligne de production en direct.",
   accentInk: "#111",
   user: { name: "Sophie Laurent", role: "Responsable de production", initials: "SL" },
   finish: "Production suivie en direct, panne réglée en deux clics, matière commandée avant la rupture : votre atelier piloté depuis un écran.",

@@ -1845,3 +1845,46 @@ body.quote-open { overflow: hidden; }
 .offer-note span { margin-right: 4px; }
 .offer-card--single .offer-side .check-list { margin-top: 40px; }
 @media (min-width: 960px) { .offer-card--single .offer-side .check-list { margin-top: 0; } }
+
+
+/* 8 bis. Menu en deux rubriques (Notre solution, Démo) avec sous-rubriques --- */
+.nav { overflow-y: auto; }
+.nav-list .caret { display: none; }
+.nav-list .nav-top { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+.nav-sub { display: grid; padding: 0 0 18px; margin: 0; list-style: none; }
+.nav-list .nav-sub a {
+  display: flex; align-items: center; gap: 10px;
+  padding-block: 7px;
+  font-size: 1.0625rem; font-weight: 400; letter-spacing: -0.01em;
+  color: var(--c-text-2);
+}
+.nav-sub i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+
+@media (min-width: 960px) {
+  .nav { overflow: visible; }
+  .nav-group { position: relative; }
+  .nav-list .nav-top { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9375rem; }
+  .nav-list .caret { display: block; transition: rotate 0.4s var(--ease-out); }
+  .nav-group:hover .caret, .nav-group:focus-within .caret { rotate: 180deg; }
+  .nav-sub {
+    position: absolute; top: 100%; left: -16px; z-index: 5;
+    min-width: 250px;
+    margin-top: 10px; padding: 8px;
+    border: 1px solid var(--c-line); border-radius: 16px;
+    background: var(--c-white);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35);
+    opacity: 0; visibility: hidden; translate: 0 8px;
+    transition: opacity .3s ease, translate .45s var(--ease-out), visibility 0s linear .3s;
+  }
+  .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .nav-group:hover .nav-sub, .nav-group:focus-within .nav-sub {
+    opacity: 1; visibility: visible; translate: 0 0;
+    transition: opacity .3s ease, translate .45s var(--ease-out), visibility 0s;
+  }
+  .nav-list .nav-sub a { padding: 10px 12px; border-radius: 10px; font-size: 0.9375rem; color: var(--c-text); }
+  .nav-list .nav-sub a::after { display: none; }
+  .nav-list .nav-sub a:hover { background: var(--c-soft); color: var(--c-black); }
+  .is-dark .nav-sub { background: #111; border-color: #262626; box-shadow: 0 30px 60px -20px #000; }
+  .is-dark .nav-list .nav-sub a { color: #d4d4d4; }
+  .is-dark .nav-list .nav-sub a:hover { background: #1c1c1c; color: var(--c-white); }
+}

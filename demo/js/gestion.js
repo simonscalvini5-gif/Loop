@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Loop‑PME · mini-ERP d'une PME de négoce (fictive)
+   Loop‑Gestion · mini-ERP d'une PME de négoce (fictive)
    Ventes, stock, achats et réapprovisionnement automatique
    ========================================================================== */
 import { createApp, esc, eur, num, pct, icon, bars, sum, clamp, dateFr } from "./core.js";
@@ -13,14 +13,14 @@ const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "aoû
 const ST = { prep: ["À préparer", "orange"], ok: ["Préparée", "blue"], liv: ["Livrée", "green"] };
 
 const cfg = {
-  id: "pme",
-  name: "Loop‑PME",
+  id: "gestion",
+  name: "Loop‑Gestion",
   sector: "Négoce épicerie fine · 12 pers.",
   icon: "cart",
   accent: "#8b5cf6",
   accentInk: "#fff",
   layout: "rail",
-  pitch: "Ventes, stock, achats et fournisseurs : toute la gestion d'une PME, sans fichier Excel.",
+  pitch: "Ventes, stock et achats, sans Excel.",
   user: { name: "Nadia Ferrand", role: "Dirigeante", initials: "NF" },
 
   initial: () => {

@@ -315,6 +315,7 @@ export function createApp(cfg) {
       </div>
       <a class="ribbon-cta" href="${QUOTE}">Le même pour moi</a>
     </div>
+    <div class="screen">
     <div class="app">
       <aside class="side" aria-label="Menu">
         <div class="side-brand"><span class="brand-mark">${icon(cfg.icon)}</span><div><b>${esc(cfg.name)}</b><span>${esc(cfg.sector)}</span></div></div>
@@ -344,6 +345,9 @@ export function createApp(cfg) {
         <main class="view" id="view"></main>
       </div>
     </div>
+    <div class="toasts" aria-live="polite"></div>
+    </div>
+    <span class="stand" aria-hidden="true"></span>
     <nav class="tabbar" aria-label="Menu">
       ${cfg.views.map((v) => `<button class="tab" type="button" data-go="${v.id}">${icon(v.icon)}<span>${esc(v.short || v.label)}</span></button>`).join("")}
     </nav>
@@ -351,10 +355,8 @@ export function createApp(cfg) {
       <span class="brand-mark">${icon(cfg.icon)}</span>
       <h2>${esc(cfg.name)}</h2>
       <p>${esc(cfg.pitch || "")}</p>
-      <p class="phone-side-note">${icon("phone")}Conçu d'abord pour le téléphone. Sur ordinateur, il s'affiche ici dans un téléphone.</p>
     </aside>
     <section class="mission" aria-live="polite"></section>
-    <div class="toasts" aria-live="polite"></div>
     <div class="notifs" id="notifs" popover></div>
     <dialog class="modal" data-modal></dialog>
     <dialog class="ai" data-ai>
@@ -760,7 +762,10 @@ export function createApp(cfg) {
     if (t) cfg.actions[t.dataset.input]?.(app, t.value, t, e);
   });
   modalEl.addEventListener("click", (e) => { if (e.target === modalEl) app.closeModal(); });
-  addEventListener("scroll", () => topEl.classList.toggle("is-stuck", scrollY > 4), { passive: true });
+  const appEl = root.querySelector(".app");
+  const stuck = () => topEl.classList.toggle("is-stuck", scrollY > 4 || appEl.scrollTop > 4);
+  addEventListener("scroll", stuck, { passive: true });
+  appEl.addEventListener("scroll", stuck, { passive: true });
 
   function closeAI() { aiEl.classList.remove("is-open"); setTimeout(() => aiEl.close(), 300); }
   aiEl.addEventListener("cancel", (e) => { e.preventDefault(); closeAI(); });

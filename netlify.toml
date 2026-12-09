@@ -22,3 +22,9 @@
   for = "/assets/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Ancienne adresse de la démo « gestion »
+[[redirects]]
+  from = "/demo/pme/*"
+  to = "/demo/gestion/"
+  status = 301

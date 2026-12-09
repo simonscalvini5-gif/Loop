@@ -38,7 +38,7 @@ const cfg = {
   icon: "site",
   accent: "#f5a524",
   layout: "top",
-  pitch: "Chantiers, budgets, planning des équipes et matériaux, réunis sur un seul écran.",
+  pitch: "Chantiers, budgets, équipes et matériaux.",
   accentInk: "#111",
   user: { name: "Karim Benali", role: "Conducteur de travaux", initials: "KB" },
   finish: "Budgets suivis au centime, équipes sans conflit, matériaux commandés à temps : c'est votre quotidien de chantier, en un seul outil.",
@@ -285,7 +285,7 @@ const cfg = {
   ],
 
   actions: {
-    open(app, d) { app.ui.sel = d.id; app.render(); window.scrollTo({ top: 0 }); app.emit("chantier:open", { id: d.id }); },
+    open(app, d) { app.ui.sel = d.id; app.render(); window.scrollTo({ top: 0 }); document.querySelector(".app").scrollTop = 0; app.emit("chantier:open", { id: d.id }); },
     close(app) { app.ui.sel = null; app.render(); },
     prefill(app, d, el) {
       const f = el.closest("form");

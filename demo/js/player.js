@@ -84,7 +84,12 @@ export function play(app) {
   }
   async function reveal(el) {
     const r = el.getBoundingClientRect();
-    if (r.top < 120 || r.bottom > innerHeight - 170) {
+    // Zone visible : l'écran encadré (ordinateur ou téléphone) ou la fenêtre
+    const box = el.closest(".app");
+    const framed = box && getComputedStyle(box).overflowY !== "visible";
+    const b = framed ? box.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    const mt = framed ? 90 : 120, mb = framed ? 90 : 170;
+    if (r.top < b.top + mt || r.bottom > b.bottom - mb) {
       el.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
       await gate(650);
     }

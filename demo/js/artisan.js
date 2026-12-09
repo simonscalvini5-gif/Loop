@@ -22,7 +22,7 @@ const cfg = {
   accent: "#4f7cff",
   layout: "mobile",
   pcLayout: "side",
-  pitch: "Votre journée, vos devis signés sur place et vos factures, dans la poche. Fait pour être utilisé entre deux chantiers.",
+  pitch: "Devis signés sur place, factures et agenda, dans la poche.",
   accentInk: "#fff",
   user: { name: "Julien Morel", role: "Menuisier, gérant", initials: "JM" },
   finish: "Un devis fait en deux minutes, signé sur l'écran, transformé en facture et relancé tout seul : moins de papier, plus de temps à l'atelier.",
@@ -238,7 +238,7 @@ const cfg = {
       app.go("devis", { edit: id });
       app.emit("devis:create", { k: data.k });
     },
-    editDevis(app, d) { app.ui.edit = d.id; app.render(); window.scrollTo({ top: 0 }); },
+    editDevis(app, d) { app.ui.edit = d.id; app.render(); window.scrollTo({ top: 0 }); document.querySelector(".app").scrollTop = 0; },
     closeDevis(app) { app.ui.edit = null; app.render(); },
     addLine(app, d) {
       const p = app.S.cat.find((x) => x.id === d.id);

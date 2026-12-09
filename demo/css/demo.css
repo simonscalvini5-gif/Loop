@@ -979,3 +979,47 @@ html:has(.player) .ai-btn, html:has(.player) .icon-btn, html:has(.player) .searc
   [data-layout="rail"] .top-title h1 { font-size: 17px; }
   [data-layout="rail"] .view { max-width: 1400px; }
 }
+
+/* ==========================================================================
+   VUE ORDINATEUR : l'application s'affiche dans un écran d'ordinateur
+   (comme la vue téléphone), avec la présentation et la légende à gauche.
+   ========================================================================== */
+.screen { display: contents; }
+.stand { display: none; }
+@media (min-width: 1240px) {
+  html:not([data-layout="mobile"]) { background: #0a0a0b radial-gradient(60% 70% at 62% 45%, #1d1f24 0%, #0a0a0b 70%) fixed; }
+  html:not([data-layout="mobile"]) body { background: transparent; overflow: hidden; }
+  html:not([data-layout="mobile"]) .screen {
+    --top: 0px;
+    display: block; position: fixed; z-index: 1;
+    top: 70px; bottom: 92px; left: 400px; right: 40px;
+    overflow: hidden; transform: translateZ(0);
+    border: 10px solid #000; border-radius: 18px;
+    box-shadow: 0 0 0 2px #2c2c2e, 0 60px 120px -50px rgba(0,0,0,.95);
+    background: var(--bg);
+    animation: screenIn .9s var(--ease) both;
+  }
+  html:not([data-layout="mobile"]) .app {
+    position: absolute; inset: 0; min-height: 0; padding-top: 0;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  }
+  html:not([data-layout="mobile"]) .app::-webkit-scrollbar { display: none; }
+  html:not([data-layout="mobile"]) .side { height: calc(100dvh - 70px - 92px - 20px); }
+  html:not([data-layout="mobile"]) .stand {
+    display: block; position: fixed; z-index: 0;
+    left: calc(400px + (100vw - 440px) / 2); bottom: 22px; translate: -50% 0;
+    width: 220px; height: 70px;
+    background:
+      linear-gradient(#1c1c1e, #111) 50% 100% / 100% 12px no-repeat,
+      linear-gradient(90deg, #121214, #232326 50%, #121214) 50% 0 / 90px 60px no-repeat;
+    border-radius: 0 0 10px 10px;
+  }
+  html:not([data-layout="mobile"]) .phone-side {
+    display: block; position: fixed; top: 40%; translate: 0 -50%;
+    left: 40px; width: 320px; color: #fff;
+  }
+  html:not([data-layout="mobile"]) .player { left: 40px; right: auto; width: 320px; bottom: 26px; }
+  html:not([data-layout="mobile"]) .notifs { right: 64px; top: 140px; }
+  html:not([data-layout="mobile"]) :is(dialog.modal, dialog.palette) { inset: 0 40px 0 400px; }
+}
+@keyframes screenIn { from { opacity: 0; transform: translateY(30px) scale(.98); } }
