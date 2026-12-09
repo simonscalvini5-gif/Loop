@@ -785,8 +785,8 @@ p { text-wrap: pretty; }
   color: var(--c-white);
 }
 .story-sticky { position: relative; z-index: 1; }
-.js .story { height: 420vh; }
-@media (min-width: 960px) { .js .story { height: 480vh; } }
+.js .story { height: 280vh; }
+@media (min-width: 960px) { .js .story { height: 300vh; } }
 
 .story-sticky {
   display: flex;
