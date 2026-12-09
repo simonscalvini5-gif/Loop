@@ -724,7 +724,7 @@ p { text-wrap: pretty; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
+  gap: 12px;
   margin-top: 40px;
 }
 

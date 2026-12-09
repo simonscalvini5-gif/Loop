@@ -57,6 +57,7 @@
   var lenis = null;
   if (!reduceMotion && typeof window.Lenis === "function") {
     lenis = new window.Lenis({ lerp: 0.09 });
+    window.loopLenis = lenis;
     lenis.on("scroll", requestTick);
     var raf = function (time) { lenis.raf(time); window.requestAnimationFrame(raf); };
     window.requestAnimationFrame(raf);
@@ -392,13 +393,14 @@
       }, reduceMotion ? 0 : 450);
     };
 
-    document.querySelectorAll("[data-quote]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-        opener = btn;
-        if (document.body.classList.contains("nav-open") && toggle) toggle.click();
-        openQuote();
-      });
+    // Délégation : fonctionne aussi pour les boutons ajoutés plus tard (page Démo)
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-quote]");
+      if (!btn) return;
+      e.preventDefault();
+      opener = btn;
+      if (document.body.classList.contains("nav-open") && toggle) toggle.click();
+      openQuote();
     });
     quote.querySelectorAll("[data-quote-close]").forEach(function (btn) {
       btn.addEventListener("click", closeQuote);
@@ -407,6 +409,11 @@
     quote.addEventListener("click", function (e) { if (e.target === quote) closeQuote(); });
     // Touche Échap : fermeture animée
     quote.addEventListener("cancel", function (e) { e.preventDefault(); closeQuote(); });
+    // Arrivée depuis la démo (lien …/#devis) : la fenêtre s'ouvre directement
+    if (window.location.hash === "#devis") {
+      window.history.replaceState(null, "", window.location.pathname);
+      openQuote();
+    }
 
     // --- Envoi du formulaire (FormSubmit) ---
     form.noValidate = true; // validation gérée ici, avec des messages en français
