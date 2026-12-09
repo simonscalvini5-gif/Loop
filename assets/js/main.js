@@ -401,19 +401,6 @@
   }
 
 
-  // « Tout ce qu'un ERP peut faire » : la liste s'ouvre quand on y va par le menu
-  var caps = document.getElementById("possible");
-  if (caps && caps.tagName === "DETAILS") {
-    var openCaps = function () { caps.open = true; };
-    if (window.location.hash === "#possible") openCaps();
-    window.addEventListener("hashchange", function () { if (window.location.hash === "#possible") openCaps(); });
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest('a[href$="#possible"]');
-      if (a) openCaps();
-    }, true);
-  }
-
-
   /* 12. Fenêtre « Demander un devis » --------------------------------------- */
   var quote = document.querySelector("[data-quote-dialog]");
   if (quote && typeof quote.showModal === "function") {
