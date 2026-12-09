@@ -85,6 +85,18 @@ Puis ouvrez <http://localhost:8000> dans votre navigateur. Pour arrêter : **Ctr
 
 Pour revoir l'animation d'ouverture, fermez l'onglet et rouvrez le site (elle n'est jouée qu'une fois par visite).
 
+### Démos téléchargeables
+
+Chaque démo a un bouton **Télécharger** : le client reçoit un seul fichier HTML qu'il ouvre sur son ordinateur ou son téléphone, même sans internet, et il clique où il veut (pas de visite guidée). Ces fichiers sont dans `demo/telecharger/`.
+
+**Après chaque modification d'une démo**, refabriquez-les :
+
+```bash
+node tools/build-demos.mjs
+```
+
+Astuce : ajoutez `?libre` à l'adresse d'une démo en ligne (ex. `/demo/btp/?libre`) pour l'essayer en mode libre.
+
 ---
 
 ## 5. Mettre le site en ligne gratuitement (GitHub + Netlify)

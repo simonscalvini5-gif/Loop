@@ -82,8 +82,12 @@ export const icon = (name) =>
 export const LOGO =
   '<svg class="logo" viewBox="99 73 254 104" aria-hidden="true"><mask id="lg-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300"><rect width="600" height="300" fill="#fff"/><path d="M213.5,139.1 L238.5,110.9" stroke="#000" stroke-width="40"/></mask><path d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" mask="url(#lg-cut)"/><path d="M209,144 L243,106" fill="none" stroke="currentColor" stroke-width="18"/></svg>';
 
-export const SITE = "/";
-export const QUOTE = "/#devis";
+/* Version téléchargée : la page est ouverte hors du site, les liens repartent vers erp-loop.fr */
+const BASE = window.__loopBase || "";
+export const SITE = BASE + "/";
+export const QUOTE = BASE + "/#devis";
+/* Mode libre (fichier téléchargé, ou ?libre dans l'adresse) : pas de visite guidée, on clique partout */
+export const FREE = !!window.__loopFree || new URLSearchParams(location.search).has("libre");
 
 /* -------------------------------------------------------------------------- */
 /* Graphiques (SVG)                                                           */
@@ -295,7 +299,7 @@ export function createApp(cfg) {
     s._n = (cfg.notifs ? cfg.notifs() : []).map((n, i) => ({ id: "n" + i, at: Date.now() - (i + 1) * 3.6e6 * 3, unread: false, ...n }));
     return s;
   };
-  const AUTO = !!cfg.script;
+  const AUTO = !!cfg.script && !FREE;
   let playerHint = null;
   window.__autoplay = AUTO;
   let S = AUTO ? fresh() : ls.get(KEY) || fresh();
@@ -323,12 +327,15 @@ export function createApp(cfg) {
   const root = document.getElementById("root");
   root.innerHTML = `
     <div class="ribbon">
-      <a class="ribbon-back" href="../">${icon("left")}<span>Toutes les démos</span></a>
+      <a class="ribbon-back" href="${BASE ? BASE + "/demo/" : "../"}">${icon("left")}<span>Toutes les démos</span></a>
       <div class="device" role="group" aria-label="Affichage">
         <button type="button" data-device="pc" aria-pressed="${device === "pc"}">${icon("grid")}<span>Ordinateur</span></button>
         <button type="button" data-device="phone" aria-pressed="${device === "phone"}">${icon("phone")}<span>Téléphone</span></button>
       </div>
-      <a class="ribbon-cta" href="${QUOTE}">Le même pour moi</a>
+      <div class="ribbon-end">
+        ${BASE ? "" : `<a class="ribbon-dl" href="../telecharger/loop-${cfg.id}.html" download="${esc(cfg.name.replace(/\u2011/g, "-"))}-demo.html" title="Télécharger la démo pour l'explorer librement, même sans internet" aria-label="Télécharger la démo">${icon("download")}<span>Télécharger</span></a>`}
+        <a class="ribbon-cta" href="${QUOTE}">Le même pour moi</a>
+      </div>
     </div>
     <div class="mac">
     <div class="screen">
