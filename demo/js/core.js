@@ -267,6 +267,21 @@ function autoView(cfg) {
 /* -------------------------------------------------------------------------- */
 /* Application                                                                */
 /* -------------------------------------------------------------------------- */
+/* Clavier de l'ordinateur portable (décor de la vue ordinateur, AZERTY) */
+const KEYS = [
+  [["esc", 1.3], "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", ["", 1.1]],
+  ["@", "&", "é", "\"", "'", "(", "§", "è", "!", "ç", "à", ")", "-", ["⌫", 1.5]],
+  [["⇥", 1.5], "A", "Z", "E", "R", "T", "Y", "U", "I", "O", "P", "^", "$", ["", 1]],
+  [["⇪", 1.8], "Q", "S", "D", "F", "G", "H", "J", "K", "L", "M", "ù", "`", ["↩", 1.2]],
+  [["⇧", 1.3], "<", "W", "X", "C", "V", "B", "N", ",", ";", ":", "=", ["⇧", 2.45]],
+  ["fn", "⌃", "⌥", ["⌘", 1.3], ["", 5.2], ["⌘", 1.3], "⌥", "◀", ["▲▼", 1, "ud"], "▶"],
+];
+const KEYBOARD = `<span class="deck"><span class="hinge"></span><span class="kb-wrap"><span class="spk"></span><span class="kb">${KEYS.map((row, r) =>
+  `<span class="kb-row${r === 0 ? " kb-fn" : ""}">${row.map((k) => {
+    const [t, w = 1, c = ""] = Array.isArray(k) ? k : [k];
+    return c === "ud" ? `<span class="key ud" style="flex:${w}"><i>▲</i><i>▼</i></span>` : `<span class="key" style="flex:${w}">${t}</span>`;
+  }).join("")}</span>`).join("")}</span><span class="spk"></span></span><span class="pad"></span></span><span class="lip"></span>`;
+
 export function createApp(cfg) {
   const KEY = `loop-demo:${cfg.id}:v1`;
   const ls = {
@@ -349,7 +364,7 @@ export function createApp(cfg) {
     <div class="toasts" aria-live="polite"></div>
     </div>
     <span class="mac-chin" aria-hidden="true"></span>
-    <span class="stand" aria-hidden="true"></span>
+    <span class="stand" aria-hidden="true">${KEYBOARD}</span>
     </div>
     <span class="island" aria-hidden="true"></span>
     <nav class="tabbar" aria-label="Menu">
