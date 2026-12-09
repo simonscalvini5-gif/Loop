@@ -156,6 +156,8 @@
   var frame = function () {
     var vh = window.innerHeight;
     if (hero) hero.style.setProperty("--sp", clamp(window.scrollY / vh, 0, 1).toFixed(4));
+    // Transition : la page blanche monte sur l'ouverture, ses coins s'aplatissent en arrivant
+    if (dpin) dpin.style.setProperty("--rise", clamp(dpin.getBoundingClientRect().top / vh, 0, 1).toFixed(4));
     if (dpin && dpin.classList.contains("is-pinned")) {
       var p = progress(dpin);
       dcards.forEach(function (card, i) {

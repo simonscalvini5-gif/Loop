@@ -335,3 +335,24 @@
 .guide-all { margin-top: clamp(28px, 4vw, 44px); text-align: center; }
 .guide-all .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .guide-result[hidden] { display: none; }
+
+/* Transition ouverture → « Nos démos » -------------------------------------
+   L'ouverture reste en place et s'enfonce (plus petite, plus sombre) pendant
+   que la page blanche monte par-dessus, coins arrondis puis à plat. */
+.js .hub-hero { position: sticky; top: 0; z-index: 0; }
+.hub-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: #000; opacity: calc(var(--sp) * 0.7);
+}
+.hub-hero-in { transform: scale(calc(1 - var(--sp) * 0.08)) translateY(calc(var(--sp) * -40px)); transform-origin: 50% 0; }
+.hub-demos {
+  --rise: 0;
+  position: relative; z-index: 1;
+  background: var(--c-white);
+  border-radius: calc(var(--rise) * 64px) calc(var(--rise) * 64px) 0 0;
+  box-shadow: 0 -40px 80px -20px rgba(0, 0, 0, calc(var(--rise) * 0.6));
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hub-hero { position: relative; }
+  .hub-hero::after { display: none; }
+}
