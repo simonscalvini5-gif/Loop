@@ -1918,33 +1918,54 @@ body.quote-open { overflow: hidden; }
 .sv-chat.is-on p { opacity: 1; transform: none; }
 .sv-chat.is-on p:nth-child(2) { transition-delay: .7s; } .sv-chat.is-on p:nth-child(3) { transition-delay: 1.5s; } .sv-chat.is-on p:nth-child(4) { transition-delay: 2.2s; }
 
-/* 6. Données et appareils */
-.sv-dev { display: flex; align-items: flex-end; justify-content: center; gap: 22px; padding: 30px 24px 44px; }
-.sv-dev .dv { display: grid; align-content: start; gap: 8px; padding: 12px; border: 1px solid #2c2c2c; border-radius: 12px; background: #121212; transform: translateY(30px); opacity: 0; transition: transform .8s var(--ease-out), opacity .5s; }
-.sv-dev.is-on .dv { transform: none; opacity: 1; }
-.sv-dev.is-on .dv--tel { transition-delay: .15s; }
-.sv-dev .dv i { display: block; height: 10px; border-radius: 4px; background: #222; }
-.sv-dev .dv i:first-child { background: #f5a524; width: 40%; }
-.sv-dev .dv i:nth-child(2) { background: #4f7cff55; }
-.sv-dev .dv--pc { position: relative; width: 50%; aspect-ratio: 16 / 10; border-radius: 10px 10px 4px 4px; }
-.sv-dev .dv--pc::after { content: ""; position: absolute; left: -8%; right: -8%; bottom: -12px; height: 8px; border-radius: 0 0 8px 8px; background: #262626; }
-.sv-dev .dv--tel { width: 15%; aspect-ratio: 9 / 19; border-radius: 14px; }
-.sv-dev .dv--tel i:first-child { background: #8b5cf6; }
-.sv-xls {
-  position: absolute; left: 10%; top: 16%;
+/* 6. Données : le fichier Excel → l'ERP, sur ordinateur et téléphone */
+.sv-dev { font-size: clamp(0.6875rem, 1vw, 0.8125rem); }
+.sv-dev p { margin: 0; }
+.sv-sheet, .sv-pc, .sv-tel {
+  position: absolute;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .5s, transform .8s var(--ease-out);
+}
+.sv-dev.is-on .sv-sheet, .sv-dev.is-on .sv-pc, .sv-dev.is-on .sv-tel { opacity: 1; transform: none; }
+/* Fichier Excel, à gauche */
+.sv-sheet { left: 5%; top: 12%; width: 31%; border-radius: 10px; background: #fff; color: #333; }
+.sv-sheet-bar { padding: 7px 10px; background: #1d6f42; color: #fff; font-weight: 600; }
+.sv-sheet p:not(.sv-sheet-bar) { display: flex; justify-content: space-between; padding: 5px 10px; border-top: 1px solid #e2e2e2; font-variant-numeric: tabular-nums; }
+.sv-sheet p:not(.sv-sheet-bar) span:last-child { color: #777; }
+/* Les lignes quittent le fichier une à une (elles « partent » vers l'ERP) */
+.sv-dev.is-on .sv-sheet p:not(.sv-sheet-bar) { animation: sv-out .6s var(--ease-inout) forwards; }
+.sv-dev.is-on .sv-sheet p:nth-child(2) { animation-delay: .6s; } .sv-dev.is-on .sv-sheet p:nth-child(3) { animation-delay: .8s; }
+.sv-dev.is-on .sv-sheet p:nth-child(4) { animation-delay: 1s; }  .sv-dev.is-on .sv-sheet p:nth-child(5) { animation-delay: 1.2s; }
+@keyframes sv-out { to { opacity: .3; } }
+/* Pastille « lignes reprises » sous le fichier */
+.sv-import {
+  position: absolute; left: 5%; bottom: 12%;
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 14px; border-radius: 10px;
-  background: #1d6f42; color: #fff; font-size: 0.8125rem; font-weight: 600;
-  transform: translate(0, 0); opacity: 0;
+  padding: 7px 12px 7px 7px; border-radius: 999px;
+  background: #141414; border: 1px solid #262626; color: var(--c-white); font-weight: 600; white-space: nowrap;
+  opacity: 0; transform: scale(.85); transition: opacity .4s 1.6s, transform .5s var(--ease-out) 1.6s;
 }
-.sv-xls i { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-.sv-dev.is-on .sv-xls { animation: sol-import 3.2s var(--ease-inout) .4s infinite; }
-@keyframes sol-import {
-  0% { opacity: 0; transform: translate(0, -10px) scale(.9); }
-  15% { opacity: 1; transform: none; }
-  60% { opacity: 1; transform: translate(150%, 140%) scale(.8); }
-  75%, 100% { opacity: 0; transform: translate(170%, 160%) scale(.5); }
+.sv-import b { width: 20px; height: 20px; border-radius: 50%; background: #a3e635; color: #000; display: grid; place-items: center; font-size: 0.75em; }
+.sv-dev.is-on .sv-import { opacity: 1; transform: none; }
+/* Écran d'ordinateur et téléphone, à droite : les lignes y arrivent */
+.sv-pc { left: 40%; right: 19%; top: 12%; height: 70%; border-radius: 10px; background: #f4f5f2; color: #111; border: 4px solid #1c1c1c; transition-delay: .2s; }
+.sv-tel { right: 4%; bottom: 8%; width: 19%; height: 66%; border-radius: 16px; background: #f4f5f2; color: #111; border: 4px solid #1c1c1c; transition-delay: .5s; }
+.sv-app-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; background: #16181d; color: #fff; font-weight: 600; white-space: nowrap; }
+.sv-app-h em { font-style: normal; font-size: 0.85em; color: #a3e635; }
+.sv-pc p:not(.sv-app-h), .sv-tel p:not(.sv-app-h) {
+  display: flex; justify-content: space-between; gap: 6px; padding: 6px 10px; border-top: 1px solid #e4e6e0;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+  opacity: 0; transform: translateX(-12px); transition: opacity .4s, transform .5s var(--ease-out);
 }
+.sv-tel p:not(.sv-app-h) { flex-direction: column; gap: 0; padding: 5px 8px; }
+.sv-pc span, .sv-tel span { color: #6b6f68; }
+.sv-dev.is-on .sv-pc p, .sv-dev.is-on .sv-tel p { opacity: 1; transform: none; }
+.sv-dev.is-on .sv-pc p:nth-child(2), .sv-dev.is-on .sv-tel p:nth-child(2) { transition-delay: .8s; }
+.sv-dev.is-on .sv-pc p:nth-child(3), .sv-dev.is-on .sv-tel p:nth-child(3) { transition-delay: 1s; }
+.sv-dev.is-on .sv-pc p:nth-child(4), .sv-dev.is-on .sv-tel p:nth-child(4) { transition-delay: 1.2s; }
+.sv-dev.is-on .sv-pc p:nth-child(5) { transition-delay: 1.4s; }
 
 @media (prefers-reduced-motion: reduce) {
   .sol-vis, .sol-vis *, .sol-item { transition: none !important; animation: none !important; }
