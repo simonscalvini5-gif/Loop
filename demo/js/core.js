@@ -333,7 +333,6 @@ export function createApp(cfg) {
         <button type="button" data-device="phone" aria-pressed="${device === "phone"}">${icon("phone")}<span>Téléphone</span></button>
       </div>
       <div class="ribbon-end">
-        ${BASE ? "" : `<a class="ribbon-dl" href="../telecharger/loop-${cfg.id}.html" download="${esc(cfg.name.replace(/\u2011/g, "-"))}-demo.html" title="Télécharger la démo pour l'explorer librement, même sans internet" aria-label="Télécharger la démo">${icon("download")}<span>Télécharger</span></a>`}
         <a class="ribbon-cta" href="${QUOTE}">Le même pour moi</a>
       </div>
     </div>

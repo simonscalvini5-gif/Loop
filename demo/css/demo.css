@@ -1113,9 +1113,5 @@ html:has(.player) .ai-btn, html:has(.player) .icon-btn, html:has(.player) .searc
   .po-row .po-act { flex-basis: 100%; justify-content: flex-start; padding-left: 52px; }
 }
 
-/* ---- Bouton « Télécharger la démo » du bandeau ---- */
+/* ---- Bandeau : bouton de droite ---- */
 .ribbon-end { display: flex; align-items: center; gap: 6px; }
-.ribbon-dl { min-height: 32px; padding: 6px 10px; border-radius: 999px; color: #d6d6d6; border: 1px solid #2a2a2a; }
-.ribbon-dl:hover { color: #fff; border-color: #555; }
-.ribbon-dl span { display: none; }
-@media (min-width: 760px) { .ribbon-dl span { display: inline; } }

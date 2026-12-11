@@ -13,13 +13,6 @@
     Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'"
 
 # Cache long pour la police et les images (elles changent rarement)
-# Démos téléchargeables : toujours enregistrées sur l'appareil, jamais ouvertes sur le site
-[[headers]]
-  for = "/demo/telecharger/*"
-  [headers.values]
-    Content-Disposition = "attachment"
-    X-Robots-Tag = "noindex"
-
 [[headers]]
   for = "/assets/fonts/*"
   [headers.values]
@@ -43,5 +36,11 @@
 
 [[redirects]]
   from = "/demo/achat/*"
+  to = "/demo/"
+  status = 301
+
+# Anciennes démos téléchargeables (retirées) : renvoi vers la page des démos
+[[redirects]]
+  from = "/demo/telecharger/*"
   to = "/demo/"
   status = 301
