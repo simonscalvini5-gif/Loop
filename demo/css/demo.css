@@ -1113,5 +1113,29 @@ html:has(.player) .ai-btn, html:has(.player) .icon-btn, html:has(.player) .searc
   .po-row .po-act { flex-basis: 100%; justify-content: flex-start; padding-left: 52px; }
 }
 
-/* ---- Bandeau : bouton de droite ---- */
+/* ---- Bandeau : « Recevoir la démo » et « Le même pour moi » ---- */
 .ribbon-end { display: flex; align-items: center; gap: 6px; }
+.ribbon-ask { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 6px 10px; border-radius: 999px; background: none; color: #d6d6d6; border: 1px solid #2a2a2a; font: inherit; cursor: pointer; }
+.ribbon-ask:hover { color: #fff; border-color: #555; }
+.ribbon-ask span { display: none; }
+@media (min-width: 760px) { .ribbon-ask span { display: inline; } }
+
+/* ---- Fenêtre « Recevoir la démo » ---- */
+dialog.ask { width: min(440px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 22px; background: var(--card, #fff); color: var(--ink, #111); box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
+dialog.ask[open] { animation: modalIn .45s var(--ease); }
+dialog.ask::backdrop { background: rgba(10,10,10,.45); backdrop-filter: blur(4px); }
+dialog.ask .modal-x { position: absolute; top: 14px; right: 14px; }
+.ask h2 { font-size: 22px; letter-spacing: -.02em; padding-right: 36px; }
+.ask-lead, .ask-done p { margin-top: 6px; color: var(--ink-3, #6b6f68); font-size: 15px; }
+.ask-form { display: grid; gap: 14px; }
+.ask-field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.ask-field small { font-weight: 400; color: var(--ink-3, #6b6f68); }
+.ask-field .input { font-size: 16px; }
+.ask-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.ask-status { min-height: 1.2em; font-size: 14px; color: #e5484d; }
+.ask-send { justify-self: start; }
+.ask-done { display: grid; justify-items: start; gap: 6px; }
+.ask-done[hidden], .ask-form[hidden] { display: none; }
+.ask-done .btn { margin-top: 12px; }
+.ask-ok { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--ac); color: var(--ac-ink); margin-bottom: 6px; }
+.ask-ok svg { width: 22px; height: 22px; }

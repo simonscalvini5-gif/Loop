@@ -333,6 +333,7 @@ export function createApp(cfg) {
         <button type="button" data-device="phone" aria-pressed="${device === "phone"}">${icon("phone")}<span>Téléphone</span></button>
       </div>
       <div class="ribbon-end">
+        <button class="ribbon-ask" type="button" data-core="ask" title="Recevoir cette démo par e-mail">${icon("send")}<span>Recevoir la démo</span></button>
         <a class="ribbon-cta" href="${QUOTE}">Le même pour moi</a>
       </div>
     </div>
@@ -390,6 +391,28 @@ export function createApp(cfg) {
       <div class="ai-chips" data-ai-chips></div>
       <form class="ai-form" data-ai-form><input class="input" name="q" autocomplete="off" placeholder="Ex. : ${esc(cfg.ai?.placeholder || "Que dois-je faire aujourd'hui ?")}" aria-label="Votre question"><button class="btn btn--ac" type="submit" aria-label="Envoyer">${icon("send")}</button></form>
       <p class="ai-note">Démo : les réponses sont simulées à partir des données affichées.</p>
+    </dialog>
+    <dialog class="ask" data-ask aria-labelledby="ask-title">
+      <button class="modal-x" type="button" data-core="ask-close" aria-label="Fermer">${icon("x")}</button>
+      <form class="ask-form" data-ask-form novalidate>
+        <h2 id="ask-title">Recevoir la démo ${esc(cfg.name)}</h2>
+        <p class="ask-lead">Laissez votre adresse e-mail : nous vous envoyons la démo, sous 48 h ouvrées.</p>
+        <input type="hidden" name="_subject" value="Demande de démo ${esc(cfg.name)}">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="demo" value="${esc(cfg.name)}">
+        <input class="ask-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ask-field">Votre e-mail<input class="input" type="email" name="email" autocomplete="email" required placeholder="nom@entreprise.fr"></label>
+        <label class="ask-field">Entreprise <small>(facultatif)</small><input class="input" type="text" name="entreprise" autocomplete="organization"></label>
+        <p class="ask-status" role="status" aria-live="polite"></p>
+        <button class="btn btn--ac ask-send" type="submit">${icon("send")}<span>Recevoir la démo</span></button>
+      </form>
+      <div class="ask-done" hidden>
+        <span class="ask-ok">${icon("check")}</span>
+        <h2>Demande envoyée</h2>
+        <p>Merci ! Nous vous envoyons la démo par e-mail, sous 48 h ouvrées.</p>
+        <button class="btn" type="button" data-core="ask-close">Continuer la visite</button>
+      </div>
     </dialog>
     <dialog class="palette" data-palette>
       <div class="palette-in">${icon("search")}<input type="search" placeholder="Rechercher une page, un client, un produit…" aria-label="Rechercher" data-pal-input></div>
@@ -733,8 +756,29 @@ export function createApp(cfg) {
       <div class="modal-foot"><button class="btn btn--ghost" type="button" data-close>Annuler</button><button class="btn" type="button" data-core="reset-ok">Recommencer</button></div>`);
   }
 
+  /* ---- Demande de démo par e-mail (FormSubmit) --------------------------- */
+  const askEl = root.querySelector("[data-ask]");
+  const askForm = askEl.querySelector("[data-ask-form]");
+  const askDone = askEl.querySelector(".ask-done");
+  const askStatus = askEl.querySelector(".ask-status");
+  const askBtn = askEl.querySelector(".ask-send");
+  const openAsk = () => { askForm.hidden = false; askDone.hidden = true; askStatus.textContent = ""; askEl.showModal(); askForm.email.focus(); };
+  askEl.addEventListener("click", (e) => { if (e.target === askEl || e.target.closest('[data-core="ask-close"]')) askEl.close(); });
+  askForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = askForm.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { askStatus.textContent = "Indiquez une adresse e-mail valide."; askForm.email.focus(); return; }
+    askBtn.disabled = true; askStatus.textContent = "Envoi en cours…";
+    fetch("https://formsubmit.co/ajax/simon.scalvini@erp-loop.fr", { method: "POST", body: new FormData(askForm), headers: { Accept: "application/json" } })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => { if (d && String(d.success) === "false") throw new Error(d.message); askForm.reset(); askStatus.textContent = ""; askForm.hidden = true; askDone.hidden = false; })
+      .catch(() => { askStatus.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à simon.scalvini@erp-loop.fr."; })
+      .finally(() => { askBtn.disabled = false; });
+  });
+
   /* ---- Événements --------------------------------------------------------- */
   root.addEventListener("click", (e) => {
+    if (e.target.closest('[data-core="ask"]')) { openAsk(); return; }
     const dv = e.target.closest("[data-device]");
     if (dv) {
       device = dv.dataset.device; ls.set(DKEY, device);
@@ -814,7 +858,7 @@ export function createApp(cfg) {
   cfg.start?.(app);
   if (AUTO) {
     // Lecture automatique : les gestes du visiteur sont ignorés, seul le scénario agit
-    const allowed = (t) => t.closest?.(".ribbon, .player, .ai-msg a");
+    const allowed = (t) => t.closest?.(".ribbon, .player, .ai-msg a, dialog.ask");
     const block = (e) => {
       if (!e.isTrusted || allowed(e.target)) return;
       if (e.type === "keydown" && !["Enter", " ", "Escape"].includes(e.key) && !((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) return;
