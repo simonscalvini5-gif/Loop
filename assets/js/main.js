@@ -222,21 +222,16 @@
   }
 
 
-  /* 8. Histoire : les lignes glissent une fois la section à l'écran ------- */
-  var story = document.querySelector("[data-story]");
-  if (story) {
-    story.querySelectorAll(".story-list li, .story-sub").forEach(function (el, i) {
-      el.style.setProperty("--d", i);
-    });
-    if (reduceMotion || !("IntersectionObserver" in window)) story.classList.add("is-in");
-    else {
-      var storyObserver = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
-        storyObserver.disconnect();
-        story.classList.add("is-in");
-      }, { threshold: 0.3 });
-      storyObserver.observe(story);
-    }
+  /* 8. Glissement : l'accueil reste collé en haut pendant que la section
+     suivante glisse par-dessus. S'il est plus haut que l'écran, on le laisse
+     d'abord défiler jusqu'en bas (« top » négatif). */
+  var glideHero = document.querySelector("[data-glide] > .hero");
+  if (glideHero) {
+    var setHeroTop = function () {
+      root.style.setProperty("--hero-top", Math.min(0, window.innerHeight - glideHero.offsetHeight) + "px");
+    };
+    setHeroTop();
+    window.addEventListener("resize", setHeroTop);
   }
 
 

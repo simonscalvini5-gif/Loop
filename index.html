@@ -124,6 +124,8 @@
     <!-- ====================================================================
          1. ACCUEIL
          ==================================================================== -->
+    <!-- Glissement : la section « solution » remonte par-dessus l'accueil -->
+    <div class="glide" data-glide>
     <section class="hero on-dark" data-theme="dark" data-hero aria-labelledby="titre-accueil">
       <!-- Fond animé : dégradé noir et blanc qui ondule lentement (décoratif) -->
       <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -152,26 +154,6 @@
 
       </div>
 
-    </section>
-
-    <!-- ====================================================================
-         HISTOIRE : section « épinglée ». En défilant, le symbole LOOP se
-         dessine et relie, un par un, les éléments de votre gestion.
-         ==================================================================== -->
-    <section class="story on-dark" id="histoire" data-theme="dark" data-story aria-labelledby="titre-histoire">
-      <div class="container story-inner">
-        <h2 class="sr-only" id="titre-histoire">Tout est relié, au même endroit</h2>
-        <!-- Les lignes glissent l'une après l'autre (gauche, droite…) quand la
-             section arrive à l'écran, puis « Tout est relié. » s'allume. -->
-        <ul class="story-list" aria-hidden="true">
-          <li>Vos fournisseurs.</li>
-          <li>Votre stock.</li>
-          <li>Votre planification.</li>
-          <li>Vos dépenses.</li>
-          <li class="story-key">Tout est relié.</li>
-        </ul>
-        <p class="story-sub">Un seul outil, pensé pour votre entreprise.</p>
-      </div>
     </section>
 
     <!-- ====================================================================
@@ -272,6 +254,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- Bandeau noir : il s'élargit jusqu'aux bords, puis les mots s'éclairent -->
     <div class="statement-wrap">
