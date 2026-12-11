@@ -209,28 +209,46 @@
                 <p class="cd-q">Quel fournisseur est en retard ?</p>
                 <p class="cd-a">Matériaux Rhône : livraison prévue hier. Je les relance ?</p>
               </div>
-              <!-- 6. Ordinateur (tableau de bord, en perspective) et téléphone (planning) -->
+              <!-- 6. Ordinateur en 3D (tableau de bord) et téléphone (planning) -->
               <div class="sol-vis sv-dev">
-                <div class="sv-lap">
-                  <div class="sv-lap-scr">
-                    <div class="sv-db">
-                      <span class="sv-db-side"><i></i><i></i><i></i><i></i></span>
-                      <div class="sv-db-main">
-                        <div class="sv-db-k"><p><small>Chiffre d'affaires</small><b>128 450 €</b></p><p><small>Marge</small><b>34 %</b></p><p><small>Commandes</small><b>12</b></p></div>
-                        <div class="sv-db-chart"><small>Ventes sur 12 mois</small><div class="sv-db-bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:60%"></i><i style="--h:56%"></i><i style="--h:70%"></i><i style="--h:64%"></i><i style="--h:78%"></i><i style="--h:72%"></i><i style="--h:86%"></i><i style="--h:80%"></i><i style="--h:96%"></i></div></div>
+                <div class="sv3">
+                  <div class="sv3-lap">
+                    <div class="sv3-lid"><span class="sv3-cam"></span>
+                      <div class="sv3-app">
+                        <aside class="sv3-side"><b>M</b><i class="on"></i><i></i><i></i><i></i><i></i></aside>
+                        <div class="sv3-main">
+                          <header class="sv3-top"><p><small>Morel Agencement</small><b>Tableau de bord</b></p><span class="sv3-pill">Novembre</span><span class="sv3-av">JM</span></header>
+                          <div class="sv3-kpis">
+                            <p><small>Chiffre d'affaires</small><b>128 450 €</b><em>+12 %</em></p>
+                            <p><small>Marge</small><b>34 %</b><em>+3 pts</em></p>
+                            <p class="sv3-k3"><small>Commandes</small><b>47</b><em>+8</em></p>
+                          </div>
+                          <div class="sv3-cards">
+                            <div class="sv3-card sv3-chart"><p><small>Ventes sur 12 mois</small><b>1,42 M€</b></p>
+                              <svg viewBox="0 0 300 100" preserveAspectRatio="none"><defs><linearGradient id="sv3g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".35"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs>
+                                <path class="sv3-area" d="M0 78 C20 74 30 66 50 68 S80 58 100 60 S130 44 150 48 S180 40 200 34 S230 30 250 22 S280 12 300 8 V100 H0 Z" fill="url(#sv3g)"/>
+                                <path class="sv3-line" pathLength="1" d="M0 78 C20 74 30 66 50 68 S80 58 100 60 S130 44 150 48 S180 40 200 34 S230 30 250 22 S280 12 300 8" fill="none" stroke="#8b5cf6" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+                            </div>
+                            <div class="sv3-card sv3-donut"><small>Objectif du mois</small><span class="sv3-ring"><b>82 %</b></span></div>
+                          </div>
+                        </div>
                       </div>
                     </div>
+                    <div class="sv3-deck"></div>
                   </div>
-                  <div class="sv-lap-base"></div>
-                </div>
-                <div class="sv-ph">
-                  <p class="sv-ph-h"><b>Planning</b><small>Lundi 24</small></p>
-                  <div class="sv-ph-day">
-                    <p><time>8:00</time><span style="--c:#f5a524">Chantier<small>Martin · Équipe A</small></span></p>
-                    <p><time>10:30</time><span style="--c:#4f7cff">Cuisine<small>Leroy · Équipe B</small></span></p>
-                    <p><time>14:00</time><span style="--c:#a3e635">Livraison<small>Dépôt</small></span></p>
-                    <p><time>16:00</time><span style="--c:#8b5cf6">Devis<small>Sur place · Julien</small></span></p>
-                  </div>
+                  <div class="sv3-ph"><div class="sv3-ph-scr">
+                    <span class="sv3-island"></span><p class="sv3-sb"><b>9:41</b><i></i></p>
+                    <div class="sv3-ph-head"><b>Planning</b><p class="sv3-days"><span>L<i>23</i></span><span class="on">M<i>24</i></span><span>M<i>25</i></span><span>J<i>26</i></span><span>V<i>27</i></span></p></div>
+                    <div class="sv3-tl">
+                      <p class="sv3-h" style="--y:0">8h</p><p class="sv3-h" style="--y:1">10h</p><p class="sv3-h" style="--y:2">12h</p><p class="sv3-h" style="--y:3">14h</p><p class="sv3-h" style="--y:4">16h</p>
+                      <span class="sv3-ev" style="--s:0.1;--l:1.2;--c:#f5a524">Chantier Martin<small>Équipe A</small></span>
+                      <span class="sv3-ev" style="--s:1.45;--l:0.9;--c:#4f7cff">Pose cuisine<small>Leroy</small></span>
+                      <span class="sv3-ev" style="--s:3;--l:0.6;--c:#a3e635">Livraison<small>Dépôt</small></span>
+                      <span class="sv3-ev" style="--s:3.75;--l:0.75;--c:#8b5cf6">Devis<small>Sur place</small></span>
+                      <span class="sv3-now"></span>
+                    </div>
+                    <p class="sv3-tabs"><i></i><i class="on"></i><i></i><i></i></p>
+                  </div></div>
                 </div>
               </div>
             </div>
