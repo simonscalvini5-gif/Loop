@@ -1003,15 +1003,19 @@ p { text-wrap: pretty; }
 }
 /* Quand l'en-tête se cache, le bandeau d'étape remonte tout en haut */
 body:has(.site-header.is-hidden) .method-visual { top: 0; }
-.method-symbol { width: 56px; height: auto; flex: none; overflow: visible; }
+.method-symbol { width: 120px; height: auto; flex: none; overflow: visible; }
 .method-symbol .track { stroke: var(--c-line); }
 .method-symbol .p-loop,
-.method-symbol .p-cross {
+.method-symbol .p-cross,
+.method-symbol .p-l,
+.method-symbol .p-p {
   stroke: var(--c-black);
   stroke-dasharray: 1 2;   /* trait de 1, vide de 2 : aucun reste visible avant le tracé */
   stroke-dashoffset: var(--draw, 1);
 }
 .method-symbol .p-cross { stroke-dashoffset: var(--draw-cross, 1); }
+.method-symbol .p-l,
+.method-symbol .p-p { stroke-dashoffset: var(--draw-lp, 1); }
 
 .method-counter {
   font-size: var(--fs-small);
@@ -1032,7 +1036,7 @@ body:has(.site-header.is-hidden) .method-visual { top: 0; }
     background: none;
     border: 0;
   }
-  .method-symbol { width: 100%; max-width: 380px; }
+  .method-symbol { width: 100%; max-width: 460px; }
 }
 
 .steps { counter-reset: step; }

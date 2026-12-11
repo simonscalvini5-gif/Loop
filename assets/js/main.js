@@ -290,14 +290,17 @@
     if (reduceMotion) {
       symbol.style.setProperty("--draw", 0);
       symbol.style.setProperty("--draw-cross", 0);
+      symbol.style.setProperty("--draw-lp", 0);
     } else {
       var list = method.querySelector(".steps");
       onScrollFrame(function () {
         var rect = list.getBoundingClientRect();
         var vh = window.innerHeight;
         var p = clamp((vh * 0.6 - rect.top) / (rect.height - vh * 0.2), 0, 1);
-        symbol.style.setProperty("--draw", (1 - Math.min(1, p / 0.85)).toFixed(4));
-        symbol.style.setProperty("--draw-cross", (1 - Math.max(0, (p - 0.85) / 0.15)).toFixed(4));
+        // 0 → 0,65 : la boucle · 0,65 → 0,75 : la barre · 0,75 → 1 : le L et le P
+        symbol.style.setProperty("--draw", (1 - Math.min(1, p / 0.65)).toFixed(4));
+        symbol.style.setProperty("--draw-cross", (1 - clamp((p - 0.65) / 0.1, 0, 1)).toFixed(4));
+        symbol.style.setProperty("--draw-lp", (1 - clamp((p - 0.75) / 0.25, 0, 1)).toFixed(4));
       });
     }
 
