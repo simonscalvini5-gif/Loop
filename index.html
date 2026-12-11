@@ -159,45 +159,18 @@
          dessine et relie, un par un, les éléments de votre gestion.
          ==================================================================== -->
     <section class="story on-dark" id="histoire" data-theme="dark" data-story aria-labelledby="titre-histoire">
-      <div class="story-sticky">
+      <div class="container story-inner">
         <h2 class="sr-only" id="titre-histoire">Tout est relié, au même endroit</h2>
-
-        <div class="story-logo">
-          <svg class="story-track" viewBox="22 74 419 102" width="419" height="102" aria-hidden="true" focusable="false">
-          <mask id="m-story-track" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300">
-            <rect width="600" height="300" fill="#fff"/>
-            <path d="M213.5,139.1 L238.5,110.9" stroke="#000" stroke-width="36"/>
-          </mask>
-          <g fill="none" stroke="currentColor" stroke-width="16">
-            <path class="p-l" d="M30,74 V168 H86"/>
-            <path class="p-loop" mask="url(#m-story-track)" stroke-linejoin="round" d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z"/>
-            <path class="p-cross" d="M210,143 L242,107"/>
-            <path class="p-p" d="M374,176 V82 H408 A25,25 0 0 1 408,132 H374"/>
-          </g>
-        </svg>
-          <svg class="story-draw" viewBox="22 74 419 102" width="419" height="102" aria-hidden="true" focusable="false">
-          <mask id="m-story" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300">
-            <rect width="600" height="300" fill="#fff"/>
-            <path d="M213.5,139.1 L238.5,110.9" stroke="#000" stroke-width="36"/>
-          </mask>
-          <g fill="none" stroke="currentColor" stroke-width="16">
-            <path class="p-l" pathLength="1" d="M30,74 V168 H86"/>
-            <path class="p-loop" pathLength="1" mask="url(#m-story)" stroke-linejoin="round" d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z"/>
-            <path class="p-cross" pathLength="1" d="M210,143 L242,107"/>
-            <path class="p-p" pathLength="1" d="M374,176 V82 H408 A25,25 0 0 1 408,132 H374"/>
-          </g>
-        </svg>
-        </div>
-
-        <ol class="story-lines">
-          <li class="is-current"><strong>Vos fournisseurs.</strong></li>
-          <li><strong>Votre stock.</strong></li>
-          <li><strong>Votre planification.</strong></li>
-          <li><strong>Vos dépenses.</strong></li>
-          <li><strong>Tout est relié.</strong><span>Un seul outil, pensé pour votre entreprise.</span></li>
-        </ol>
-
-        <p class="story-count" aria-hidden="true"><strong data-story-count>01</strong> / 05</p>
+        <!-- Les lignes glissent l'une après l'autre (gauche, droite…) quand la
+             section arrive à l'écran, puis « Tout est relié. » s'allume. -->
+        <ul class="story-list" aria-hidden="true">
+          <li>Vos fournisseurs.</li>
+          <li>Votre stock.</li>
+          <li>Votre planification.</li>
+          <li>Vos dépenses.</li>
+          <li class="story-key">Tout est relié.</li>
+        </ul>
+        <p class="story-sub">Un seul outil, pensé pour votre entreprise.</p>
       </div>
     </section>
 

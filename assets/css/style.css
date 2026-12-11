@@ -736,95 +736,37 @@ p { text-wrap: pretty; }
 
 
 /* 10. Histoire --------------------------------------------------------------
-   Courte séquence jouée une fois, dès que la section arrive à l'écran
-   (main.js, section 8) : un trait blanc tourne dans la boucle du logo
-   pendant que les phrases défilent vite, puis le logo LOOP se trace en entier. */
+   Simple : les lignes glissent l'une après l'autre, en alternant gauche et
+   droite, quand la section arrive à l'écran (main.js, section 8). */
 .story {
-  position: relative;
   background: var(--c-deep);
   color: var(--c-white);
-}
-.story-sticky {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(24px, 5vh, 48px);
-  padding: var(--section-y) var(--gutter);
-  text-align: center;
+  padding-block: var(--section-y);
   overflow: hidden;
 }
-.story-eyebrow { justify-content: center; margin: 0; color: var(--c-dark-text-2); }
-.story-eyebrow::after {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: currentColor;
-}
-
-.story-logo {
-  position: relative;
-  width: min(84vw, 780px);
-  transform: scale(calc(0.92 + var(--sp, 1) * 0.08));
-}
-.story-logo svg { width: 100%; height: auto; overflow: visible; }
-.story-track { color: var(--c-dark-track); }
-.story-draw { position: absolute; inset: 0; color: var(--c-white); }
-.js .story-draw g path { stroke-dasharray: 1 2; stroke-dashoffset: 1; }   /* rien de tracé au départ */
-/* Pendant la séquence : un trait blanc parcourt la boucle */
-.js .story.is-running .story-draw .p-loop {
-  stroke-linecap: round;
-  stroke-dasharray: 0.22 0.78;
-  animation: story-run 0.8s linear infinite;
-}
-@keyframes story-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-/* À la fin : le logo LOOP se trace en entier */
-.js .story.is-done .story-draw .p-loop  { animation: draw 0.6s var(--ease-inout) forwards; }
-.js .story.is-done .story-draw .p-cross { animation: draw 0.2s var(--ease-out) 0.5s forwards; }
-.js .story.is-done .story-draw .p-l,
-.js .story.is-done .story-draw .p-p     { animation: draw 0.45s var(--ease-out) 0.35s forwards; }
-
-.story-lines { display: grid; gap: 12px; }
-.story-lines strong {
-  display: block;
-  font-size: clamp(2.25rem, 5.4vw + 0.4rem, 5rem);
+.story-list {
+  display: grid;
+  gap: 0.08em;
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.05em;
+  color: #3a3a3a;
 }
-.story-lines span {
-  display: block;
-  margin-top: 16px;
-  font-size: var(--fs-lead);
-  color: var(--c-dark-text-2);
-}
-.js .story-lines {
-  position: relative;
-  width: 100%;
-  height: clamp(7rem, 20vh, 10rem);
-}
-.js .story-lines li {
-  position: absolute;
-  inset: 0 0 auto;
+.story-list li:nth-child(even) { justify-self: end; }
+.story-key { color: var(--c-white); }
+.story-sub { margin-top: 28px; font-size: var(--fs-lead); color: var(--c-dark-text-2); }
+.js .story-list li,
+.js .story-sub {
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  transition: opacity 0.3s ease, transform 0.45s var(--ease-out);
-  /* Calque dédié : Safari redessine correctement le texte dans la zone
-     épinglée (sans cela, la première phrase pouvait rester affichée) */
-  will-change: opacity, transform;
+  transform: translate3d(-12vw, 0, 0);
+  transition: opacity 0.6s ease, transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 0.12s);
 }
-.js .story-lines li.is-current { opacity: 1; transform: translate3d(0, 0, 0); }
-.js .story-lines li.is-past { transform: translate3d(0, -40px, 0); }
-
-.story-count {
-  font-size: var(--fs-small);
-  color: var(--c-dark-text-3);
-  font-variant-numeric: tabular-nums;
-}
-.story-count strong { color: var(--c-white); font-weight: 600; }
-.no-js .story-count { display: none; }
+.js .story-list li:nth-child(even) { transform: translate3d(12vw, 0, 0); }
+.js .story-sub { transform: translate3d(0, 20px, 0); }
+.js .story.is-in .story-list li,
+.js .story.is-in .story-sub { opacity: 1; transform: none; }
 
 
 /* 11. La solution -------------------------------------------------------- */
@@ -1784,10 +1726,7 @@ body.quote-open { overflow: hidden; }
   .scroll-cue i::after { display: none; }
   .statement-text .word { color: var(--c-white); }
   .step { opacity: 1; }
-  .js .story-lines { height: auto; display: grid; gap: 24px; }
-  .js .story-lines li { position: static; opacity: 1; transform: none; filter: none; }
-  .js .story-draw g path { stroke-dashoffset: 0 !important; }
-  .story-count { display: none; }
+  .js .story-list li, .js .story-sub { opacity: 1; transform: none; }
   .statement { clip-path: none; }
   .st-line, .st-line--right { transform: none; }
   .js .split .w > span { transform: none; }

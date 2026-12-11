@@ -222,41 +222,21 @@
   }
 
 
-  /* 8. Histoire : courte séquence jouée une fois ---------------------------
-     Dès que la section est à moitié visible, les 5 phrases défilent vite
-     (≈ 0,4 s chacune) pendant qu'un trait blanc tourne dans la boucle du
-     logo ; à la dernière, le logo LOOP se trace en entier. */
+  /* 8. Histoire : les lignes glissent une fois la section à l'écran ------- */
   var story = document.querySelector("[data-story]");
-  if (story && !reduceMotion && "IntersectionObserver" in window) {
-    var lines = story.querySelectorAll(".story-lines li");
-    var count = story.querySelector("[data-story-count]");
-    var showLine = function (index) {
-      lines.forEach(function (li, i) {
-        li.classList.toggle("is-current", i === index);
-        li.classList.toggle("is-past", i < index);
-      });
-      if (count) count.textContent = "0" + (index + 1);
-    };
-    var playStory = function () {
-      story.classList.add("is-running");
-      var i = 0;
-      showLine(0);
-      var timer = setInterval(function () {
-        i += 1;
-        showLine(i);
-        if (i >= lines.length - 1) {
-          clearInterval(timer);
-          story.classList.remove("is-running");
-          story.classList.add("is-done");
-        }
-      }, 420);
-    };
-    var storyObserver = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      storyObserver.disconnect();
-      playStory();
-    }, { threshold: 0.5 });
-    storyObserver.observe(story);
+  if (story) {
+    story.querySelectorAll(".story-list li, .story-sub").forEach(function (el, i) {
+      el.style.setProperty("--d", i);
+    });
+    if (reduceMotion || !("IntersectionObserver" in window)) story.classList.add("is-in");
+    else {
+      var storyObserver = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        storyObserver.disconnect();
+        story.classList.add("is-in");
+      }, { threshold: 0.3 });
+      storyObserver.observe(story);
+    }
   }
 
 
