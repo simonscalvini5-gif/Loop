@@ -33,6 +33,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/intro.js"></script>
+  <script src="assets/js/loader.js"></script>
   <script src="assets/js/vendor/lenis.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/fond.js" defer></script>
@@ -55,23 +56,6 @@
 
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <!-- ======================================================================
-       ÉCRAN D'INTRODUCTION : le logo LOOP se dessine, puis le rideau se lève.
-       Purement décoratif (masqué aux lecteurs d'écran).
-       ====================================================================== -->
-  <div class="intro" aria-hidden="true">
-    <svg class="intro-logo" viewBox="22 74 419 102" width="419" height="102" focusable="false">
-      <mask id="m-intro" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300">
-        <rect width="600" height="300" fill="#fff"/>
-        <path d="M213.5,139.1 L238.5,110.9" stroke="#000" stroke-width="36"/>
-      </mask>
-      <path class="p-l" pathLength="1" d="M30,74 V168 H86" stroke-width="16" stroke-linejoin="miter"/>
-      <path class="p-loop" pathLength="1" mask="url(#m-intro)" stroke-width="16" stroke-linejoin="round" d="M226,125 C245,100 265,82 292,82 C322,82 344,100 344,125 C344,150 322,168 292,168 C265,168 245,150 226,125 C205,100 185,82 160,82 C130,82 108,100 108,125 C108,150 130,168 160,168 C185,168 205,150 226,125 Z"/>
-      <path class="p-cross" pathLength="1" d="M210,143 L242,107" stroke-width="16"/>
-      <path class="p-p" pathLength="1" d="M374,176 V82 H408 A25,25 0 0 1 408,132 H374" stroke-width="16" stroke-linejoin="miter"/>
-    </svg>
-  </div>
 
   <!-- ======================================================================
        EN-TÊTE
@@ -214,7 +198,6 @@
         </ol>
 
         <p class="story-count" aria-hidden="true"><strong data-story-count>01</strong> / 05</p>
-        <span class="scroll-cue" aria-hidden="true"><span>Défiler</span><i></i></span>
       </div>
     </section>
 
@@ -323,11 +306,18 @@
         <div class="container st-grid">
           <!-- Deux lignes : la première arrive par la gauche, la seconde par la
                droite, un filet se trace entre elles et les mots s'éclairent -->
-          <p class="statement-text" data-words>
-            <span class="st-line">Vous l'imaginez,</span>
-            <span class="st-rule" aria-hidden="true"></span>
-            <span class="st-line st-line--right">nous le construisons.</span>
-          </p>
+          <div class="st-copy">
+            <p class="statement-text" data-words>
+              <span class="st-line">Vous l'imaginez,</span>
+              <span class="st-rule" aria-hidden="true"></span>
+              <span class="st-line st-line--right">nous le construisons.</span>
+            </p>
+            <!-- Raccourci direct vers les démos -->
+            <a class="btn btn--light st-cta" href="/demo/">
+              Essayer la démo
+              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+            </a>
+          </div>
           <!-- Démo : l'ERP d'un client fictif (« Morel Agencement ») sur téléphone.
                Il monte pendant la transition, puis l'animation tourne en boucle. -->
           <div class="st-phone" aria-hidden="true">

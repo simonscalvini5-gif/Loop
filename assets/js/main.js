@@ -222,38 +222,41 @@
   }
 
 
-  /* 8. Histoire : le logo relie tout ---------------------------------------- */
+  /* 8. Histoire : courte séquence jouée une fois ---------------------------
+     Dès que la section est à moitié visible, les 5 phrases défilent vite
+     (≈ 0,4 s chacune) pendant qu'un trait blanc tourne dans la boucle du
+     logo ; à la dernière, le logo LOOP se trace en entier. */
   var story = document.querySelector("[data-story]");
-  if (story && !reduceMotion) {
-    var draw = story.querySelector(".story-draw");
-    var logo = story.querySelector(".story-logo");
+  if (story && !reduceMotion && "IntersectionObserver" in window) {
     var lines = story.querySelectorAll(".story-lines li");
     var count = story.querySelector("[data-story-count]");
-    var currentLine = -1;
-
-    onScrollFrame(function () {
-      var rect = story.getBoundingClientRect();
-      var scrollable = rect.height - window.innerHeight;
-      var p = clamp(-rect.top / scrollable, 0, 1);
-
-      // 0 → 0,72 : la boucle se dessine · 0,72 → 0,8 : la barre centrale
-      // 0,8 → 0,95 : le L et le P apparaissent et forment « LOOP »
-      draw.style.setProperty("--s-loop", (1 - clamp(p / 0.72, 0, 1)).toFixed(4));
-      draw.style.setProperty("--s-cross", (1 - clamp((p - 0.72) / 0.08, 0, 1)).toFixed(4));
-      draw.style.setProperty("--s-lp", (1 - clamp((p - 0.8) / 0.15, 0, 1)).toFixed(4));
-      logo.style.setProperty("--sp", clamp(p * 1.4, 0, 1).toFixed(4));
-      story.classList.toggle("is-end", p > 0.9);   // masque « Défiler » à la fin
-
-      var index = Math.min(lines.length - 1, Math.floor(p * lines.length * 0.999));
-      if (index !== currentLine) {
-        currentLine = index;
-        lines.forEach(function (li, i) {
-          li.classList.toggle("is-current", i === index);
-          li.classList.toggle("is-past", i < index);
-        });
-        if (count) count.textContent = "0" + (index + 1);
-      }
-    });
+    var showLine = function (index) {
+      lines.forEach(function (li, i) {
+        li.classList.toggle("is-current", i === index);
+        li.classList.toggle("is-past", i < index);
+      });
+      if (count) count.textContent = "0" + (index + 1);
+    };
+    var playStory = function () {
+      story.classList.add("is-running");
+      var i = 0;
+      showLine(0);
+      var timer = setInterval(function () {
+        i += 1;
+        showLine(i);
+        if (i >= lines.length - 1) {
+          clearInterval(timer);
+          story.classList.remove("is-running");
+          story.classList.add("is-done");
+        }
+      }, 420);
+    };
+    var storyObserver = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      storyObserver.disconnect();
+      playStory();
+    }, { threshold: 0.5 });
+    storyObserver.observe(story);
   }
 
 

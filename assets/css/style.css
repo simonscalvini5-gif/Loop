@@ -8,7 +8,7 @@
    4.  Utilitaires (conteneur, accessibilité)
    5.  Typographie
    6.  Boutons et liens
-   7.  Écran d'introduction (logo animé)
+   7.  Écran de chargement (loader.js)
    8.  En-tête et navigation
    9.  Accueil (fond noir) + maquette de tableau de bord
    10. Histoire : le logo se dessine au défilement
@@ -77,15 +77,15 @@
   /* Animations : courbes lentes et précises */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
-  --intro-delay: 0s;         /* passe à ~2 s quand l'intro est jouée */
+  --intro-delay: 0s;         /* 0,55 s quand l'écran de chargement s'affiche */
 }
 
 @media (min-width: 960px) {
   :root { --header-h: 80px; }
 }
 
-/* Quand l'écran d'introduction est joué, l'accueil apparaît juste après. */
-.has-intro { --intro-delay: 2.05s; }
+/* Quand l'écran de chargement est affiché, l'accueil apparaît juste après. */
+.has-loader { --intro-delay: 0.55s; }
 
 
 /* 3. Base ----------------------------------------------------------------- */
@@ -336,52 +336,11 @@ p { text-wrap: pretty; }
 .arrow { width: 16px; height: 16px; flex: none; }
 
 
-/* 7. Écran d'introduction -------------------------------------------------
-   Le logo LOOP se dessine trait par trait sur fond noir, puis un rideau
-   se lève sur la page. Joué une seule fois par visite (voir intro.js).
-   Tout est en CSS : même si le JavaScript plante, l'écran disparaît. */
-.intro { display: none; }
-
-.has-intro .intro {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  display: grid;
-  place-items: center;
-  background: var(--c-deep);
-  color: var(--c-white);
-  animation: intro-curtain 1s var(--ease-inout) 1.75s forwards;
-}
-
-.intro-logo {
-  width: min(56vw, 300px);
-  height: auto;
-  overflow: visible;
-  animation: intro-logo-out 0.9s var(--ease-inout) 1.6s forwards;
-}
-
-.intro-logo > path {   /* « > » : ne touche pas au masque du croisement */
-  fill: none;
-  stroke: currentColor;
-  stroke-dasharray: 1 2;   /* trait de 1, vide de 2 : aucun reste visible avant le tracé */
-  stroke-dashoffset: 1;
-}
-.intro-logo .p-loop  { animation: draw 1.15s var(--ease-inout) 0.1s forwards; }
-.intro-logo .p-cross { animation: draw 0.3s var(--ease-out) 1.05s forwards; }
-.intro-logo .p-l,
-.intro-logo .p-p     { animation: draw 0.7s var(--ease-out) 0.75s forwards; }
+/* 7. Écran de chargement --------------------------------------------------
+   Logo LOOP parcouru par un trait blanc, entre les pages : voir loader.js
+   (il apporte son propre style). */
 
 @keyframes draw { to { stroke-dashoffset: 0; } }
-
-@keyframes intro-logo-out {
-  to { transform: translateY(-24px); opacity: 0; }
-}
-
-@keyframes intro-curtain {
-  0%   { clip-path: inset(0 0 0 0); }
-  99%  { clip-path: inset(0 0 100% 0); visibility: visible; }
-  100% { clip-path: inset(0 0 100% 0); visibility: hidden; }
-}
 
 
 /* 8. En-tête et navigation ------------------------------------------------ */
@@ -777,33 +736,25 @@ p { text-wrap: pretty; }
 
 
 /* 10. Histoire --------------------------------------------------------------
-   La section est très haute ; son contenu reste « épinglé » à l'écran
-   pendant que le logo se dessine et que les phrases se succèdent. */
+   Courte séquence jouée une fois, dès que la section arrive à l'écran
+   (main.js, section 8) : un trait blanc tourne dans la boucle du logo
+   pendant que les phrases défilent vite, puis le logo LOOP se trace en entier. */
 .story {
   position: relative;
   background: var(--c-deep);
   color: var(--c-white);
 }
-.story-sticky { position: relative; z-index: 1; }
-.js .story { height: 280vh; }
-@media (min-width: 960px) { .js .story { height: 300vh; } }
-
 .story-sticky {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(28px, 6vh, 64px);
+  gap: clamp(24px, 5vh, 48px);
   padding: var(--section-y) var(--gutter);
   text-align: center;
   overflow: hidden;
-}
-.js .story-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  padding-block: calc(var(--header-h) + 16px) 56px;
 }
 .story-eyebrow { justify-content: center; margin: 0; color: var(--c-dark-text-2); }
 .story-eyebrow::after {
@@ -821,11 +772,19 @@ p { text-wrap: pretty; }
 .story-logo svg { width: 100%; height: auto; overflow: visible; }
 .story-track { color: var(--c-dark-track); }
 .story-draw { position: absolute; inset: 0; color: var(--c-white); }
-.js .story-draw g path { stroke-dasharray: 1 2;   /* trait de 1, vide de 2 : aucun reste visible avant le tracé */ }
-.js .story-draw .p-loop  { stroke-dashoffset: var(--s-loop, 1); }
-.js .story-draw .p-cross { stroke-dashoffset: var(--s-cross, 1); }
-.js .story-draw .p-l,
-.js .story-draw .p-p     { stroke-dashoffset: var(--s-lp, 1); }
+.js .story-draw g path { stroke-dasharray: 1 2; stroke-dashoffset: 1; }   /* rien de tracé au départ */
+/* Pendant la séquence : un trait blanc parcourt la boucle */
+.js .story.is-running .story-draw .p-loop {
+  stroke-linecap: round;
+  stroke-dasharray: 0.22 0.78;
+  animation: story-run 0.8s linear infinite;
+}
+@keyframes story-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* À la fin : le logo LOOP se trace en entier */
+.js .story.is-done .story-draw .p-loop  { animation: draw 0.6s var(--ease-inout) forwards; }
+.js .story.is-done .story-draw .p-cross { animation: draw 0.2s var(--ease-out) 0.5s forwards; }
+.js .story.is-done .story-draw .p-l,
+.js .story.is-done .story-draw .p-p     { animation: draw 0.45s var(--ease-out) 0.35s forwards; }
 
 .story-lines { display: grid; gap: 12px; }
 .story-lines strong {
@@ -851,7 +810,7 @@ p { text-wrap: pretty; }
   inset: 0 0 auto;
   opacity: 0;
   transform: translate3d(0, 40px, 0);
-  transition: opacity 0.7s ease, transform 1s var(--ease-out);
+  transition: opacity 0.3s ease, transform 0.45s var(--ease-out);
   /* Calque dédié : Safari redessine correctement le texte dans la zone
      épinglée (sans cela, la première phrase pouvait rester affichée) */
   will-change: opacity, transform;
@@ -866,9 +825,6 @@ p { text-wrap: pretty; }
 }
 .story-count strong { color: var(--c-white); font-weight: 600; }
 .no-js .story-count { display: none; }
-.story .scroll-cue { display: flex; bottom: 18px; transition: opacity 0.5s ease; }
-.story.is-end .scroll-cue { opacity: 0; }   /* disparaît à la dernière étape */
-.no-js .story .scroll-cue { display: none; }
 
 
 /* 11. La solution -------------------------------------------------------- */
@@ -993,6 +949,13 @@ p { text-wrap: pretty; }
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0));
 }
 .statement.demo { overflow-x: clip; }
+/* Bouton « Essayer la démo » sous la phrase ; il apparaît avec la transition */
+.st-copy { display: grid; justify-items: start; gap: clamp(32px, 4vw, 48px); }
+.st-copy .statement-text { width: 100%; }
+.st-cta {
+  opacity: var(--st, 1);
+  transform: translate3d(0, calc((1 - var(--st, 1)) * 30px), 0);
+}
 .demo .phone { --phs: 0.86; margin-bottom: -100px; }
 .demo .phone { box-shadow: inset 0 0 0 1.5px #7a7a7a, inset 0 0 0 4px #0b0b0b, 0 0 0 1px rgba(255, 255, 255, 0.14), 0 60px 120px -30px rgba(0, 0, 0, 0.95), 0 0 120px rgba(255, 255, 255, 0.08); }
 @media (max-width: 520px) { .demo .phone { --phs: 0.78; margin-bottom: -170px; } }
@@ -1048,8 +1011,8 @@ p { text-wrap: pretty; }
 .demo .item.low{box-shadow:0 0 0 2px var(--a),0 4px 14px -10px rgba(0,0,0,.3)}
 .demo .item.low .bar i{background:var(--a)}
 .demo .item.low strong{color:var(--a)}
-.demo .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;background:var(--y);color:var(--g2);font-weight:700;font-size:13px}
-.demo .btn.g{background:var(--g);color:#fff}
+.demo .screen .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;background:var(--y);color:var(--g2);font-weight:700;font-size:13px}
+.demo .screen .btn.g{background:var(--g);color:#fff}
 .demo .sheet{position:absolute;left:0;right:0;bottom:0;height:58%;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -20px 40px -20px rgba(0,0,0,.35);padding:12px 20px 20px;z-index:20;will-change:transform}
 .demo .sheet .grab{width:40px;height:5px;border-radius:3px;background:#d8dedc;margin:0 auto 14px}
 .demo .sheet h3{font-size:19px;letter-spacing:-.02em}
@@ -1817,13 +1780,10 @@ body.quote-open { overflow: hidden; }
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .has-intro .intro { display: none; }
   .hero-bg span { animation: none; }
   .scroll-cue i::after { display: none; }
   .statement-text .word { color: var(--c-white); }
   .step { opacity: 1; }
-  .js .story { height: auto; }
-  .js .story-sticky { position: static; height: auto; padding-block: var(--section-y); }
   .js .story-lines { height: auto; display: grid; gap: 24px; }
   .js .story-lines li { position: static; opacity: 1; transform: none; filter: none; }
   .js .story-draw g path { stroke-dashoffset: 0 !important; }
